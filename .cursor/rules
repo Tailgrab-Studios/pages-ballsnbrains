@@ -1,0 +1,18 @@
+PRD do Projeto da Página de 
+- O projeto será feito em React + Vite + Tailwind CSS
+- Imagens vou transformar em webp
+- Logo em SVG
+- Ícones usaremos React Icon
+- Fonte do projeto? Inter
+- Precisamos de SEO e acessibilidade (Light House e Pagewebspeed)
+- Links úteis serão modais
+- Criar StickyBuyBar
+- Essa data precisar ser atualizada conforme o dia atual - September 2, 2025
+- Ships today, September 2 if ordered within 11hr 5mins 13 sec (Acredito que isso aqui é um timer que relaciona o tempo local até o dia futuro - tipo quanto tempo falta para acabar o dia)
+- Fazer um componente estilo comentário do facebook mesmo
+- Todas as imagens precisam ter title e alt
+- Links precisam ter title 
+- Botoes precisam ter aria label title e cursor pointer
+- Imagens precisam ter width e height definidas
+- Imagens serão em webp e ou svg, os icones estou utilizando react icons, vídeos seram comprimidos e transformados em webm
+- Nas reviews colocar um cta após o usuário ja ter clicado em load more views > buy to write a review algo do tipo
