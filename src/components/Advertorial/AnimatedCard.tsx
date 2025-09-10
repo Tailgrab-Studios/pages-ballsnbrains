@@ -2,7 +2,7 @@ import { BsCheckCircleFill, BsCart3 } from 'react-icons/bs';
 
 const AnimatedCard = () => {
     return (
-        <div className="border border-zinc-800 rounded-lg overflow-hidden">
+        <div id="pricing-section" className="border border-zinc-800 rounded-lg overflow-hidden">
             {/* Cabeçalho amarelo */}
             <div className="bg-yellow-400 py-4 px-4 text-center">
                 <h3 className="text-2xl font-bold text-zinc-800">Special Offer</h3>
