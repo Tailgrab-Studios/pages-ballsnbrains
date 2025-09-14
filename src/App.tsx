@@ -2,7 +2,8 @@ import Header from "./components/Header/Header";
 import TopHeadline from "./components/Header/TopHeadline";
 import Advertorial from "./components/Advertorial/Advertorial";
 import FounderSection from "./components/FounderSection/FounderSection";
-import VideoSection from "./components/VideoSection/VideoSection";
+import BrazilianBodySection from "./components/BrazilianBodySection";
+import { VideoSection, FacilityVideoSection } from "./components/VideoSection";
 import Faq from "./components/Faq/Faq";
 import Footer from "./components/Footer/Footer";
 import StickyBuyBar from "./components/StickyBuyBar/StickyBuyBar";
@@ -32,6 +33,8 @@ function App() {
         <Advertorial />
       </div>
       <FounderSection />
+      <BrazilianBodySection />
+      <FacilityVideoSection />
       <VideoSection />
       <Faq />
       <Footer />

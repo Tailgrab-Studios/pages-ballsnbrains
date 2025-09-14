@@ -114,7 +114,7 @@ const FaqItemComponent: React.FC<FaqItemProps> = ({
       {/* Conteúdo principal */}
       <div className="relative z-10 w-full bg-white border-[3px] px-[10px] sm:px-[25px] rounded-[8px] mb-[25px] border-[#639d3d] transition-all duration-300">
         <div
-          className="flex items-center justify-between w-full text-left text-[#2f0147] text-[17px] sm:text-[22px] py-[10px] sm:py-[20px] tracking-[0.3px] font-[800] cursor-pointer rounded-[10px]"
+          className="flex items-center justify-between w-full text-left text-black text-[17px] sm:text-[22px] py-[10px] sm:py-[20px] tracking-[0.3px] font-[800] cursor-pointer rounded-[10px]"
           onClick={onToggle}
         >
           <p className="w-full">{item.question}</p>
