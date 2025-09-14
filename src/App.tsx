@@ -1,7 +1,9 @@
 import Header from "./components/Header/Header";
 import TopHeadline from "./components/Header/TopHeadline";
 import Advertorial from "./components/Advertorial/Advertorial";
-import FaqSchema from "./components/Faq/FaqSchema";
+import FounderSection from "./components/FounderSection/FounderSection";
+import VideoSection from "./components/VideoSection/VideoSection";
+import Faq from "./components/Faq/Faq";
 import Footer from "./components/Footer/Footer";
 import StickyBuyBar from "./components/StickyBuyBar/StickyBuyBar";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
@@ -24,12 +26,14 @@ function App() {
 
   return (
     <>
-      <FaqSchema />
       <TopHeadline />
       <div className="max-w-7xl mx-auto px-4">
         <Header />
         <Advertorial />
       </div>
+      <FounderSection />
+      <VideoSection />
+      <Faq />
       <Footer />
       <StickyBuyBar
         productName="Bom Dia GLP-1"
