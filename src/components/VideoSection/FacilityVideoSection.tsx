@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import check from "../../assets/images/icons/green-check.svg";
 
 interface UVPItemProps {
   text: string;
@@ -110,11 +111,7 @@ const FacilityVideoSection: React.FC = () => {
 
           <div className="w-full flex justify-center items-center gap-[6px] sm:gap-[30px] md:gap-[40px]">
             {uvpItems.map((item, index) => (
-              <UVPItem
-                key={index}
-                text={item.text}
-                iconSrc="/imagesd/banner_point_chk_60x60.svg"
-              />
+              <UVPItem key={index} text={item.text} iconSrc={check} />
             ))}
           </div>
         </div>

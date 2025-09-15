@@ -1,14 +1,20 @@
 import Header from "./components/Header/Header";
 import TopHeadline from "./components/Header/TopHeadline";
 import Advertorial from "./components/Advertorial/Advertorial";
+import ProblemSection from "./components/ProblemSection";
 import FounderSection from "./components/FounderSection/FounderSection";
 import BrazilianBodySection from "./components/BrazilianBodySection";
+import BrazilianStorySection from "./components/BrazilianStorySection";
+import BenefitBoxSection from "./components/BenefitBoxSection";
+import SuperfoodsSection from "./components/SuperfoodsSection/SuperfoodsSection";
 import { VideoSection, FacilityVideoSection } from "./components/VideoSection";
 import Faq from "./components/Faq/Faq";
 import Footer from "./components/Footer/Footer";
 import StickyBuyBar from "./components/StickyBuyBar/StickyBuyBar";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
+import ClinicalStudySection from "./components/ClinicalStudySection/ClinicalStudySection";
+import { GLP1Timeline } from "./components/Timeline/glp1-timeline";
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
     enabled: true,
@@ -34,7 +40,14 @@ function App() {
       </div>
       <FounderSection />
       <BrazilianBodySection />
+      <BrazilianStorySection />
+      <BenefitBoxSection />
+      <ProblemSection />
+      <SuperfoodsSection />
+      {/* <Timeline /> */}
       <FacilityVideoSection />
+      <GLP1Timeline />
+      <ClinicalStudySection />
       <VideoSection />
       <Faq />
       <Footer />

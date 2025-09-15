@@ -75,17 +75,19 @@ const VideoSection: React.FC = () => {
 
   return (
     <section
-      className="how-to-use__section relative bg-white bg-no-repeat bg-center"
+      className="relative bg-white bg-no-repeat bg-center"
       id="how-to-use"
       style={{ backgroundColor: "#ffe5a5" }}
     >
-      <div className="how-to-use__wrapper max-w-[1300px] mx-auto w-full px-[15px]">
-        <div className="how-to-use__container mx-auto text-center relative w-full py-8 md:py-16 flex flex-col gap-5">
-          <div className="how-to-use__title section-title font-extrabold">
-            <h2 style={{ color: "black" }}>How To Use</h2>
+      <div className="max-w-[1300px] mx-auto w-full px-[15px]">
+        <div className="mx-auto text-center relative w-full py-8 md:py-16 flex flex-col gap-5">
+          <div className="font-extrabold">
+            <h2 className="text-black text-[27px] md:text-[34px] lg:text-[52px]">
+              How To Use
+            </h2>
           </div>
 
-          <div className="how-to-use__blocks relative mt-10 flex flex-wrap sm:flex-nowrap justify-between items-start max-sm:before:hidden before:absolute before:content-[''] before:top-[30px] before:md:top-[35px] before:left-[15%] before:w-[70%] before:h-[3px] before:border-dotted before:border-t-[4px] before:border-[#2f0147]">
+          <div className="relative mt-10 flex flex-wrap sm:flex-nowrap justify-between items-start max-sm:before:hidden before:absolute before:content-[''] before:top-[30px] before:md:top-[35px] before:left-[15%] before:w-[70%] before:h-[3px] before:border-dotted before:border-t-[4px] before:border-[#2f0147]">
             {steps.map((step, index) => (
               <VideoStep
                 key={index}
