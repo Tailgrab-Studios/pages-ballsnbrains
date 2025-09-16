@@ -15,6 +15,8 @@ import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
 import ClinicalStudySection from "./components/ClinicalStudySection/ClinicalStudySection";
 import { GLP1Timeline } from "./components/Timeline/glp1-timeline";
+import ReviewsSection from "./components/ReviewsSection";
+import ProductComparison from "./components/ProductComparison";
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
     enabled: true,
@@ -49,6 +51,8 @@ function App() {
       <GLP1Timeline />
       <ClinicalStudySection />
       <VideoSection />
+      <ProductComparison />
+      <ReviewsSection />
       <Faq />
       <Footer />
       <StickyBuyBar
