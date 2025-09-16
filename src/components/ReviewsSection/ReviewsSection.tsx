@@ -335,9 +335,9 @@ const ReviewsSection: React.FC = () => {
     <section className="py-15 px-5 bg-gray-50 font-inter">
       <div className="max-w-6xl mx-auto">
         {/* Reviews Header */}
-        <div className="flex flex-wrap justify-between items-start mb-10 gap-5">
+        <div className="flex flex-col md:flex-row justify-between items-start mb-10 gap-5">
           {/* Overall Rating */}
-          <div className="flex-1 min-w-[300px]">
+          <div className="w-full">
             <div className="flex items-center gap-5 mb-5">
               <div className="text-center">
                 <div className="text-5xl font-bold text-[#639D3D] leading-none">
@@ -377,7 +377,7 @@ const ReviewsSection: React.FC = () => {
           </div>
 
           {/* Photo Gallery */}
-          <div className="flex-1 min-w-[300px]">
+          <div className="w-full">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold text-[#639D3D]">
                 Photos from Reviews
@@ -391,7 +391,7 @@ const ReviewsSection: React.FC = () => {
                 <option value="with-photos">With Photos</option>
               </select>
             </div>
-            <div className="grid grid-cols-6 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
               {galleryPhotos.map((photo, index) => (
                 <div
                   key={index}
