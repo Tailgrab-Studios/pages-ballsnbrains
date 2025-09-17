@@ -53,3 +53,21 @@ body {
 .border-secondary {
   border-color: var(--color-secondary);
 }
+
+@layer components {
+  .rotated-strikethrough {
+    position: relative;
+  }
+
+  .rotated-strikethrough::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -5%;
+    right: -5%;
+    height: 2px;
+    background-color: theme("colors.red.500");
+    transform: translateY(-50%) rotate(-45deg);
+    width: 110%;
+  }
+}

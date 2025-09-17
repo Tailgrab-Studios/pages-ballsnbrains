@@ -1,0 +1,897 @@
+import { Check } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import crossGreen from "./../assets/images/icons/point-cross.webp";
+import oneBottleWithUsFlag from "./../assets/images/bottle/made-in-usa.png";
+import iconCart from "./../assets/images/icons/cart-button.webp";
+import iconArrow from "./../assets/images/icons/arrow-button.webp";
+import bgPricing from "./../assets/images/backgrounds/bg-pricing.png";
+import arrowGreenPricing from "./../assets/images/icons/arrow-green-pricing.png";
+
+interface BuyBoxItem {
+  text: string;
+  price: string;
+  isStrikethrough?: boolean;
+  isIncluded?: boolean;
+}
+
+interface BuyBoxData {
+  id: number;
+  title: string;
+  images: string[];
+  items: BuyBoxItem[];
+  comparePrice: string;
+  originalPrice?: string;
+  actualPrice: string;
+  productId: string;
+}
+
+const BuyBoxesSection: React.FC = () => {
+  const [currentSlides, setCurrentSlides] = useState<{ [key: string]: number }>(
+    {}
+  );
+  const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
+  const [randomSales, setRandomSales] = useState<string>("");
+  const [shippingDate, setShippingDate] = useState<string>("");
+  const [remainingTime, setRemainingTime] = useState<string>("");
+  const [touchStart, setTouchStart] = useState<{ [key: string]: number }>({});
+  const [isDragging, setIsDragging] = useState<{ [key: string]: boolean }>({});
+  const [dragOffset, setDragOffset] = useState<{ [key: string]: number }>({});
+  const [isTransitioning, setIsTransitioning] = useState<{
+    [key: string]: boolean;
+  }>({});
+  const [thumbnailScrollOffset, setThumbnailScrollOffset] = useState<{
+    [key: string]: number;
+  }>({});
+
+  // Mock data for buy boxes
+  const buyBoxes: BuyBoxData[] = [
+    {
+      id: 1,
+      title: "1 Month Subscribe & Save",
+      images: [
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-09.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
+      ],
+      items: [
+        {
+          text: "30-day supply",
+          price: "$20",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "15% off for life",
+          price: "$22",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "$10 cashback on your next purchase",
+          price: "$10",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "Free E-book Brazilian Recipes do Loose Weight",
+          price: "$15",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "Free Water Bottle",
+          price: "$9",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "Free Scoop",
+          price: "$9",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+        {
+          text: "Free Mystery Gift",
+          price: "$9",
+          isStrikethrough: true,
+          isIncluded: true,
+        },
+      ],
+      comparePrice: "$76",
+      actualPrice: "$54",
+      originalPrice: "$74",
+      productId: "46296750096661",
+    },
+    {
+      id: 2,
+      title: "1 Month Supply One Time Purchase",
+      images: [oneBottleWithUsFlag],
+      items: [
+        {
+          text: "30-day supply",
+          price: "",
+          isIncluded: true,
+        },
+        {
+          text: "$10 cashback on your next purchase",
+          price: "$10",
+          isStrikethrough: true,
+        },
+        {
+          text: "Free E-book Brazilian Recipes do Loose Weight",
+          price: "$15",
+          isStrikethrough: true,
+        },
+        {
+          text: "Free Water Bottle",
+          price: "$9",
+          isStrikethrough: true,
+        },
+        {
+          text: "Free Scoop",
+          price: "$9",
+          isStrikethrough: true,
+        },
+        {
+          text: "Free Mystery Gift",
+          price: "$9",
+          isStrikethrough: true,
+        },
+      ],
+      comparePrice: "$74",
+      actualPrice: "$64",
+      productId: "46296750096662",
+    },
+  ];
+
+  // Initialize quantities and slides
+  useEffect(() => {
+    const initialQuantities: { [key: string]: number } = {};
+    const initialSlides: { [key: string]: number } = {};
+    const initialTouchStart: { [key: string]: number } = {};
+    const initialIsDragging: { [key: string]: boolean } = {};
+    const initialDragOffset: { [key: string]: number } = {};
+    const initialIsTransitioning: { [key: string]: boolean } = {};
+    const initialThumbnailScrollOffset: { [key: string]: number } = {};
+
+    buyBoxes.forEach((_, index) => {
+      initialQuantities[index] = 1;
+      initialSlides[index] = 0;
+      initialTouchStart[index] = 0;
+      initialIsDragging[index] = false;
+      initialDragOffset[index] = 0;
+      initialIsTransitioning[index] = false;
+      initialThumbnailScrollOffset[index] = 0;
+    });
+
+    setQuantities(initialQuantities);
+    setCurrentSlides(initialSlides);
+    setTouchStart(initialTouchStart);
+    setIsDragging(initialIsDragging);
+    setDragOffset(initialDragOffset);
+    setIsTransitioning(initialIsTransitioning);
+    setThumbnailScrollOffset(initialThumbnailScrollOffset);
+  }, []);
+
+  // Generate random sales number
+  useEffect(() => {
+    const randomNum = Math.floor(Math.random() * (4200 - 3800 + 1)) + 3800;
+    setRandomSales(randomNum.toLocaleString());
+  }, []);
+
+  // Set shipping date
+  useEffect(() => {
+    const today = new Date();
+    const options: Intl.DateTimeFormatOptions = {
+      month: "long",
+      day: "numeric",
+    };
+    const formatted = today.toLocaleDateString("en-US", options);
+    setShippingDate(`Ships today, ${formatted}`);
+  }, []);
+
+  // Countdown timer
+  useEffect(() => {
+    const updateCountdown = () => {
+      const now = new Date();
+      const today = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        14,
+        0
+      );
+      const currentHour = now.getHours();
+
+      let targetTime = today;
+      if (currentHour > 14) {
+        targetTime = new Date(today.getTime() + 86400000); // Next day
+      }
+
+      const distance = Math.abs(now.getTime() - targetTime.getTime());
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      setRemainingTime(`${hours}hr ${minutes}mins ${seconds}sec`);
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Enhanced smooth navigation with velocity control
+  const nextSlide = (boxIndex: number) => {
+    const newIndex =
+      (currentSlides[boxIndex] + 1) % buyBoxes[boxIndex].images.length;
+    setCurrentSlides((prev) => ({
+      ...prev,
+      [boxIndex]: newIndex,
+    }));
+    // Smooth continuous thumbnail centering
+    setTimeout(() => centerThumbnail(boxIndex, newIndex), 50);
+  };
+
+  const prevSlide = (boxIndex: number) => {
+    const newIndex =
+      currentSlides[boxIndex] === 0
+        ? buyBoxes[boxIndex].images.length - 1
+        : currentSlides[boxIndex] - 1;
+    setCurrentSlides((prev) => ({
+      ...prev,
+      [boxIndex]: newIndex,
+    }));
+    // Smooth continuous thumbnail centering
+    setTimeout(() => centerThumbnail(boxIndex, newIndex), 50);
+  };
+
+  const goToSlide = (boxIndex: number, slideIndex: number) => {
+    setCurrentSlides((prev) => ({
+      ...prev,
+      [boxIndex]: slideIndex,
+    }));
+    // Immediate smooth centering for direct navigation
+    setTimeout(() => centerThumbnail(boxIndex, slideIndex), 30);
+  };
+
+  // Function to smoothly scroll thumbnail carousel with continuous flow
+  const centerThumbnail = (boxIndex: number, slideIndex: number) => {
+    const thumbnailWidth = window.innerWidth >= 768 ? 90 + 8 : 64 + 8; // thumbnail width + gap
+    const containerWidth = window.innerWidth >= 768 ? 300 : 250; // approximate visible width
+    const totalThumbnails = buyBoxes[boxIndex].images.length;
+
+    // Calculate smooth continuous scroll position
+    const centerOffset = containerWidth / 2 - thumbnailWidth / 2;
+    const thumbnailOffset = slideIndex * thumbnailWidth;
+
+    // Create smooth interpolation for continuous flow
+    const targetOffset = thumbnailOffset - centerOffset;
+    const maxScroll = Math.max(
+      0,
+      totalThumbnails * thumbnailWidth - containerWidth
+    );
+
+    // Use smooth easing for continuous movement
+    const smoothOffset = Math.max(0, Math.min(targetOffset, maxScroll));
+
+    // Apply smooth transition with custom easing
+    setThumbnailScrollOffset((prev) => ({
+      ...prev,
+      [boxIndex]: -smoothOffset,
+    }));
+  };
+
+  // Touch handlers for swipe navigation
+  const handleTouchStart = (boxIndex: number, e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    setTouchStart((prev) => ({ ...prev, [boxIndex]: touch.clientX }));
+    setIsDragging((prev) => ({ ...prev, [boxIndex]: true }));
+    setIsTransitioning((prev) => ({ ...prev, [boxIndex]: false }));
+  };
+
+  const handleTouchMove = (boxIndex: number, e: React.TouchEvent) => {
+    if (!isDragging[boxIndex]) return;
+
+    const touch = e.touches[0];
+    const currentX = touch.clientX;
+    const startX = touchStart[boxIndex];
+    const diff = currentX - startX;
+
+    // Update drag offset for smooth movement
+    setDragOffset((prev) => ({ ...prev, [boxIndex]: diff }));
+  };
+
+  const handleTouchEnd = (boxIndex: number) => {
+    if (!isDragging[boxIndex]) return;
+
+    const diff = dragOffset[boxIndex];
+    const threshold = 50; // Minimum swipe distance
+
+    setIsDragging((prev) => ({ ...prev, [boxIndex]: false }));
+    setIsTransitioning((prev) => ({ ...prev, [boxIndex]: true }));
+
+    if (Math.abs(diff) > threshold) {
+      if (diff > 0) {
+        prevSlide(boxIndex);
+      } else {
+        nextSlide(boxIndex);
+      }
+    }
+
+    // Reset drag offset with smoother transition
+    setTimeout(() => {
+      setDragOffset((prev) => ({ ...prev, [boxIndex]: 0 }));
+    }, 50);
+
+    setTimeout(() => {
+      setIsTransitioning((prev) => ({ ...prev, [boxIndex]: false }));
+    }, 800);
+  };
+
+  // Mouse handlers for desktop drag
+  const handleMouseDown = (boxIndex: number, e: React.MouseEvent) => {
+    setTouchStart((prev) => ({ ...prev, [boxIndex]: e.clientX }));
+    setIsDragging((prev) => ({ ...prev, [boxIndex]: true }));
+    setIsTransitioning((prev) => ({ ...prev, [boxIndex]: false }));
+  };
+
+  const handleMouseMove = (boxIndex: number, e: React.MouseEvent) => {
+    if (!isDragging[boxIndex]) return;
+
+    const currentX = e.clientX;
+    const startX = touchStart[boxIndex];
+    const diff = currentX - startX;
+
+    // Update drag offset for smooth movement
+    setDragOffset((prev) => ({ ...prev, [boxIndex]: diff }));
+  };
+
+  const handleMouseUp = (boxIndex: number) => {
+    if (!isDragging[boxIndex]) return;
+
+    const diff = dragOffset[boxIndex];
+    const threshold = 50; // Minimum drag distance
+
+    setIsDragging((prev) => ({ ...prev, [boxIndex]: false }));
+    setIsTransitioning((prev) => ({ ...prev, [boxIndex]: true }));
+
+    if (Math.abs(diff) > threshold) {
+      if (diff > 0) {
+        prevSlide(boxIndex);
+      } else {
+        nextSlide(boxIndex);
+      }
+    }
+
+    // Reset drag offset with smoother transition
+    setTimeout(() => {
+      setDragOffset((prev) => ({ ...prev, [boxIndex]: 0 }));
+    }, 50);
+
+    setTimeout(() => {
+      setIsTransitioning((prev) => ({ ...prev, [boxIndex]: false }));
+    }, 800);
+  };
+
+  const updateQuantity = (boxIndex: number, change: number) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [boxIndex]: Math.max(1, prev[boxIndex] + change),
+    }));
+  };
+
+  const handleAddToCart = (boxIndex: number) => {
+    // Handle add to cart functionality
+    console.log(
+      `Adding ${quantities[boxIndex]} of product ${buyBoxes[boxIndex].productId} to cart`
+    );
+  };
+
+  return (
+    <section
+      className="buy-boxes-section relative py-16 px-4 overflow-hidden bg-[#F5FFE9]"
+      style={{
+        backgroundImage: `url(${bgPricing})`,
+        backgroundSize: "75%",
+        backgroundPosition: "bottom",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
+      <div className="container mx-auto max-w-7xl relative z-10">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <img
+              src={arrowGreenPricing}
+              alt="Arrow"
+              className="w-[26px] h-[36px] hidden md:block"
+            />
+            <h2 className="text-3xl md:text-4xl lg:text-[52px] font-bold text-black">
+              Join Hello Ipanema Today
+            </h2>
+            <img
+              src={arrowGreenPricing}
+              alt="Arrow"
+              className="w-[26px] h-[36px] hidden md:block"
+            />
+          </div>
+
+          {/* Disclaimer */}
+          <div className="text-black px-6 py-3 rounded-lg inline-block font-normal text-sm md:text-base max-w-[360px]">
+            <p>
+              <span className="font-bold">🚨 August</span> has a high risk of
+              selling out{" "}
+              <span className="font-bold text-red-600 decoration-1 underline">
+                {randomSales}
+              </span>{" "}
+              purchases made today.
+            </p>
+          </div>
+        </div>
+
+        {/* Buy Boxes Grid */}
+        <div className="flex flex-col sm:grid sm:grid-cols-2 gap-8 max-w-6xl justify-center mx-auto sm:w-fit">
+          {buyBoxes.map((box, boxIndex) => (
+            <div
+              key={boxIndex}
+              className="buy-box bg-white border-[3px] border-[#639d3d] rounded-lg overflow-hidden shadow-lg lg:max-w-[415px]"
+            >
+              {/* Special Offer Banner */}
+              {box.id === 1 && (
+                <div className="bg-[#ECD241] text-black text-center py-[14px] font-bold text-[20px]">
+                  Special Offer
+                </div>
+              )}
+
+              {/* Product Title */}
+              <div className="p-4 text-center">
+                <h3 className="text-[28px] font-extrabold text-black mb-4 md:text-[32px] text-wrap leading-[28px] md:leading-[32px]">
+                  {box.title}
+                </h3>
+
+                {/* Image Slider */}
+                {box.images.length > 1 ? (
+                  <div className="relative mb-4">
+                    <div
+                      className="aspect-square bg-gray-100 rounded-lg overflow-hidden relative cursor-grab active:cursor-grabbing select-none"
+                      onTouchStart={(e) => handleTouchStart(boxIndex, e)}
+                      onTouchMove={(e) => handleTouchMove(boxIndex, e)}
+                      onTouchEnd={() => handleTouchEnd(boxIndex)}
+                      onMouseDown={(e) => handleMouseDown(boxIndex, e)}
+                      onMouseMove={(e) => handleMouseMove(boxIndex, e)}
+                      onMouseUp={() => handleMouseUp(boxIndex)}
+                      onMouseLeave={() => handleMouseUp(boxIndex)}
+                    >
+                      {/* Container for all images with ultra-smooth sliding */}
+                      <div
+                        className="flex w-full h-full"
+                        style={{
+                          transform: `translateX(${
+                            -((currentSlides[boxIndex] || 0) * 100) +
+                            (dragOffset[boxIndex] || 0) /
+                              (window.innerWidth * 0.3)
+                          }%)`,
+                          transition: isTransitioning[boxIndex]
+                            ? "transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+                            : "none",
+                        }}
+                      >
+                        {box.images.map((image, imageIndex) => (
+                          <img
+                            key={imageIndex}
+                            src={image}
+                            alt={`Product ${boxIndex + 1} - Image ${
+                              imageIndex + 1
+                            }`}
+                            className="w-full h-full object-cover flex-shrink-0"
+                            draggable={false}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Navigation Arrows with ultra-smooth transitions */}
+                      <button
+                        onClick={() => prevSlide(boxIndex)}
+                        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10"
+                      >
+                        <svg
+                          className="w-4 h-4 text-gray-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M15 19l-7-7 7-7"
+                          />
+                        </svg>
+                      </button>
+
+                      <button
+                        onClick={() => nextSlide(boxIndex)}
+                        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10"
+                      >
+                        <svg
+                          className="w-4 h-4 text-gray-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+
+                    {/* Thumbnail Navigation */}
+                    <div className="relative mt-3 overflow-hidden">
+                      <div
+                        className="flex gap-2 transition-all duration-700 ease-in-out"
+                        style={{
+                          transform: `translateX(${
+                            thumbnailScrollOffset[boxIndex] || 0
+                          }px)`,
+                          width: `${
+                            box.images.length *
+                            (window.innerWidth >= 768 ? 98 : 72)
+                          }px`,
+                        }}
+                      >
+                        {box.images.map((_, slideIndex) => (
+                          <button
+                            key={slideIndex}
+                            onClick={() => goToSlide(boxIndex, slideIndex)}
+                            className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-500 md:w-[90px] md:h-[90px] relative flex-shrink-0 ${
+                              currentSlides[boxIndex] === slideIndex
+                                ? "border-[#639d3d] scale-105 shadow-lg"
+                                : "border-gray-200 hover:border-gray-300 hover:scale-102"
+                            }`}
+                          >
+                            <img
+                              src={box.images[slideIndex]}
+                              alt={`Thumbnail ${slideIndex + 1}`}
+                              className="w-full h-full object-cover"
+                            />
+                            {/* Fade overlay for inactive thumbnails */}
+                            {currentSlides[boxIndex] !== slideIndex && (
+                              <div className="absolute inset-0 bg-white/30 transition-all duration-500 ease-in-out"></div>
+                            )}
+                            {/* Active indicator */}
+                            {currentSlides[boxIndex] === slideIndex && (
+                              <div className="absolute inset-0 ring-2 ring-[#639d3d] ring-opacity-60 rounded-lg transition-all duration-500 ease-in-out"></div>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+
+                      {/* Gradient overlays for scroll indication */}
+                      {box.images.length > 3 && (
+                        <>
+                          <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent pointer-events-none z-10"></div>
+                          <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none z-10"></div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="relative mb-4">
+                    <div className="aspect-square rounded-lg overflow-hidden relative">
+                      <img
+                        src={box.images[0]}
+                        alt={`Product ${boxIndex + 1}`}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Features List */}
+              <div className="px-4">
+                <div className="mb-6">
+                  {box.items.map((item, itemIndex) => (
+                    <div
+                      key={itemIndex}
+                      className="flex items-center justify-between py-3 border-b border-[#639d3d]/20"
+                    >
+                      <div className="flex items-center gap-3">
+                        {item.isIncluded ? (
+                          <div>
+                            <Check
+                              className="w-5 h-5 text-[#639d3d]"
+                              strokeWidth={3}
+                            />
+                          </div>
+                        ) : (
+                          <img
+                            src={crossGreen}
+                            alt="Feature icon"
+                            className="w-4 h-4"
+                          />
+                        )}
+                        <span
+                          className={`font-bold text-sm md:text-base ${
+                            item.isIncluded ? "text-black" : "text-gray-400"
+                          }`}
+                        >
+                          {item.isIncluded && box.id === 1 ? (
+                            <>
+                              <span className="text-[#639D3D]">
+                                {item.text.split(" ")[0]}
+                              </span>
+                              {" " + item.text.split(" ").slice(1).join(" ")}
+                            </>
+                          ) : (
+                            item.text
+                          )}
+                        </span>
+                      </div>
+                      {item.price && (
+                        <span
+                          className={`font-bold text-sm md:text-base ${
+                            item.isStrikethrough
+                              ? "text-gray-400 relative rotated-strikethrough"
+                              : "text-gray-700"
+                          }`}
+                        >
+                          {item.price}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+
+                  {/* Free USA Shipping */}
+                  <div className="flex items-center justify-between py-3 border-b border-[#639d3d]/20">
+                    <div className="flex items-center gap-3">
+                      <div>
+                        <Check
+                          className="w-5 h-5 text-[#639d3d]"
+                          strokeWidth={3}
+                        />
+                      </div>
+                      <span className="font-semibold text-sm md:text-base text-black">
+                        Free USA Shipping!
+                      </span>
+                    </div>
+                    <span className="font-bold text-sm md:text-base text-black relative rotated-strikethrough">
+                      $12
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pricing */}
+              <div className="px-4 mb-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center border border-gray-300 rounded-lg">
+                    <button
+                      onClick={() => updateQuantity(boxIndex, -1)}
+                      className="px-3 py-2 hover:bg-gray-100 transition-colors"
+                      disabled={quantities[boxIndex] <= 1}
+                    >
+                      -
+                    </button>
+                    <span className="px-4 py-2 font-semibold">
+                      {quantities[boxIndex]}
+                    </span>
+                    <button
+                      onClick={() => updateQuantity(boxIndex, 1)}
+                      className="px-3 py-2 hover:bg-gray-100 transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div></div>
+
+                  <div className="flex flex-row text-right gap-3.5">
+                    {box.originalPrice && (
+                      <div className="text-[24px] md:text-[36px] font-normal text-black line-through decoration-red-500">
+                        {box.originalPrice}
+                      </div>
+                    )}
+                    <div className="text-[24px] md:text-[36px] font-extrabold text-black">
+                      {box.actualPrice}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Add to Cart Button */}
+              <div className="px-4 mb-4">
+                <button
+                  onClick={() => handleAddToCart(boxIndex)}
+                  className="uppercase w-full bg-[#00ad21] hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg"
+                >
+                  <img src={iconCart} alt="Cart" className="w-6 h-6" />
+                  Add to Cart
+                  <img src={iconArrow} alt="Arrow" className="w-3 h-4" />
+                </button>
+              </div>
+
+              {/* Checklist */}
+              <div className="px-4 mb-4">
+                <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-2 text-sm text-black font-medium">
+                  {box.id === 1 ? (
+                    <>
+                      {" "}
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-2.5 h-2 text-white"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 3L4 5L8 1"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <span className="text-[12px]">Delivered monthly</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-2.5 h-2 text-white"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 3L4 5L8 1"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <span className="text-[12px]">365 Day Guarantee</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-2.5 h-2 text-white"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 3L4 5L8 1"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <span className="text-[12px]">
+                          Online portal for easy cancel, skip, or pause.
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {" "}
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-2.5 h-2 text-white"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 3L4 5L8 1"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <span className="text-[12px]">
+                          60-Day Money Back Guarantee
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                          <svg
+                            className="w-2.5 h-2 text-white"
+                            viewBox="0 0 10 6"
+                            fill="none"
+                          >
+                            <path
+                              d="M2 3L4 5L8 1"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <span className="text-[12px]">Free Shipping+</span>
+                      </div>
+                    </>
+                  )}
+                  {/*                   <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-2.5 h-2 text-white"
+                        viewBox="0 0 10 6"
+                        fill="none"
+                      >
+                        <path
+                          d="M2 3L4 5L8 1"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-[12px]">
+                      60-Day Money Back Guarantee
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-[#32CD32] rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-2.5 h-2 text-white"
+                        viewBox="0 0 10 6"
+                        fill="none"
+                      >
+                        <path
+                          d="M2 3L4 5L8 1"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <span className="text-[12px]">Free Shipping+</span>
+                  </div> */}
+                </div>
+              </div>
+
+              {/* Divider */}
+              <hr className="bg-[#639d3d] h-px border-none mx-4" />
+
+              {/* Shipping Calculator */}
+              <div className="flex justify-center p-4 text-center text-sm text-[#2f0147] max-w-[284px] mx-auto">
+                <div className="flex flex-col items-center justify-center gap-1">
+                  <p className="text-black">
+                    <strong className="text-black">{shippingDate}</strong> if
+                    ordered within{" "}
+                    <span className="text-[#00ad21] font-semibold">
+                      {remainingTime}
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default BuyBoxesSection;

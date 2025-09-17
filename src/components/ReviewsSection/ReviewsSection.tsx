@@ -422,11 +422,11 @@ const ReviewsSection: React.FC = () => {
 
         {/* Reviews Controls */}
         <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-4 items-center w-full">
             <select
               value={sortFilter}
               onChange={(e) => setSortFilter(e.target.value)}
-              className="px-4 py-3 border border-gray-300 rounded-md bg-white text-sm min-w-[150px]"
+              className="flex px-3 py-2 border border-gray-300 rounded-md bg-white text-sm w-full max-w-[140px] sm:min-w-[150px]"
             >
               <option value="most-recent">Most Recent</option>
               <option value="highest-rating">Highest Rating</option>
@@ -436,7 +436,7 @@ const ReviewsSection: React.FC = () => {
             <select
               value={photoFilter}
               onChange={(e) => setPhotoFilter(e.target.value)}
-              className="px-4 py-3 border border-gray-300 rounded-md bg-white text-sm min-w-[120px]"
+              className="flex px-3 py-2 border border-gray-300 rounded-md bg-white text-sm w-full max-w-[140px] sm:min-w-[120px]"
             >
               <option value="all">All Reviews</option>
               <option value="with-photos">With Photos</option>
