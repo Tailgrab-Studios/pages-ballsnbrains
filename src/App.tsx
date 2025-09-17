@@ -20,6 +20,7 @@ import ReviewsSection from "./components/ReviewsSection";
 import ProductComparison from "./components/ProductComparison";
 import SoldOutAlert from "./components/SoldOutAlert";
 import BuyBoxesSection from "./components/BuyBoxesSection";
+import ReviewsShowcase from "./components/ReviewsShowcase";
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
     enabled: true,
@@ -52,6 +53,7 @@ function App() {
       <FacilityVideoSection />
       <GLP1Timeline />
       <ClinicalStudySection />
+      <ReviewsShowcase />
       <VideoSection />
       <ProductComparison />
       <SoldOutAlert />
