@@ -1,4 +1,5 @@
 import React from "react";
+import LazyImage from "../LazyImage/LazyImage";
 import type { SuperfoodItem as SuperfoodItemType } from "./constants";
 
 interface SuperfoodItemProps {
@@ -9,11 +10,12 @@ export const SuperfoodItem: React.FC<SuperfoodItemProps> = ({ item }) => {
   return (
     <div className="flex flex-col gap-[5px] justify-center items-center">
       <div className="w-[124px] max-xl:w-[84px] max-lg:w-[74px] max-md:w-[64px]">
-        <img
+        <LazyImage
           src={item.image}
           alt={item.alt}
           className="w-full h-auto object-contain"
-          loading="lazy"
+          width={1081}
+          height={1081}
         />
       </div>
       <div

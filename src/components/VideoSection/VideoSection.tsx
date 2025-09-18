@@ -1,4 +1,5 @@
 import React from "react";
+import { LazyVideo } from "../LazyVideo";
 import gif1 from "../../assets/videos/Gif-1.webm";
 import gif2 from "../../assets/videos/Gif-2.webm";
 import gif3 from "../../assets/videos/Gif-3.webm";
@@ -17,27 +18,29 @@ const VideoStep: React.FC<VideoStepProps> = ({
   subtitle,
 }) => {
   return (
-    <div className="relative w-full text-center flex flex-col gap-4 sm:gap-6 justify-center items-center mr-0 sm:mr-2.5 max-sm:mt-[30px]">
+    <article className="relative w-full text-center flex flex-col gap-4 sm:gap-6 justify-center items-center mr-0 sm:mr-2.5 max-sm:mt-[30px]">
       <div
         className="mb-[20px] max-sm:absolute max-sm:-top-[20px] relative z-10 w-[50px] h-[50px] sm:w-[60px] sm:h-[60px] md:w-[70px] md:h-[70px] text-[24px] sm:text-[30px] border-[5px] sm:border-[8px] md:border-[10px] text-white font-bold flex items-center justify-center rounded-full"
         style={{
           backgroundColor: "#50723a",
           borderColor: "#639d3d",
         }}
+        aria-label={`Step ${stepNumber}`}
       >
         {stepNumber}
       </div>
 
-      <video
+      <LazyVideo
         className="w-full border-4 md:border-[5px] rounded-3xl shadow-lg max-w-[305px] sm:max-w-[350px] object-cover sm:h-[484px]"
         style={{ borderColor: "#639d3d" }}
+        src={videoSrc}
         autoPlay
         loop
         muted
         playsInline
-      >
-        <source src={videoSrc} type="video/webm" />
-      </video>
+        preloadStrategy="metadata"
+        aria-label={`Step ${stepNumber}: ${title}`}
+      />
 
       <div className="leading-[28px] text-[20px] sm:text-[21px] md:leading-[32px] md:text-[26px] font-extrabold mt-4">
         <p style={{ color: "black" }}>{title}</p>
@@ -48,7 +51,7 @@ const VideoStep: React.FC<VideoStepProps> = ({
           <p>{subtitle}</p>
         </div>
       )}
-    </div>
+    </article>
   );
 };
 
@@ -78,14 +81,15 @@ const VideoSection: React.FC = () => {
       className="relative bg-white bg-no-repeat bg-center"
       id="how-to-use"
       style={{ backgroundColor: "#ffe5a5" }}
+      aria-labelledby="how-to-use-title"
     >
       <div className="max-w-[1300px] mx-auto w-full px-[15px]">
         <div className="mx-auto text-center relative w-full py-8 md:py-16 flex flex-col gap-5">
-          <div className="font-extrabold">
-            <h2 className="text-black text-[27px] md:text-[34px] lg:text-[52px]">
+          <header className="font-extrabold">
+            <h2 id="how-to-use-title" className="text-black text-[27px] md:text-[34px] lg:text-[52px]">
               How To Use
             </h2>
-          </div>
+          </header>
 
           <div className="relative mt-10 flex flex-wrap sm:flex-nowrap justify-between items-start max-sm:before:hidden before:absolute before:content-[''] before:top-[30px] before:md:top-[35px] before:left-[15%] before:w-[70%] before:h-[3px] before:border-dotted before:border-t-[4px] before:border-[#2f0147]">
             {steps.map((step, index) => (

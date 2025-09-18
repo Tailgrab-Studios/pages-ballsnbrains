@@ -1,7 +1,7 @@
 import React from "react";
 import checkIcon from "../../assets/images/icons/green-check.svg";
 import canetinhas from "../../assets/images/canetinhas.png";
-import UmaUnidade from "../../assets/images/bottle/1-unidade.png";
+import UmaUnidade from "../../assets/images/bottle/1-unidade.webp";
 
 // Placeholder SVG for cross icon
 const CrossIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -30,6 +30,8 @@ interface ComparisonRowProps {
   isLast?: boolean;
 }
 
+import LazyImage from "../LazyImage/LazyImage";
+
 const ComparisonRow: React.FC<ComparisonRowProps> = ({
   leftIcon,
   rightIcon,
@@ -46,12 +48,12 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({
       <div className="product-comparison__column-one flex items-center justify-center flex-1 px-[1%] py-[3%] sm:py-[1%] basis-[28%] sm:basis-[30%]">
         <div className="product-comparison__column-one-icon flex justify-center items-center">
           {leftIcon === "check" ? (
-            <img
+            <LazyImage
               src={checkIcon}
               className="w-[25px] h-auto sm:w-[41px]"
-              width="41"
-              height="41"
               alt="Check mark"
+              width={60}
+              height={60}
             />
           ) : (
             <CrossIcon className="w-[25px] h-auto sm:w-[41px]" />
@@ -71,12 +73,12 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({
       <div className="product-comparison__column-three flex items-center justify-center flex-1 px-[1%] py-[3%] sm:py-[1%] basis-[28%] sm:basis-[30%]">
         <div className="product-comparison__column-one-icon flex justify-center items-center">
           {rightIcon === "check" ? (
-            <img
+            <LazyImage
               src={checkIcon}
               className="w-[25px] h-auto sm:w-[41px]"
-              width="41"
-              height="41"
               alt="Check mark"
+              width={60}
+              height={60}
             />
           ) : (
             <CrossIcon className="w-[25px] h-auto sm:w-[41px]" />
@@ -206,6 +208,9 @@ const ProductComparison: React.FC = () => {
                       src={UmaUnidade}
                       alt=""
                       className="w-[55px] sm:w-[112px] h-auto"
+                      loading="lazy"
+                      width={112}
+                      height={112}
                     />
                   </div>
                   <div className="product-comparison__column-one-title px-2 sm:px-4 my-6">
@@ -240,6 +245,9 @@ const ProductComparison: React.FC = () => {
                       src={canetinhas}
                       alt=""
                       className="w-[85px] sm:w-[250px] h-auto"
+                      loading="lazy"
+                      width={250}
+                      height={250}
                     />
                   </div>
                   <div className="product-comparison__column-three-title px-2 sm:px-4 my-6">

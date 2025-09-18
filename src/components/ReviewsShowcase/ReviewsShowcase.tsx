@@ -1,4 +1,5 @@
 import React from "react";
+import LazyBackground from "../LazyBackground/LazyBackground";
 
 // Import images
 import coments01 from "../../assets/images/coments-01.webp";
@@ -35,17 +36,18 @@ const ReviewItem: React.FC<ReviewItemProps> = ({
             style={{ borderRadius: "12px" }}
             src={commentImage}
             alt="Customer review"
-            width="100%"
-            height="100%"
+            width={512}
+            height={341}
             className="min-h-[129px] sm:min-h-[274px] md:min-h-[275px]"
+            loading="lazy"
           />
         </div>
 
-        <div
+        <LazyBackground
+          src={elementImage}
+          backgroundSize="contain"
+          backgroundRepeat="no-repeat"
           style={{
-            backgroundImage: `url(${elementImage})`,
-            backgroundSize: "contain",
-            backgroundRepeat: "no-repeat",
             width: "970px",
             height: "615px",
           }}

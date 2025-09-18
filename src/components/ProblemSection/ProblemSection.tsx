@@ -13,8 +13,8 @@ const ProblemSection: React.FC = () => {
                 className="responsive-image rounded-[15px] mb-0 w-[290px] min-h-[240px] object-cover lg:w-auto lg:min-h-auto border-[5px] border-[#639d3d]"
                 src={ProblemLady1}
                 alt="Image"
-                width="400"
-                height="440"
+                width={400}
+                height={440}
                 loading="lazy"
                 sizes="(max-width: 479px) 480px, (max-width: 767px) 768px, (max-width: 1019px) 1020px, (max-width: 1279px) 1280px"
               />
@@ -53,9 +53,10 @@ const ProblemSection: React.FC = () => {
                   className="responsive-image rounded-[15px] mb-0 border-[3px] border-[#639d3d] w-full"
                   src={ProblemLady1}
                   alt="Image"
-                  width="400"
-                  height="440"
+                  width={400}
+                  height={440}
                   loading="lazy"
+                  fetchPriority="low"
                   sizes="(max-width: 479px) 480px, (max-width: 767px) 768px, (max-width: 1019px) 1020px, (max-width: 1279px) 1280px"
                 />
               </div>

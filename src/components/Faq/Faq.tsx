@@ -113,37 +113,42 @@ const FaqItemComponent: React.FC<FaqItemProps> = ({
 
       {/* Conteúdo principal */}
       <div className="relative z-10 w-full bg-white border-[3px] px-[10px] sm:px-[25px] rounded-[8px] mb-[25px] border-[#639d3d] transition-all duration-300">
-        <div
-          className="flex items-center justify-between w-full text-left text-black text-[17px] sm:text-[22px] py-[10px] sm:py-[20px] tracking-[0.3px] font-[800] cursor-pointer rounded-[10px]"
+        <button
+          className="flex items-center justify-between w-full text-left text-black text-[17px] sm:text-[22px] py-[10px] sm:py-[20px] tracking-[0.3px] font-[800] cursor-pointer rounded-[10px] focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2 hover:bg-gray-50 transition-colors"
           onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={`faq-answer-${item.id}`}
+          id={`faq-button-${item.id}`}
         >
-          <p className="w-full">{item.question}</p>
+          <span className="w-full">{item.question}</span>
           <span
             className={`w-[15px] sm:h-[15px] sm:min-w-[20px] sm:min-h-[20px] transition-all duration-300 ${
               isOpen ? "rotate-45" : "rotate-0"
             }`}
+            aria-hidden="true"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              focusable="false"
               className="icon icon-plus"
               fill="none"
               viewBox="0 0 10 10"
             >
               <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z"
-                fill="currentColor"
-              />
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z"
+              fill="currentColor"
+            />
             </svg>
           </span>
-        </div>
+        </button>
         <div
           className={`overflow-hidden transition-all duration-300 w-full bg-white ${
             isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
+          id={`faq-answer-${item.id}`}
+          role="region"
+          aria-labelledby={`faq-button-${item.id}`}
         >
           <div className="w-full text-[17px] sm:text-[19px] mb-[15px] leading-[25px] sm:leading-[27px] tracking-normal text-black font-normal">
             <p

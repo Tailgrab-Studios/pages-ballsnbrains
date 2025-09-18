@@ -1,10 +1,12 @@
 import { Check } from "lucide-react";
 import React, { useState, useEffect } from "react";
+import LazyImage from "./LazyImage/LazyImage";
+import LazyBackground from "./LazyBackground/LazyBackground";
 import crossGreen from "./../assets/images/icons/point-cross.webp";
 import oneBottleWithUsFlag from "./../assets/images/bottle/made-in-usa.png";
 import iconCart from "./../assets/images/icons/cart-button.webp";
 import iconArrow from "./../assets/images/icons/arrow-button.webp";
-import bgPricing from "./../assets/images/backgrounds/bg-pricing.png";
+import bgPricing from "./../assets/images/backgrounds/bg-pricing.webp";
 import arrowGreenPricing from "./../assets/images/icons/arrow-green-pricing.png";
 
 interface BuyBoxItem {
@@ -397,31 +399,33 @@ const BuyBoxesSection: React.FC = () => {
   };
 
   return (
-    <section
+    <LazyBackground
+      src={bgPricing}
+      backgroundSize="75%"
+      backgroundPosition="bottom"
+      backgroundRepeat="no-repeat"
       className="buy-boxes-section relative py-16 px-4 overflow-hidden bg-[#F5FFE9]"
-      style={{
-        backgroundImage: `url(${bgPricing})`,
-        backgroundSize: "75%",
-        backgroundPosition: "bottom",
-        backgroundRepeat: "no-repeat",
-      }}
     >
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-4 mb-6">
-            <img
+            <LazyImage
               src={arrowGreenPricing}
               alt="Arrow"
               className="w-[26px] h-[36px] hidden md:block"
+              width={26}
+              height={36}
             />
             <h2 className="text-3xl md:text-4xl lg:text-[52px] font-bold text-black">
               Join Hello Ipanema Today
             </h2>
-            <img
+            <LazyImage
               src={arrowGreenPricing}
               alt="Arrow"
               className="w-[26px] h-[36px] hidden md:block"
+              width={26}
+              height={36}
             />
           </div>
 
@@ -486,14 +490,15 @@ const BuyBoxesSection: React.FC = () => {
                         }}
                       >
                         {box.images.map((image, imageIndex) => (
-                          <img
+                          <LazyImage
                             key={imageIndex}
                             src={image}
                             alt={`Product ${boxIndex + 1} - Image ${
                               imageIndex + 1
                             }`}
                             className="w-full h-full object-cover flex-shrink-0"
-                            draggable={false}
+                            width={400}
+                            height={400}
                           />
                         ))}
                       </div>
@@ -501,7 +506,8 @@ const BuyBoxesSection: React.FC = () => {
                       {/* Navigation Arrows with ultra-smooth transitions */}
                       <button
                         onClick={() => prevSlide(boxIndex)}
-                        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10"
+                        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                        aria-label={`Previous image for ${box.title}`}
                       >
                         <svg
                           className="w-4 h-4 text-gray-600"
@@ -520,7 +526,8 @@ const BuyBoxesSection: React.FC = () => {
 
                       <button
                         onClick={() => nextSlide(boxIndex)}
-                        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10"
+                        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow-md transition-all duration-300 ease-out hover:scale-105 active:scale-95 z-10 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                        aria-label={`Next image for ${box.title}`}
                       >
                         <svg
                           className="w-4 h-4 text-gray-600"
@@ -556,16 +563,21 @@ const BuyBoxesSection: React.FC = () => {
                           <button
                             key={slideIndex}
                             onClick={() => goToSlide(boxIndex, slideIndex)}
-                            className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-500 md:w-[90px] md:h-[90px] relative flex-shrink-0 ${
+                            className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-500 md:w-[90px] md:h-[90px] relative flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2 ${
                               currentSlides[boxIndex] === slideIndex
                                 ? "border-[#639d3d] scale-105 shadow-lg"
                                 : "border-gray-200 hover:border-gray-300 hover:scale-102"
                             }`}
+                            aria-label={`Go to image ${slideIndex + 1} of ${
+                              box.title
+                            }`}
                           >
-                            <img
+                            <LazyImage
                               src={box.images[slideIndex]}
                               alt={`Thumbnail ${slideIndex + 1}`}
                               className="w-full h-full object-cover"
+                              width={64}
+                              height={64}
                             />
                             {/* Fade overlay for inactive thumbnails */}
                             {currentSlides[boxIndex] !== slideIndex && (
@@ -591,10 +603,12 @@ const BuyBoxesSection: React.FC = () => {
                 ) : (
                   <div className="relative mb-4">
                     <div className="aspect-square rounded-lg overflow-hidden relative">
-                      <img
+                      <LazyImage
                         src={box.images[0]}
                         alt={`Product ${boxIndex + 1}`}
                         className="w-full h-full object-contain"
+                        width={400}
+                        height={400}
                       />
                     </div>
                   </div>
@@ -618,10 +632,12 @@ const BuyBoxesSection: React.FC = () => {
                             />
                           </div>
                         ) : (
-                          <img
+                          <LazyImage
                             src={crossGreen}
                             alt="Feature icon"
                             className="w-4 h-4"
+                            width={16}
+                            height={16}
                           />
                         )}
                         <span
@@ -681,8 +697,9 @@ const BuyBoxesSection: React.FC = () => {
                   <div className="flex items-center border border-gray-300 rounded-lg">
                     <button
                       onClick={() => updateQuantity(boxIndex, -1)}
-                      className="px-3 py-2 hover:bg-gray-100 transition-colors"
+                      className="px-3 py-2 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
                       disabled={quantities[boxIndex] <= 1}
+                      aria-label={`Decrease quantity for ${box.title}`}
                     >
                       -
                     </button>
@@ -691,7 +708,8 @@ const BuyBoxesSection: React.FC = () => {
                     </span>
                     <button
                       onClick={() => updateQuantity(boxIndex, 1)}
-                      className="px-3 py-2 hover:bg-gray-100 transition-colors"
+                      className="px-3 py-2 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                      aria-label={`Increase quantity for ${box.title}`}
                     >
                       +
                     </button>
@@ -716,11 +734,24 @@ const BuyBoxesSection: React.FC = () => {
               <div className="px-4 mb-4">
                 <button
                   onClick={() => handleAddToCart(boxIndex)}
-                  className="uppercase w-full bg-[#00ad21] hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg"
+                  className="uppercase w-full bg-[#00ad21] hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                  aria-label={`Add ${box.title} to cart`}
                 >
-                  <img src={iconCart} alt="Cart" className="w-6 h-6" />
+                  <LazyImage
+                    src={iconCart}
+                    alt="Shopping cart icon"
+                    className="w-6 h-6"
+                    width={27}
+                    height={24}
+                  />
                   Add to Cart
-                  <img src={iconArrow} alt="Arrow" className="w-3 h-4" />
+                  <LazyImage
+                    src={iconArrow}
+                    alt="Arrow icon"
+                    className="w-3 h-4"
+                    width={12}
+                    height={14}
+                  />
                 </button>
               </div>
 
@@ -890,7 +921,7 @@ const BuyBoxesSection: React.FC = () => {
           ))}
         </div>
       </div>
-    </section>
+    </LazyBackground>
   );
 };
 

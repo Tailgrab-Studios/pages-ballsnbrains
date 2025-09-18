@@ -2,25 +2,54 @@ import Header from "./components/Header/Header";
 import TopHeadline from "./components/Header/TopHeadline";
 import Advertorial from "./components/Advertorial/Advertorial";
 import ProblemSection from "./components/ProblemSection";
-import FounderSection from "./components/FounderSection/FounderSection";
-import BrazilianBodySection from "./components/BrazilianBodySection";
-import BrazilianBeachBodySection from "./components/BrazilianBeachBodySection";
-import BrazilianStorySection from "./components/BrazilianStorySection";
-import BenefitBoxSection from "./components/BenefitBoxSection";
-import SuperfoodsSection from "./components/SuperfoodsSection/SuperfoodsSection";
-import { VideoSection, FacilityVideoSection } from "./components/VideoSection";
-import Faq from "./components/Faq/Faq";
-import Footer from "./components/Footer/Footer";
 import StickyBuyBar from "./components/StickyBuyBar/StickyBuyBar";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
-import ClinicalStudySection from "./components/ClinicalStudySection/ClinicalStudySection";
-import { GLP1Timeline } from "./components/Timeline/glp1-timeline";
-import ReviewsSection from "./components/ReviewsSection";
-import ProductComparison from "./components/ProductComparison";
 import SoldOutAlert from "./components/SoldOutAlert";
 import BuyBoxesSection from "./components/BuyBoxesSection";
 import ReviewsShowcase from "./components/ReviewsShowcase";
+import { Suspense, lazy } from "react";
+
+// Lazy load components below the fold
+const FounderSection = lazy(
+  () => import("./components/FounderSection/FounderSection")
+);
+const BrazilianBodySection = lazy(
+  () => import("./components/BrazilianBodySection")
+);
+const BrazilianBeachBodySection = lazy(
+  () => import("./components/BrazilianBeachBodySection")
+);
+const BrazilianStorySection = lazy(
+  () => import("./components/BrazilianStorySection")
+);
+const BenefitBoxSection = lazy(() => import("./components/BenefitBoxSection"));
+const SuperfoodsSection = lazy(
+  () => import("./components/SuperfoodsSection/SuperfoodsSection")
+);
+const VideoSection = lazy(() =>
+  import("./components/VideoSection").then((module) => ({
+    default: module.VideoSection,
+  }))
+);
+const FacilityVideoSection = lazy(() =>
+  import("./components/VideoSection").then((module) => ({
+    default: module.FacilityVideoSection,
+  }))
+);
+const Faq = lazy(() => import("./components/Faq/Faq"));
+const Footer = lazy(() => import("./components/Footer/Footer"));
+const ClinicalStudySection = lazy(
+  () => import("./components/ClinicalStudySection/ClinicalStudySection")
+);
+const GLP1Timeline = lazy(() =>
+  import("./components/Timeline/glp1-timeline").then((module) => ({
+    default: module.GLP1Timeline,
+  }))
+);
+const ReviewsSection = lazy(() => import("./components/ReviewsSection"));
+const ProductComparison = lazy(() => import("./components/ProductComparison"));
+
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
     enabled: true,
@@ -44,24 +73,28 @@ function App() {
         <Header />
         <Advertorial />
       </div>
-      <FounderSection />
-      <BrazilianBodySection />
-      <BrazilianStorySection />
-      <BenefitBoxSection />
+      <Suspense fallback={<div>Loading...</div>}>
+        <FounderSection />
+        <BrazilianBodySection />
+        <BrazilianStorySection />
+        <BenefitBoxSection />
+      </Suspense>
       <ProblemSection />
-      <SuperfoodsSection />
-      <FacilityVideoSection />
-      <GLP1Timeline />
-      <ClinicalStudySection />
-      <ReviewsShowcase />
-      <VideoSection />
-      <ProductComparison />
-      <SoldOutAlert />
-      <BrazilianBeachBodySection />
-      <BuyBoxesSection />
-      <ReviewsSection />
-      <Faq />
-      <Footer />
+      <Suspense fallback={<div>Loading...</div>}>
+        <SuperfoodsSection />
+        <FacilityVideoSection />
+        <GLP1Timeline />
+        <ClinicalStudySection />
+        <ReviewsShowcase />
+        <VideoSection />
+        <ProductComparison />
+        <SoldOutAlert />
+        <BrazilianBeachBodySection />
+        <BuyBoxesSection />
+        <ReviewsSection />
+        <Faq />
+        <Footer />
+      </Suspense>
       <StickyBuyBar
         productName="Bom Dia GLP-1"
         price="$54"

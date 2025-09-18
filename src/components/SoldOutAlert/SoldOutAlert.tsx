@@ -1,4 +1,5 @@
 import React from "react";
+import { LazyImage } from "../LazyImage";
 import bg from "../../assets/images/backgrounds/bg-highdemand.png";
 import bgMobile from "../../assets/images/backgrounds/bg-mobile-highdemand.png";
 
@@ -64,11 +65,9 @@ const SoldOutAlert: React.FC = () => {
       <div className="flex w-full p-4 max-w-[1140px] mx-auto lg:xl:py-[52px] xl:py-[70px]">
         <div className="relative overflow-clip w-full flex items-center sm:grid sm:grid-cols-2 max-sm:flex-col max-sm:gap-[10px] max-sm:rounded-[20px] max-sm:border-[3px] max-sm:border-[#639d3d] bg-[#ef9f29] sm:py-[32px] md:py-[82px] lg:py-[112px] xl:py-[124px]">
           {/* Desktop background image */}
-          <img
+          <LazyImage
             src={bg}
-            alt=""
-            width="auto"
-            height="auto"
+            alt="High demand alert background with Brazilian superfoods"
             className="absolute w-full max-sm:hidden max-w-[1140px] aspect-[1280/523] sm:aspect-[1180/523] md:aspect-[1280/523] lg:aspect-[1280/623] bg-cover p-2"
           />
 
@@ -76,13 +75,12 @@ const SoldOutAlert: React.FC = () => {
           <div className="border-[#639d3d] sm:hidden">
             <div className="border-[#639d3d]">
               <div className="w-full relative">
-                <img
+                <LazyImage
                   className="border-[#639d3d] rounded-none mb-0 w-full"
                   src={bgMobile}
-                  alt="Pot"
-                  width="410"
-                  height="520"
-                  loading="lazy"
+                  alt="High demand alert - Brazilian superfoods product"
+                  width={410}
+                  height={520}
                 />
               </div>
             </div>

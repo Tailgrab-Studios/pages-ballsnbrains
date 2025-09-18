@@ -1,4 +1,5 @@
 import React from "react";
+import LazyImage from "../LazyImage/LazyImage";
 import maferImage from "../../assets/images/Mafer 3.webp";
 import xImage from "../../assets/images/x.webp";
 
@@ -38,19 +39,19 @@ const BrazilianBodySection: React.FC = () => {
       <div className="relative overflow-hidden bg-[#ffe5a5]">
         <div className="max-w-[1170px] mx-auto px-4 py-3 lg:py-10 relative z-10 rounded-[20px]">
           <div className="flex flex-col min-w-full">
-            <div className="flex justify-between flex-col sm:flex-row-reverse">
+            <div className="flex justify-between flex-col sm:flex-row-reverse md:gap-[32px]">
               {/* Image Container */}
               <div className="sm:mr-[25px] max-sm:basis-0 flex justify-center self-center sm:basis-[34%] order-2 sm:order-1 w-full sm:w-auto">
                 <div className="relative w-full sm:w-fit">
                   <div className="relative z-[2] w-full sm:max-w-[380px]">
-                    <img
+                    <LazyImage
                       src={maferImage}
                       alt="Brazilian woman representing body confidence"
-                      width={400}
-                      height={440}
-                      loading="lazy"
                       className="rounded-[15px] md:rounded-[15px] sm:rounded-[10px] mb-0 w-full sm:max-w-[380px]"
-                      sizes="(max-width: 479px) 100vw, (max-width: 767px) 350px, (max-width: 1019px) 380px, 380px"
+                      priority="high"
+                      eager={true}
+                      width={1080}
+                      height={1440}
                     />
                   </div>
                 </div>
@@ -103,14 +104,13 @@ const BrazilianBodySection: React.FC = () => {
               <div className="sm:mr-[25px] max-sm:basis-0 flex sm:basis-[34%] justify-end lg:basis-[50%] order-2 sm:order-1 w-full sm:w-auto">
                 <div className="relative w-full sm:w-fit">
                   <div className="relative z-[2] w-full sm:max-w-[380px]">
-                    <img
+                    <LazyImage
                       src={xImage}
                       alt="Diet struggles representation"
-                      width={400}
-                      height={440}
-                      loading="lazy"
                       className="rounded-[15px] md:rounded-[15px] sm:rounded-[12px] mb-0 w-full sm:max-w-[380px]"
-                      sizes="(max-width: 479px) 100vw, (max-width: 767px) 350px, (max-width: 1019px) 380px, 380px"
+                      priority="low"
+                      width={400}
+                      height={222}
                     />
                   </div>
                 </div>

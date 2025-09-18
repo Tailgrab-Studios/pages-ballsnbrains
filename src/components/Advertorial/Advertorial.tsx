@@ -9,18 +9,21 @@ import advertorialImage6 from "../../assets/images/advertorial-6.webp";
 import advertorialImage7 from "../../assets/images/advertorial-7.webp";
 import advertorialWarranty from "../../assets/images/advertorial-warranty.webp";
 import AnimatedCard from "./AnimatedCard";
+import LazyImage from "../LazyImage/LazyImage";
+import LazyBackground from "../LazyBackground/LazyBackground";
 
 const Advertorial = () => {
   return (
     <div className="pt-6">
       {/* Autor e data */}
       <div className="flex items-center bg-zinc-800 rounded-lg p-3 w-fit text-sm md:text-base text-white">
-        <img
+        <LazyImage
           src={authorImage}
           alt="Author Image"
-          className="w-10 h-10 rounded-full mr-3"
-          loading="lazy"
-          decoding="async"
+          className="rounded-full mr-3 object-cover"
+          width={40}
+          height={40}
+          eager={false}
         />
         <div className="flex items-center gap-2">
           <span className="font-medium">Posted by Jenifer Smith</span>
@@ -45,12 +48,12 @@ const Advertorial = () => {
             more out of control with food than any country in the world.
           </p>
 
-          <img
+          <LazyImage
             src={advertorialImage1}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1200}
+            height={619}
           />
 
           <p className="mb-4">
@@ -64,12 +67,12 @@ const Advertorial = () => {
             fiber-rich foods from nature everyday.
           </p>
 
-          <img
+          <LazyImage
             src={advertorialImage2}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1201}
+            height={458}
           />
 
           <p className="mb-4">
@@ -81,12 +84,12 @@ const Advertorial = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
             Your Body Wasn’t Designed for the Modern American Diet
           </h2>
-          <img
+          <LazyImage
             src={advertorialImage3}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1200}
+            height={655}
           />
 
           <div className="flex flex-col md:flex-row gap-4 mt-6 mb-8">
@@ -136,12 +139,12 @@ const Advertorial = () => {
             But American food companies got greedy. And we’ve paid the price
           </p>
 
-          <img
+          <LazyImage
             src={advertorialImage4}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1200}
+            height={639}
           />
 
           <p className="mb-4">
@@ -170,12 +173,12 @@ const Advertorial = () => {
             to do what beautiful and sexy, average Brazilian women do everyday.
           </p>
 
-          <img
+          <LazyImage
             src={advertorialImage5}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1536}
+            height={1024}
           />
 
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
@@ -188,12 +191,12 @@ const Advertorial = () => {
             abandoned real nutrition.
           </p>
 
-          <img
+          <LazyImage
             src={advertorialImage6}
             alt="Advertorial Image"
             className="w-full rounded-lg my-5"
-            loading="lazy"
-            decoding="async"
+            width={1080}
+            height={1433}
           />
 
           <p className="mb-4">
@@ -203,13 +206,11 @@ const Advertorial = () => {
           </p>
 
           {/* Componente de superfoods com layout como no HTML fornecido usando rem/em */}
-          <div
-            style={{
-              backgroundImage: `url(${advertorialImage7})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
+          <LazyBackground
+            src={advertorialImage7}
+            backgroundSize="cover"
+            backgroundPosition="center"
+            backgroundRepeat="no-repeat"
             className="flex flex-col justify-between sm:flex-row overflow-hidden bg-[#FFF0F5] rounded-[0.625rem] p-[0.625rem] max-sm:pb-[12.5rem] mb-[0.9375rem] sm:mb-[1.25rem] relative"
           >
             <div className="absolute bottom-0 right-0 sm:hidden">
@@ -297,7 +298,7 @@ const Advertorial = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </LazyBackground>
           <p className="mb-4">
             No fillers. No synthetic junk. Just pure, powerful nourishment from
             Brazil that your body has been craving.
@@ -324,10 +325,12 @@ const Advertorial = () => {
             <div className="flex flex-col md:flex-row">
               {/* Coluna da imagem - lado esquerdo */}
               <div className="md:w-1/3 flex justify-center items-center mb-6 md:mb-0">
-                <img
+                <LazyImage
                   src={advertorialWarranty}
                   alt="60 Days Free Trial"
                   className="w-96 h-84 object-contain"
+                  width={1080}
+                  height={1080}
                 />
               </div>
 

@@ -20,7 +20,7 @@ const ExitIntentModal = ({
       <div className="relative bg-gradient-to-br from-[#EF9F29] to-[#FF9902] rounded-2xl p-8 max-w-md mx-4 text-center shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-white hover:text-gray-300 text-2xl font-bold transition-colors"
+          className="absolute top-4 right-4 text-white hover:text-gray-300 text-2xl font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#EF9F29]"
           aria-label="Fechar modal"
         >
           ×
@@ -34,14 +34,14 @@ const ExitIntentModal = ({
 
           <button
             onClick={onClaim}
-            className="hover:cursor-pointer w-full bg-white hover:bg-[#FDCF8E] text-[#2C2C2C] font-bold py-4 px-6 rounded-full text-lg transition-all duration-200 transform hover:scale-105 shadow-lg mb-4"
+            className="hover:cursor-pointer w-full bg-white hover:bg-[#FDCF8E] text-[#2C2C2C] font-bold py-4 px-6 rounded-full text-lg transition-all duration-200 transform hover:scale-105 shadow-lg mb-4 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
           >
             CLAIM GIFTS →
           </button>
 
           <button
             onClick={onClose}
-            className="text-white underline hover:text-gray-300 transition-colors text-sm"
+            className="text-white underline hover:text-gray-300 transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#EF9F29] rounded"
           >
             No thanks. Close popup.
           </button>

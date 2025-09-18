@@ -1,6 +1,7 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTimelineHeight } from "../../hooks/useTimelineHeight";
+import { LazyImage } from "../LazyImage";
 import CalenderIcon from "../../assets/images/icons/calender-timeline.webp";
 
 interface TimelineStep {
@@ -49,10 +50,10 @@ const timelineSteps: TimelineStep[] = [
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <g clip-path="url(#clip0_96_57107)">
+        <g clipPath="url(#clip0_96_57107)">
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M35.237 21.1559C39.4426 16.9503 39.4426 10.0698 35.237 5.86638C30.9536 1.58089 24.8051 1.80976 20.3965 5.49318C20.1494 5.70227 19.8361 5.817 19.5124 5.817C19.1887 5.817 18.8755 5.70227 18.6283 5.49318C14.2176 1.81006 8.06907 1.58119 3.78572 5.86638C-0.789032 10.4411 -0.212789 17.1576 4.22182 21.592L18.5377 35.9057C18.7964 36.1639 19.147 36.309 19.5126 36.309C19.8781 36.309 20.2287 36.1639 20.4874 35.9057L35.237 21.1559Z"
             fill="#639d3d"
             style={{ fill: "#639d3d", fillOpacity: 1 }}
@@ -378,7 +379,7 @@ export function GLP1Timeline() {
   }, []);
 
   return (
-    <section className="relative w-full py-16 md:py-24 bg-white">
+    <section className="relative w-full py-16 md:py-24 lg:pb-[32px] bg-white">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-[27px] md:text-5xl lg:text-6xl font-bold text-[#639d3d] leading-tight">
@@ -427,7 +428,12 @@ export function GLP1Timeline() {
               <div className="ml-16 md:hidden">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 bg-gray-300 rounded flex items-center justify-center">
-                    <img src={CalenderIcon} alt="" />
+                    <LazyImage
+                      src={CalenderIcon}
+                      alt="Calendar icon"
+                      width={24}
+                      height={24}
+                    />
                   </div>
                   <h3 className="text-2xl font-semibold text-gray-800">
                     {step.period}
@@ -475,7 +481,12 @@ export function GLP1Timeline() {
                       <div className="w-1/2 pl-8 flex items-center justify-start">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-gray-300 rounded flex items-center justify-center">
-                            <img src={CalenderIcon} alt="" />
+                            <LazyImage
+                              src={CalenderIcon}
+                              alt="Calendar icon"
+                              width={24}
+                              height={24}
+                            />
                           </div>
                           <h3 className="text-[35px] font-semibold text-gray-800 whitespace-nowrap">
                             {step.period}
@@ -491,7 +502,7 @@ export function GLP1Timeline() {
                       <div className="w-1/2 pr-8 flex items-center justify-end">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-gray-300 rounded flex items-center justify-center">
-                            <img src={CalenderIcon} alt="" />
+                            <LazyImage src={CalenderIcon} alt="Calendar icon" />
                           </div>
                           <h3 className="text-[35px] font-semibold text-gray-800 whitespace-nowrap">
                             {step.period}
@@ -523,6 +534,71 @@ export function GLP1Timeline() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="w-full text-center flex flex-col gap-[5px] max-w-[465px] mt-[72px] justify-center mx-auto">
+          <div className="max-w-[345px] sm:max-w-[440px] mx-auto relative w-full min-h-[70px] py-[5px] px-[10px] flex">
+            <div className="hidden md:block absolute w-[15px] h-[15px] border-2 border-[#40a754] left-[5px] top-[-2px] border-r-0 border-b-0" />
+            <div className="hidden md:block absolute w-[15px] h-[15px] border-2 border-[#40a754] right-[4px] bottom-[-3px] border-l-0 border-t-0" />
+
+            <a
+              href="#join_pkg"
+              className="bg-[#00ad21] hover:bg-[#009a1e] transition-colors duration-200 py-[2.5px] px-[20px] md:px-[2.5px] w-full flex gap-[10px] justify-center items-center font-bold uppercase no-underline text-white shadow-[0_3px_3px_2px_rgba(0,0,0,0.2)] relative z-10 text-[17px] md:text-[19px] lg:text-[21px] rounded-sm"
+              data-cy="cta-button"
+            >
+              <div className="hidden md:block absolute w-[15px] h-[15px] border-2 border-[#40a754] right-[-7px] top-[-7px] border-b-0 border-l-0" />
+              <div className="hidden md:block absolute w-[15px] h-[15px] border-2 border-[#40a754] left-[-7px] bottom-[-7px] border-r-0 border-t-0" />
+              UNLOCK YOUR NATURAL GLP-1 BOOST
+            </a>
+          </div>
+
+          <div className="mt-[5px]">
+            <ul className="flex flex-col md:flex-row items-center list-none p-0 justify-center gap-[10px] md:gap-[5px] text-black font-medium text-[12px] md:text-[14px] lg:text-[15px]">
+              <li className="flex items-center text-left">
+                <div className="min-w-[14px] min-h-[14px] bg-[#32CD32] rounded-full flex items-center justify-center relative mt-0 mr-[5px] shadow-sm">
+                  <svg
+                    className="w-[10px] h-[6px] text-white"
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M2 3L4 5L8 1"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="tracking-normal">
+                  60-Day Money Back Guarantee
+                </div>
+              </li>
+
+              <li className="flex items-center text-left">
+                <div className="min-w-[14px] min-h-[14px] bg-[#32CD32] rounded-full flex items-center justify-center relative mt-0 mr-[5px] shadow-sm">
+                  <svg
+                    className="w-[10px] h-[6px] text-white"
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M2 3L4 5L8 1"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="tracking-normal">
+                  Free Shipping<sup>+</sup>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from "react";
+import { LazyImage } from "../LazyImage";
 import bikiniImage from "../../assets/images/bikini2.webp";
 import processedFoodsImage from "../../assets/images/processed-foods.webp";
 import bottleWithIconsImage from "../../assets/images/bottle/bottle-with-icons.png";
@@ -42,7 +43,8 @@ const BrazilianBeachBodySection: React.FC = () => {
                     <img
                       src={bikiniImage}
                       alt="Brazilian woman in bikini"
-                      loading="lazy"
+                      loading="eager"
+                      fetchPriority="high"
                       className="rounded-[15px] shadow-[0_0_8px_2px_rgba(0,0,0,0.1)] border-[5px] border-[#639d3d] sm:max-w-[300px] md:max-w-[350px] lg:max-w-[400px] min-h-[346px] object-contain lg:object-cover"
                       width={400}
                       height={346}
@@ -84,13 +86,14 @@ const BrazilianBeachBodySection: React.FC = () => {
                 <div className="block md:hidden">
                   <div className="relative w-full">
                     <div className="relative z-[2]">
-                      <img
+                      <LazyImage
                         src={bikiniImage}
-                        alt="Brazilian woman in bikini"
-                        loading="lazy"
+                        alt="Brazilian woman in bikini showcasing healthy lifestyle"
                         className="w-full rounded-[15px] shadow-[0_0_8px_2px_rgba(0,0,0,0.1)] border-[5px] border-[#639d3d] min-h-[260px] object-cover mb-0"
                         width={300}
                         height={260}
+                        eager={true}
+                        priority="high"
                       />
                     </div>
                   </div>
@@ -109,13 +112,13 @@ const BrazilianBeachBodySection: React.FC = () => {
             <div className="hidden md:flex justify-center self-center">
               <div className="relative w-fit">
                 <div className="relative z-[2]">
-                  <img
+                  <LazyImage
                     src={processedFoodsImage}
-                    alt="Processed foods"
-                    loading="lazy"
+                    alt="Processed foods that lack essential nutrients"
                     className="rounded-[15px] shadow-[0_0_8px_2px_rgba(0,0,0,0.1)] w-full max-w-[462px] min-h-[346px] object-cover lg:object-cover"
                     width={400}
                     height={346}
+                    priority="low"
                   />
                 </div>
               </div>
@@ -138,6 +141,7 @@ const BrazilianBeachBodySection: React.FC = () => {
                         src={processedFoodsImage}
                         alt="Processed foods"
                         loading="lazy"
+                        fetchPriority="low"
                         className="rounded-[15px] shadow-[0_0_8px_2px_rgba(0,0,0,0.1)] w-full min-h-[256px] object-cover"
                         width={400}
                         height={346}
@@ -264,9 +268,9 @@ const BrazilianBeachBodySection: React.FC = () => {
                       <path
                         d="M2 3L4 5L8 1"
                         stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       ></path>
                     </svg>
                   </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import LazyImage from "../LazyImage/LazyImage";
 import eurofins from "../../assets/images/icons/eurofins.avif";
 import check from "../../assets/images/icons/checkmark-cientific-section.svg";
 import waveBackground from "../../assets/images/backgrounds/grun-wave-1.svg";
@@ -127,11 +128,12 @@ const ClinicalStudySection: React.FC = () => {
       style={{ backgroundColor: "#ffe5a5 !important" }}
     >
       <div className="bg-[#ffe5a5] w-full">
-        <img
+        <LazyImage
           src={waveBackground}
           className="w-full"
-          loading="lazy"
-          alt="Decorative wave"
+          alt="Decorative wave background"
+          width={1440}
+          height={77}
         />
       </div>
 
@@ -176,13 +178,12 @@ const ClinicalStudySection: React.FC = () => {
           <div className="flex flex-col lg:flex-row items-center justify-center gap-8 md:gap-12 mb-8">
             <div className="flex justify-center lg:justify-start">
               <div className="w-64 h-20 flex items-center justify-center">
-                <img
+                <LazyImage
                   src={eurofins}
-                  width={250}
-                  height={80}
-                  loading="lazy"
                   alt="Eurofins Logo"
                   className="w-full h-auto"
+                  width={656}
+                  height={140}
                 />
               </div>
             </div>
@@ -190,13 +191,12 @@ const ClinicalStudySection: React.FC = () => {
             <ul className="space-y-5 md:space-y-6 max-w-2xl">
               {verificationItems.map((item, index) => (
                 <li key={index} className="flex items-start">
-                  <img
+                  <LazyImage
                     src={check}
-                    width={24}
-                    height={24}
-                    loading="lazy"
                     alt="Checkmark"
                     className="mr-4 mt-1 flex-shrink-0"
+                    width={60}
+                    height={60}
                   />
                   <span className="text-base md:text-lg font-bold text-black min-h-8 flex items-center">
                     {item.text}

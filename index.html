@@ -1,33 +1,48 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-    rel="stylesheet">
-  <title>Hello Ipanema - Bom dia GLP - 1</title>
+    <!-- Preconnect para Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Meta tags SEO -->
-  <meta name="description" content="Hello Ipanema">
-  <meta name="author" content="Hello Ipanema">
-  <meta name="keywords" content="Hello Ipanema">
-  <meta name="robots" content="index, follow">
-  <meta name="googlebot" content="index, follow">
-  <meta name="google" content="notranslate">
+    <!-- Carregar apenas a família/weights necessários com font-display swap -->
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    /></noscript>
 
-  <!-- Favicon -->
+    <!-- DNS Prefetch para terceiros (carregados sob demanda) -->
+    <link rel="dns-prefetch" href="https://cdn.livechatinc.com" />
+    <link rel="dns-prefetch" href="https://www.clarity.ms" />
+    <title>Hello Ipanema - Bom dia GLP - 1</title>
 
-  <!-- FAQ JSON LD -->
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Hello Ipanema" />
+    <meta name="author" content="Hello Ipanema" />
+    <meta name="keywords" content="Hello Ipanema" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="google" content="notranslate" />
 
-</head>
+    <!-- Favicon -->
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+    <!-- FAQ JSON LD -->
+  </head>
 
+  <body>
+    <div id="root"></div>
+    <link rel="modulepreload" href="./src/main.tsx" />
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
 </html>

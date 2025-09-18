@@ -1,33 +1,7 @@
 import React, { useState, useEffect } from "react";
+import LazyImage from "../LazyImage/LazyImage";
 
 // Reviews para usar (Já importados)
-
-//import review1 from "../../assets/images/reviews/review1.webp";
-//import review5 from "../../assets/images/reviews/review5.webp";
-//import review6 from "../../assets/images/reviews/review6.webp";
-//import review7 from "../../assets/images/reviews/review7.webp";
-//import review8 from "../../assets/images/reviews/review8.webp";
-//import review9 from "../../assets/images/reviews/review9.webp";
-//import review10 from "../../assets/images/reviews/review10.webp";
-//import review11 from "../../assets/images/reviews/review11.webp";
-//import review12 from "../../assets/images/reviews/review12.webp";
-//import review13 from "../../assets/images/reviews/review13.webp";
-//import review14 from "../../assets/images/reviews/review14.webp";
-//import review15 from "../../assets/images/reviews/review15.webp";
-//import review16 from "../../assets/images/reviews/review16.webp";
-//import review17 from "../../assets/images/reviews/review17.webp";
-//import review18 from "../../assets/images/reviews/review18.webp";
-//import review19 from "../../assets/images/reviews/review19.webp";
-//import review20 from "../../assets/images/reviews/review20.webp";
-//import review22 from "../../assets/images/reviews/review22.webp";
-//import review29 from "../../assets/images/reviews/review29.webp";
-//import review35 from "../../assets/images/reviews/review35.webp";
-
-// Reviews para usar (Já importados)
-
-//import reviews1 from "/src/assets/images/reviews/reviews1.webp";
-//import reviews2 from "/src/assets/images/reviews/reviews2.webp";
-//import reviews3 from "/src/assets/images/reviews/reviews3.webp";
 import reviews5 from "/src/assets/images/reviews/reviews5.webp";
 import reviews6 from "/src/assets/images/reviews/reviews6.webp";
 import reviews7 from "/src/assets/images/reviews/reviews7.webp";
@@ -38,11 +12,6 @@ import reviews11 from "/src/assets/images/reviews/reviews11.webp";
 import reviews12 from "/src/assets/images/reviews/reviews12.webp";
 import reviews13 from "/src/assets/images/reviews/reviews13.webp";
 import reviews14 from "/src/assets/images/reviews/reviews14.webp";
-//import reviews15 from "/src/assets/images/reviews/reviews15.webp";
-//import reviews16 from "/src/assets/images/reviews/reviews16.webp";
-//import reviews17 from "/src/assets/images/reviews/reviews17.webp";
-//import reviews18 from "/src/assets/images/reviews/reviews18.webp";
-//import reviews19 from "/src/assets/images/reviews/reviews19.webp";
 
 import euaFlag from "../../assets/images/icons/eua-flag.png";
 
@@ -234,9 +203,11 @@ const ReviewsSection: React.FC = () => {
   };
 
   const renderReview = (review: Review) => (
-    <div
+    <article
       key={review.id}
       className="bg-white rounded-lg p-6 border border-gray-200 mb-4"
+      role="article"
+      aria-labelledby={`review-title-${review.id}`}
     >
       <div className="flex flex-col items-start justify-between mb-4 sm:flex-row">
         <div className="flex items-center gap-3">
@@ -248,10 +219,12 @@ const ReviewsSection: React.FC = () => {
               </span>
             </div>
             <div className="flex flex-row items-center gap-[6px]">
-              <img
+              <LazyImage
                 src={euaFlag}
                 alt="Flag of United States"
                 className="w-[12px] h-[12px]"
+                width={512}
+                height={512}
               />
               <div className="text-sm text-gray-500">{review.country}</div>
             </div>
@@ -268,24 +241,32 @@ const ReviewsSection: React.FC = () => {
         </div>
       </div>
 
-      <h3 className="font-semibold text-lg mb-2 text-[#639D3D]">
+      <h3
+        id={`review-title-${review.id}`}
+        className="font-semibold text-lg mb-2 text-[#639D3D]"
+      >
         {review.title}
       </h3>
       <p className="text-gray-700 mb-4">{review.text}</p>
 
       {review.photo && (
         <div className="mb-4">
-          <img
+          <LazyImage
             src={review.photo}
-            alt="Review photo"
+            alt={`Review photo from ${review.name}`}
             className="w-[152px] h-[100px] object-cover rounded-lg"
+            width={512}
+            height={341}
           />
         </div>
       )}
 
       <div className="flex flex-col items-start justify-between text-sm text-gray-500 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
-          <button className="text-gray-500 border border-gray-300 px-[16px] py-[8px] rounded-[6px] hover:bg-gray-50 transition-colors">
+          <button
+            className="text-gray-500 border border-gray-300 px-[16px] py-[8px] rounded-[6px] hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-1"
+            aria-label="Share this review"
+          >
             Share
           </button>
         </div>
@@ -294,13 +275,23 @@ const ReviewsSection: React.FC = () => {
           <div className="flex items-center gap-1">
             <button
               onClick={() => handleHelpfulVote(review.id, "yes")}
-              className={`flex items-center gap-1 px-2 py-1 rounded text-sm transition-colors ${
+              className={`flex items-center gap-1 px-2 py-1 rounded text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-1 ${
                 helpfulVotes[review.id] === "yes"
                   ? "bg-green-100 text-green-700 border border-green-300"
                   : "text-gray-500 hover:text-green-600 hover:bg-green-50"
               }`}
+              aria-label={`Mark this review as helpful (currently ${
+                helpfulVotes[review.id] === "yes"
+                  ? review.helpful + 1
+                  : review.helpful
+              } helpful votes)`}
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <svg
+                className="w-4 h-4"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
                 <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" />
               </svg>
               {helpfulVotes[review.id] === "yes"
@@ -309,17 +300,19 @@ const ReviewsSection: React.FC = () => {
             </button>
             <button
               onClick={() => handleHelpfulVote(review.id, "no")}
-              className={`flex items-center gap-1 px-2 py-1 rounded text-sm transition-colors ${
+              className={`flex items-center gap-1 px-2 py-1 rounded text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-1 ${
                 helpfulVotes[review.id] === "no"
                   ? "bg-red-100 text-red-700 border border-red-300"
                   : "text-gray-500 hover:text-red-600 hover:bg-red-50"
               }`}
+              aria-label="Mark this review as not helpful"
             >
               <svg
                 className="w-4 h-4"
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 style={{ transform: "rotate(180deg)" }}
+                aria-hidden="true"
               >
                 <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" />
               </svg>
@@ -328,7 +321,7 @@ const ReviewsSection: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 
   return (
@@ -385,7 +378,8 @@ const ReviewsSection: React.FC = () => {
               <select
                 value={photoFilter}
                 onChange={(e) => setPhotoFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm"
+                className="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:border-[#639d3d]"
+                aria-label="Filter photos by type"
               >
                 <option value="all">All Photos</option>
                 <option value="with-photos">With Photos</option>
@@ -397,10 +391,12 @@ const ReviewsSection: React.FC = () => {
                   key={index}
                   className="aspect-square rounded-lg overflow-hidden cursor-pointer transition-transform hover:scale-105"
                 >
-                  <img
+                  <LazyImage
                     src={photo}
                     alt="Review photo"
                     className="w-full h-full object-cover"
+                    width={512}
+                    height={341}
                   />
                 </div>
               ))}
@@ -426,14 +422,19 @@ const ReviewsSection: React.FC = () => {
             <select
               value={sortFilter}
               onChange={(e) => setSortFilter(e.target.value)}
-              className="flex px-3 py-2 border border-gray-300 rounded-md bg-white text-sm w-full max-w-[140px] sm:min-w-[150px]"
+              className="flex px-3 py-2 border border-gray-300 rounded-md bg-white text-sm w-full max-w-[140px] sm:min-w-[150px] focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:border-[#639d3d]"
+              aria-label="Sort reviews by"
             >
               <option value="most-recent">Most Recent</option>
               <option value="highest-rating">Highest Rating</option>
               <option value="lowest-rating">Lowest Rating</option>
               <option value="most-helpful">Most Helpful</option>
             </select>
+            <label htmlFor="photo-filter-reviews" className="sr-only">
+              Filter reviews by photos
+            </label>
             <select
+              id="photo-filter-reviews"
               value={photoFilter}
               onChange={(e) => setPhotoFilter(e.target.value)}
               className="flex px-3 py-2 border border-gray-300 rounded-md bg-white text-sm w-full max-w-[140px] sm:min-w-[120px]"
@@ -452,7 +453,8 @@ const ReviewsSection: React.FC = () => {
           <div className="text-center">
             <button
               onClick={loadMoreReviews}
-              className="px-8 py-4 bg-[#639D3D] text-white border-none rounded-lg text-base font-semibold cursor-pointer transition-colors hover:bg-green-700"
+              className="px-8 py-4 bg-[#639D3D] text-white border-none rounded-lg text-base font-semibold cursor-pointer transition-colors hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+              aria-label="Load more customer reviews"
             >
               Load More Reviews
             </button>
