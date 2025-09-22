@@ -6,11 +6,11 @@ const ProblemSection: React.FC = () => {
     <div className="relative z-[1] bg-[#ffe5a5]">
       <div className="flex justify-between flex-col sm:flex-row-reverse max-w-[1170px] mx-auto gap-6 p-4">
         {/* Desktop Image Container - Hidden on mobile */}
-        <div className="mr-[25px] md:flex justify-center self-center hidden w-full">
+        <div className="mr-[25px] md:flex justify-center self-center hidden w-full md:mr-0">
           <div className="relative w-full">
-            <div className="z-[2] relative w-full max-w-[450px]">
+            <div className="z-[2] relative w-full max-w-[450px] md:min-w-[287px]">
               <img
-                className="responsive-image rounded-[15px] mb-0 w-[290px] min-h-[240px] object-cover lg:w-auto lg:min-h-auto border-[5px] border-[#639d3d]"
+                className="responsive-image rounded-[15px] mb-0 w-[290px] min-h-[240px] object-cover lg:w-full lg:min-h-auto border-[5px] border-[#639d3d] md:max-w-[287px] lg:max-w-[450px]"
                 src={ProblemLady1}
                 alt="Image"
                 width={400}
@@ -23,7 +23,7 @@ const ProblemSection: React.FC = () => {
         </div>
 
         {/* Content Container */}
-        <div className="z-[2] flex flex-col items-center justify-center max-sm:basis-full">
+        <div className="z-[2] flex flex-col items-center justify-center max-sm:basis-full lg:max-w-[664px]">
           {/* Main Heading */}
           <div className="w-full">
             <div className="bg-cover bg-center inline-block relative w-full">

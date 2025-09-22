@@ -1,22 +1,56 @@
 import { useState, useEffect } from "react";
 
+type StickyBuyBarProps = {
+  productName?: string;
+  price?: string;
+  originalPrice?: string;
+  discount?: string;
+  pricingSectionIds?: string[];
+  buyTargetId?: string;
+  onBuyClick?: () => void;
+};
+
 const StickyBuyBar = ({
   productName = "Produto Especial",
   price = "R$ 97,00",
   originalPrice = "R$ 197,00",
   discount = "50% OFF",
+  pricingSectionIds = ["pricing-section", "pricing"],
+  buyTargetId = "pricing",
   onBuyClick = () => window.scrollTo({ top: 0, behavior: "smooth" }),
-}) => {
+}: StickyBuyBarProps) => {
   const [isVisible, setIsVisible] = useState(true);
 
-  useEffect(() => {
-    const pricingSection = document.getElementById("pricing-section");
+  const handleBuyClick = () => {
+    if (buyTargetId) {
+      const target = document.getElementById(buyTargetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    onBuyClick();
+  };
 
-    if (!pricingSection) return;
+  useEffect(() => {
+    const sections = pricingSectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as Element[];
+
+    if (sections.length === 0) return;
+
+    const intersecting = new Set<Element>();
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(!entry.isIntersecting);
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            intersecting.add(entry.target);
+          } else {
+            intersecting.delete(entry.target);
+          }
+        });
+        setIsVisible(intersecting.size === 0);
       },
       {
         threshold: 0.1, // Considera visível quando 10% da seção está na tela
@@ -24,12 +58,13 @@ const StickyBuyBar = ({
       }
     );
 
-    observer.observe(pricingSection);
+    sections.forEach((el) => observer.observe(el));
 
     return () => {
+      sections.forEach((el) => observer.unobserve(el));
       observer.disconnect();
     };
-  }, []);
+  }, [pricingSectionIds]);
   if (!isVisible) return null;
 
   return (
@@ -56,7 +91,7 @@ const StickyBuyBar = ({
               </div>
             </div>
             <button
-              onClick={onBuyClick}
+              onClick={handleBuyClick}
               className="bg-primary hover:bg-primary-dark text-white font-bold text-sm md:text-base py-3 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg w-full"
             >
               ADD TO CART ▶
@@ -87,7 +122,7 @@ const StickyBuyBar = ({
               </div>
             )}
             <button
-              onClick={onBuyClick}
+              onClick={handleBuyClick}
               className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105"
             >
               TRY BOM DIA GLP-1 TODAY

@@ -194,7 +194,7 @@ const ClinicalStudySection: React.FC = () => {
                   <LazyImage
                     src={check}
                     alt="Checkmark"
-                    className="mr-4 mt-1 flex-shrink-0"
+                    className="mr-4 mt-1 flex-shrink-0 h-[24px] w-[24px]"
                     width={60}
                     height={60}
                   />

@@ -1,103 +1,192 @@
-import { BsCheckCircleFill, BsCart3 } from "react-icons/bs";
+import { useEffect, useMemo, useState } from "react";
+import { BsCart3 } from "react-icons/bs";
 import LazyImage from "../LazyImage/LazyImage";
-import pote1Frasco from "../../assets/images/bottle/pote-1-frasco.webp";
+import pote1Frasco from "../../assets/images/bottle/made-in-usa.png";
+import { Check, CircleCheck } from "lucide-react";
+
+type Benefit = {
+  text: string;
+  price: number | null;
+  strike?: boolean;
+  highlight?: boolean;
+};
+
+const benefits: Benefit[] = [
+  { text: "30-day supply delivered monthly", price: 54, highlight: true },
+  { text: "30% OFF for life", price: 20, strike: true },
+  { text: "$10 cashback on your next purchase", price: 10, strike: true },
+  {
+    text: "Free E-book Brazilian Recipes to Loose Weight",
+    price: 20,
+    strike: true,
+  },
+  { text: "Free Bottle", price: 14, strike: true },
+  { text: "Free Scoop", price: 20, strike: true },
+  { text: "Free Mystery Gift", price: 20, strike: true },
+  { text: "Free USA Shipping", price: 20, strike: true },
+  { text: "365 Money Back Guarantee", price: null },
+];
+
+const currency = (n: number) => `$${n}`;
 
 const AnimatedCard = () => {
+  const originalTotal = useMemo(
+    () =>
+      benefits
+        .filter((b) => typeof b.price === "number")
+        .reduce((acc, b) => acc + (b.price as number), 0),
+    []
+  );
+
+  const finalPrice = 54; // price for this option
+
+  const [now, setNow] = useState<Date>(new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const { dateLabel, countdown } = useMemo(() => {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      month: "long",
+      day: "numeric",
+    });
+    const endOfDay = new Date(now);
+    endOfDay.setHours(23, 59, 59, 999);
+    let diff = endOfDay.getTime() - now.getTime();
+    if (diff < 0) diff = 0;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    const hLabel = `${hours}hr`;
+    const mLabel = `${minutes}mins`;
+    const sLabel = `${seconds} sec`;
+
+    return {
+      dateLabel: formatter.format(now),
+      countdown: `${hLabel} ${mLabel} ${sLabel}`,
+    };
+  }, [now]);
+
   return (
     <div
       id="pricing-section"
-      className="border border-zinc-800 rounded-lg overflow-hidden"
+      className="rounded-xl overflow-hidden border border-black bg-white"
     >
-      {/* Cabeçalho amarelo */}
-      <div className="bg-yellow-400 py-4 px-4 text-center">
-        <h3 className="text-2xl font-bold text-zinc-800">Special Offer</h3>
+      {/* Header */}
+      <div className="bg-[#ECD241] py-4 px-4 text-center">
+        <h3 className="text-2xl font-extrabold text-zinc-800 tracking-tight">
+          Special Offer
+        </h3>
       </div>
 
-      {/* AutoShip & Save */}
+      {/* Title */}
       <div className="py-4 text-center">
-        <span className="inline-block px-3 py-1 text-base font-bold">
+        <span className="inline-block px-3 text-xl font-bold text-gray-900">
           1 Month AutoShip & Save
         </span>
       </div>
 
-      {/* Imagem do produto */}
-      <div className="p-6 flex justify-center">
+      {/* Product image */}
+      <div className="px-8 pt-1 pb-6 flex justify-center">
         <LazyImage
           src={pote1Frasco}
-          width={400}
-          height={400}
+          width={300}
+          height={300}
           alt="Hello Ipanema Product"
           title="Hello Ipanema Product"
-          className="w-full h-auto object-contain"
+          className="max-w-[220px] h-auto object-contain"
         />
       </div>
 
-      {/* Opções com preços */}
+      {/* Benefit list */}
       <div className="px-4">
-        {/* Linha 1 */}
-        <div className="flex items-center justify-between border-t border-b border-zinc-800 py-3">
-          <div className="flex items-center">
-            <BsCheckCircleFill className="text-green-600 mr-2" size={20} />
-            <span className="font-medium">30-day supply delivered monthly</span>
-          </div>
-          <span className="font-bold text-xl">$54</span>
-        </div>
+        {benefits.map((b, idx) => {
+          const showBorderTop = idx === 0;
+          const showBorderBottom = idx < benefits.length - 1;
+          return (
+            <div
+              key={b.text}
+              className={[
+                "flex items-center justify-between py-3",
+                showBorderTop ? "border-t border-green-600" : "",
+                showBorderBottom ? "border-b border-green-600" : "",
+              ].join(" ")}
+            >
+              <div className="flex items-center text-[15px] leading-tight">
+                <Check className="text-green-600 mr-2 shrink-0" size={24} />
+                <span className={b.highlight ? "font-medium" : ""}>
+                  {b.text}
+                </span>
+              </div>
+              <div className="ml-4 shrink-0 min-w-[56px] text-right">
+                {typeof b.price === "number" && (
+                  <span
+                    className={[
+                      b.highlight
+                        ? "font-bold text-xl text-gray-900"
+                        : "text-base",
+                      b.strike
+                        ? "line-through decoration-2 decoration-red-500"
+                        : "font-bold",
+                    ].join(" ")}
+                  >
+                    {currency(b.price)}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
 
-        {/* Linha 2 */}
-        <div className="flex items-center justify-between border-b border-zinc-800 py-3">
-          <div className="flex items-center">
-            <BsCheckCircleFill className="text-green-600 mr-2" size={20} />
-            <span className="font-medium">15% off for life</span>
-          </div>
-          <span className="font-bold text-xl">$10</span>
-        </div>
-
-        {/* Preços finais */}
+        {/* Totals */}
         <div className="flex justify-end items-center py-3">
-          <span className="line-through text-red-500 text-xl mr-3">$76</span>
-          <span className="text-green-600 font-bold text-3xl">$54</span>
+          <span className="line-through text-black decoration-red-500 text-xl mr-3">
+            {currency(originalTotal)}
+          </span>
+          <span className="text-green-600 font-extrabold text-3xl">
+            {currency(finalPrice)}
+          </span>
         </div>
       </div>
 
-      {/* Botão de compra */}
+      {/* CTA */}
       <div className="px-4 pb-4">
         <button
+          type="button"
           aria-label="Add to cart"
           title="Add to cart"
-          className="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-xl py-4 flex items-center justify-center cursor-pointer"
+          className="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold text-xl py-4 flex items-center justify-center cursor-pointer rounded-sm shadow-sm transition-colors"
         >
           <BsCart3 className="mr-2" size={22} /> ADD TO CART ▶
         </button>
       </div>
 
-      {/* Informações de garantia */}
-      <div className="px-4 py-3">
-        <div className="flex justify-around mb-3">
-          <div className="flex items-center">
-            <BsCheckCircleFill className="text-green-600 mr-1" size={16} />
-            <span className="text-sm">Delivery montly</span>
-          </div>
-          <div className="flex items-center">
-            <BsCheckCircleFill className="text-green-600 mr-1" size={16} />
-            <span className="text-sm">60 Day Guarantee</span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center mb-3">
-          <BsCheckCircleFill className="text-green-600 mr-1" size={16} />
-          <span className="text-sm">
-            Online portal for easy cancel, skip, or pause.
+      {/* Guarantees & info */}
+      <div className="px-4 pb-1">
+        <div className="flex items-center justify-center gap-8 mb-2 text-sm text-gray-800">
+          <span className="inline-flex items-center">
+            <CircleCheck className="text-green-600 mr-1" size={16} /> Delivery
+            montly
+          </span>
+          <span className="inline-flex items-center">
+            <CircleCheck className="text-green-600 mr-1" size={16} /> 365 Day
+            Guarantee
           </span>
         </div>
+        <div className="flex items-center justify-center mb-2 text-sm text-gray-800">
+          <CircleCheck className="text-green-600 mr-1" size={16} />
+          <span>Online portal for easy cancel, skip, or pause.</span>
+        </div>
 
-        <div className="border-t border-b border-gray-200 py-3 my-2">
-          <p className="text-center font-medium">
-            Ships today, September 2{" "}
-            <span className="text-sm text-gray-600">
+        <div className="border-t border-green-600 py-3 my-2">
+          <p className="text-center font-semibold text-gray-900 text-[18px]">
+            Ships today, {dateLabel}{" "}
+            <span className=" text-gray-600 font-normal">
               if ordered within{" "}
-              <span className="text-green-600 font-bold">
-                11hr 5mins 13 sec
-              </span>
+              <span className="text-green-600 font-bold">{countdown}</span>
             </span>
           </p>
         </div>

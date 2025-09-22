@@ -1,7 +1,7 @@
 import React from "react";
 import checkIcon from "../../assets/images/icons/green-check.svg";
-import canetinhas from "../../assets/images/canetinhas.png";
 import UmaUnidade from "../../assets/images/bottle/1-unidade.webp";
+import Canetinhas from "../../assets/images/canetinhas.png";
 
 // Placeholder SVG for cross icon
 const CrossIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -215,9 +215,9 @@ const ProductComparison: React.FC = () => {
                   </div>
                   <div className="product-comparison__column-one-title px-2 sm:px-4 my-6">
                     <h3 className="text-black">
-                      Bom Dia Glp-1's <br className="hidden md:block" />
-                      Brazilian <br className="hidden md:block" />
-                      Superfoods
+                      WITH <br className="hidden md:block" />
+                      Bom Dia <br className="hidden md:block" />
+                      GLP-1
                     </h3>
                   </div>
                 </div>
@@ -234,7 +234,7 @@ const ProductComparison: React.FC = () => {
                     VS
                   </div>
                   <div className="product-comparison__column-two-title px-[9px] text-white text-[14px] sm:text-[24px] md:text-[28px] font-bold">
-                    <h3>Which Provides:</h3>
+                    <h3>What You Get</h3>
                   </div>
                 </div>
 
@@ -242,12 +242,9 @@ const ProductComparison: React.FC = () => {
                 <div className="product-comparison__column-three flex flex-col relative basis-[28%] sm:basis-[30%] items-center">
                   <div className="product-comparison__column-three-image -mt-[60px] sm:-mt-[130px] md:-mt-[150px]">
                     <img
-                      src={canetinhas}
+                      src={Canetinhas}
                       alt=""
                       className="w-[85px] sm:w-[250px] h-auto"
-                      loading="lazy"
-                      width={250}
-                      height={250}
                     />
                   </div>
                   <div className="product-comparison__column-three-title px-2 sm:px-4 my-6">

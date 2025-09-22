@@ -1,7 +1,7 @@
 import React from "react";
 import LazyImage from "../LazyImage/LazyImage";
 import type { ChecklistItem as ChecklistItemType } from "./constants";
-import check from "../../assets/images/icons/green-check.svg";
+import check from "../../assets/images/icons/check-yellow.webp";
 
 interface ChecklistItemProps {
   item: ChecklistItemType;

@@ -11,6 +11,7 @@ import advertorialWarranty from "../../assets/images/advertorial-warranty.webp";
 import AnimatedCard from "./AnimatedCard";
 import LazyImage from "../LazyImage/LazyImage";
 import LazyBackground from "../LazyBackground/LazyBackground";
+import Comments05 from "../../assets/images/coments-05.webp";
 
 const Advertorial = () => {
   return (
@@ -139,13 +140,19 @@ const Advertorial = () => {
             But American food companies got greedy. And we’ve paid the price
           </p>
 
-          <LazyImage
-            src={advertorialImage4}
-            alt="Advertorial Image"
-            className="w-full rounded-lg my-5"
-            width={1200}
-            height={639}
-          />
+          <div className="relative flex items-center justify-center">
+            <p className="absolute text-white font-bold text-[18px] text-2xl md:text-3xl">
+              No One Is Talking About This <br></br>
+              <span className="text-[#EF9F29]">BUT EVERY WOMAN FEELS IT</span>
+            </p>
+            <LazyImage
+              src={advertorialImage4}
+              alt="Advertorial Image"
+              className="w-full rounded-lg my-5"
+              width={1200}
+              height={639}
+            />
+          </div>
 
           <p className="mb-4">
             The constant cravings. The energy crashes. The disappearing
@@ -307,6 +314,13 @@ const Advertorial = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
             What Women Are Saying After Just a Few Weeks
           </h2>
+          <LazyImage
+            src={Comments05}
+            alt="Advertorial Image"
+            className="w-full rounded-lg my-5"
+            width={1200}
+            height={639}
+          />
           <p className="mb-4">
             This isn't a miracle. It's not hype. It’s your biology, finally
             working WITH you again!

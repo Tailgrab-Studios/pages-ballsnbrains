@@ -86,7 +86,10 @@ const VideoSection: React.FC = () => {
       <div className="max-w-[1300px] mx-auto w-full px-[15px]">
         <div className="mx-auto text-center relative w-full py-8 md:py-16 flex flex-col gap-5">
           <header className="font-extrabold">
-            <h2 id="how-to-use-title" className="text-black text-[27px] md:text-[34px] lg:text-[52px]">
+            <h2
+              id="how-to-use-title"
+              className="text-black text-[27px] md:text-[34px] lg:text-[52px]"
+            >
               How To Use
             </h2>
           </header>

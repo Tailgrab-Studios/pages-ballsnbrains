@@ -1,27 +1,10 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import { imagetools } from "vite-imagetools";
 
 export default defineConfig({
   base: "./",
-  plugins: [
-    tailwindcss(),
-    ViteImageOptimizer({
-      include: /\.(png|jpe?g)$/,
-      exclude: /node_modules/,
-      cache: false,
-      cacheLocation: ".vite/cache/image-optimizer",
-      // Configurações específicas para otimização
-      png: {
-        quality: 85,
-        compressionLevel: 9,
-      },
-      jpeg: {
-        quality: 85,
-        progressive: true,
-      },
-    }),
-  ],
+  plugins: [tailwindcss(), imagetools()],
   build: {
     target: "es2018",
     cssMinify: true,

@@ -63,9 +63,7 @@ const BrazilianBodySection: React.FC = () => {
                   <p className="text-black text-base sm:text-[17px] md:text-[17px] lg:text-xl leading-[1.5] md:leading-[1.4] font-normal tracking-normal md:py-[10px] sm:py-0">
                     But back home in Brazil, it's different. Whether you're in
                     São Paulo or on the beaches of Rio, women carry themselves
-                    with a confidence that's almost
-                    <br />
-                    second nature.
+                    with a confidence that's almost second nature.
                     <br />
                     <br />
                     They're known worldwide for their natural "beach body" look
@@ -84,9 +82,7 @@ const BrazilianBodySection: React.FC = () => {
                     <br />
                     That's the culture of Brazilian Body Confidence. And it made
                     me realize: it's not that American women aren't trying hard
-                    enough. It's that the diet here is
-                    <br />
-                    working against them.
+                    enough. It's that the diet here is working against them.
                   </p>
                 </div>
               </div>

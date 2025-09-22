@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { LazyImage } from "../LazyImage";
 import { LazyVideo } from "../LazyVideo";
-import check from "../../assets/images/icons/green-check.svg";
+import check from "../../assets/images/icons/check-yellow.webp";
 import video from "../../assets/videos/Video2.webm";
 
 interface UVPItemProps {
@@ -22,7 +22,7 @@ const UVPItem: React.FC<UVPItemProps> = ({ text, iconSrc }) => {
             className="w-[15px] sm:w-[24px] h-auto"
           />
         )}
-        <div className="tracking-normal text-[16px] sm:text-[22px] md:text-[23px] leading-[32px] font-medium text-[#639d3d]">
+        <div className="tracking-normal text-[22px] md:text-[23px] leading-[32px] font-medium text-[#639d3d]">
           {text}
         </div>
       </div>
@@ -85,7 +85,10 @@ const FacilityVideoSection: React.FC = () => {
         }
       `}</style>
 
-      <section className="video__section bg-white overflow-hidden py-[20px] sm:py-[40px]" aria-labelledby="facility-title">
+      <section
+        className="video__section bg-white overflow-hidden py-[20px] sm:py-[40px]"
+        aria-labelledby="facility-title"
+      >
         <div className="video__wrapper flex items-center flex-col">
           <header className="video__title text-center my-[20px] text-[27px] leading-[34px] sm:text-[34px] sm:leading-[1.2] *:sm:tracking-[-0.01em] md:tracking-normal md:text-[52px] text-[#639d3d] font-bold z-[1] mb-[30px] md:mb-[60px]">
             <h2 id="facility-title" className="text-[#639d3d]">
@@ -112,7 +115,11 @@ const FacilityVideoSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="w-full flex justify-center items-center gap-[6px] sm:gap-[30px] md:gap-[40px]" role="list" aria-label="Facility certifications">
+          <div
+            className="w-full flex flex-col sm:flex-row justify-center items-center gap-[6px] sm:gap-[30px] md:gap-[40px]"
+            role="list"
+            aria-label="Facility certifications"
+          >
             {uvpItems.map((item, index) => (
               <UVPItem key={index} text={item.text} iconSrc={check} />
             ))}

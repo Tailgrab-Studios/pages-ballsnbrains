@@ -2,7 +2,7 @@ import React from "react";
 import { LazyImage } from "../LazyImage";
 import bikiniImage from "../../assets/images/bikini2.webp";
 import processedFoodsImage from "../../assets/images/processed-foods.webp";
-import bottleWithIconsImage from "../../assets/images/bottle/bottle-with-icons.png";
+import bottleWithIconsImage from "../../assets/images/bottle/bottle-with-icons.png?fit=inside&w=500&h=700&format=webp&quality=100&withoutEnlargement&imagetools";
 
 const BrazilianBeachBodySection: React.FC = () => {
   return (
@@ -218,33 +218,33 @@ const BrazilianBeachBodySection: React.FC = () => {
             {/* Text Content */}
             <div className="flex flex-col justify-center pb-5 gap-[10px]">
               <div className="w-full">
-                <h2 className="text-black text-[18px] lg:text-[24px] leading-[1.3] font-bold mb-4">
+                <h2 className="text-black text-[18px] lg:text-[29px] leading-[1.3] font-bold mb-4">
                   At Hello Ipanema, we believe that Brazilian beach bodies
                   aren't genetic.
                 </h2>
                 <div>
-                  <p className="text-black text-[19px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[19px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     By feeding your gut the exact fibers it needs to naturally
                     produce GLP-1 hormone, you’re restoring the “I’m full”
                     signals your body was always meant to have.
                   </p>
-                  <p className="text-black text-[17px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[17px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     The result?
                   </p>
-                  <p className="text-black text-[17px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[17px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     A calmer appetite. More natural energy. And a body that
                     finally starts shedding the weight instead of holding onto
                     it.
                   </p>
-                  <p className="text-black text-[17px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[17px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     Because when you nourish your body the right way, the
                     results don’t just disappear like they do with synthetic
                     fixes — they get stronger and stronger over time
                   </p>
-                  <p className="text-black text-[17px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[17px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     We’re not here to sell you another short-term trick.
                   </p>
-                  <p className="text-black text-[17px] lg:text-[17px] leading-[1.5] font-normal py-[10px]">
+                  <p className="text-black text-[17px] lg:text-[19px] leading-[1.5] font-normal py-[10px]">
                     We’re here to help you unlock the natural path to that
                     Brazilian beach body — and it all starts with restoring
                     everything your body really needs.
@@ -253,9 +253,11 @@ const BrazilianBeachBodySection: React.FC = () => {
               </div>
               <div className="text-center">
                 <div className="inline-block max-w-[290px] lg:max-w-[465px] mx-auto">
-                  <button className="inline-block bg-[#00ad21] hover:bg-[#009a1e] text-white font-bold text-[17px] px-8 py-4 rounded-[8px] shadow-[0_4px_8px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_12px_rgba(0,0,0,0.3)] transition-all duration-300 transform hover:scale-105 border-2 border-[#00ad21] hover:border-[#009a1e] uppercase tracking-wide">
-                    UNLOCK YOUR NATURAL GLP-1 BOOST
-                  </button>
+                  <a href="#buy">
+                    <button className="inline-block bg-[#00ad21] hover:cursor-pointer hover:bg-[#009a1e] text-white font-bold text-[17px] px-8 py-4 rounded-[8px] shadow-[0_4px_8px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_12px_rgba(0,0,0,0.3)] transition-all duration-300 transform hover:scale-105 border-2 border-[#00ad21] hover:border-[#009a1e] uppercase tracking-wide">
+                      UNLOCK YOUR NATURAL GLP-1 BOOST
+                    </button>
+                  </a>
                 </div>
                 <div className="mt-4 flex items-center justify-center gap-2">
                   <div className="green-bullet-check-container min-w-[14px] min-h-[14px] bg-[#32CD32] rounded-full flex items-center justify-center relative shadow-sm">

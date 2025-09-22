@@ -22,7 +22,7 @@ const SuperfoodsSection: React.FC = () => {
           <div className="z-[2] flex flex-col items-center justify-center max-sm:basis-full gap-5">
             {/* Main Text Block */}
             <div className="bg-cover bg-center flex items-center gap-4 relative w-full text-[#639d3d] font-bold text-[28px] leading-[1.3] py-[10px] px-0 border-t border-b border-[#639d3d] lg:text-[22px] max-lg:text-[22px] max-md:text-[17px]">
-              <LazyImage src={ScoopIcon} alt="" className="max-md:w-[50px]" />
+              <LazyImage src={ScoopIcon} alt="" className="max-w-[74px]" />
               <h2 className="text-[#50723a] lg:text-[28px]">
                 One Single Scoop Every Morning That Provides All The Exact{" "}
                 <strong className="text-[#639d3d]">Brazilian Superfoods</strong>{" "}

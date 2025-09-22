@@ -3,16 +3,27 @@ import React, { useState, useEffect } from "react";
 import LazyImage from "./LazyImage/LazyImage";
 import LazyBackground from "./LazyBackground/LazyBackground";
 import crossGreen from "./../assets/images/icons/point-cross.webp";
-import oneBottleWithUsFlag from "./../assets/images/bottle/made-in-usa.png";
+import oneBottleWithUsFlag from "./../assets/images/bottle/made-in-usa.png?fit=inside&w=700&h=700&format=webp&quality=50&withoutEnlargement&imagetools";
 import iconCart from "./../assets/images/icons/cart-button.webp";
 import iconArrow from "./../assets/images/icons/arrow-button.webp";
 import bgPricing from "./../assets/images/backgrounds/bg-pricing.webp";
-import arrowGreenPricing from "./../assets/images/icons/arrow-green-pricing.png";
+import arrowGreenPricing from "./../assets/images/icons/arrow-green-pricing.png?fit=inside&w=700&h=700&format=webp&quality=100&withoutEnlargement&imagetools";
+
+import carrossel01 from "./../assets/images/carrossel/carrossel01.webp";
+import carrossel02 from "./../assets/images/carrossel/carrossel02.webp";
+import carrossel03 from "./../assets/images/carrossel/carrossel03.webp";
+import carrossel04 from "./../assets/images/carrossel/carrossel04.webp";
+import carrossel05 from "./../assets/images/carrossel/carrossel05.webp";
+import carrossel06 from "./../assets/images/carrossel/carrossel06.webp";
+import carrossel07 from "./../assets/images/carrossel/carrossel07.webp";
+import carrossel08 from "./../assets/images/carrossel/carrossel08.webp";
 
 interface BuyBoxItem {
   text: string;
   price: string;
+  secondPrice?: string;
   isStrikethrough?: boolean;
+  isSecondPriceStrikethrough?: boolean;
   isIncluded?: boolean;
 }
 
@@ -25,7 +36,123 @@ interface BuyBoxData {
   originalPrice?: string;
   actualPrice: string;
   productId: string;
+  purchaseUrl?: string;
 }
+
+// Mock data for buy boxes
+const buyBoxes: BuyBoxData[] = [
+  {
+    id: 1,
+    title: "1 Month Subscribe & Save",
+    images: [
+      carrossel01,
+      carrossel02,
+      carrossel03,
+      carrossel04,
+      carrossel05,
+      carrossel06,
+      carrossel07,
+      carrossel08,
+    ],
+    items: [
+      {
+        text: "30 day supply delivered monthly",
+        price: "$74",
+        secondPrice: "$54",
+        isStrikethrough: true,
+        isSecondPriceStrikethrough: false,
+        isIncluded: true,
+      },
+      {
+        text: "30% OFF for life",
+        price: "$20",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+      {
+        text: "$10 cashback on your next purchase",
+        price: "$10",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+      {
+        text: "Free E-book Brazilian Recipes to Loose Weight",
+        price: "$20",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+      {
+        text: "Free Bottle",
+        price: "$14",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+      {
+        text: "Free Scoop",
+        price: "$20",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+      {
+        text: "Free Mystery Gift",
+        price: "$20",
+        isStrikethrough: true,
+        isIncluded: true,
+      },
+    ],
+    comparePrice: "$76",
+    actualPrice: "$54",
+    originalPrice: "$178",
+    productId: "46296750096661",
+    purchaseUrl: "#",
+  },
+  {
+    id: 2,
+    title: "1 Month Supply One Time Purchase",
+    images: [oneBottleWithUsFlag],
+    items: [
+      {
+        text: "30-day supply",
+        price: "$74",
+        isIncluded: true,
+      },
+      {
+        text: "30% OFF for life",
+        price: "$10",
+        isStrikethrough: true,
+      },
+      {
+        text: "$10 cashback on your next purchase",
+        price: "$10",
+        isStrikethrough: true,
+      },
+      {
+        text: "Free E-book Brazilian Recipes to Loose Weight",
+        price: "$20",
+        isStrikethrough: true,
+      },
+      {
+        text: "Free Bottle",
+        price: "$20",
+        isStrikethrough: true,
+      },
+      {
+        text: "Free Scoop",
+        price: "$20",
+        isStrikethrough: true,
+      },
+      {
+        text: "Free Mystery Gift",
+        price: "$20",
+        isStrikethrough: true,
+      },
+    ],
+    comparePrice: "$74",
+    actualPrice: "$74",
+    productId: "46296750096662",
+    purchaseUrl: "#",
+  },
+];
 
 const BuyBoxesSection: React.FC = () => {
   const [currentSlides, setCurrentSlides] = useState<{ [key: string]: number }>(
@@ -44,113 +171,18 @@ const BuyBoxesSection: React.FC = () => {
   const [thumbnailScrollOffset, setThumbnailScrollOffset] = useState<{
     [key: string]: number;
   }>({});
+  const [purchaseUrlOverrides, setPurchaseUrlOverrides] = useState<
+    Record<number, string>
+  >({});
 
-  // Mock data for buy boxes
-  const buyBoxes: BuyBoxData[] = [
-    {
-      id: 1,
-      title: "1 Month Subscribe & Save",
-      images: [
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-09.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-        "https://helloipanema.com/pot/h1/p74/imagesd/carrossel%20buybox-02.webp",
-      ],
-      items: [
-        {
-          text: "30-day supply",
-          price: "$20",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "15% off for life",
-          price: "$22",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "$10 cashback on your next purchase",
-          price: "$10",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "Free E-book Brazilian Recipes do Loose Weight",
-          price: "$15",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "Free Water Bottle",
-          price: "$9",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "Free Scoop",
-          price: "$9",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-        {
-          text: "Free Mystery Gift",
-          price: "$9",
-          isStrikethrough: true,
-          isIncluded: true,
-        },
-      ],
-      comparePrice: "$76",
-      actualPrice: "$54",
-      originalPrice: "$74",
-      productId: "46296750096661",
-    },
-    {
-      id: 2,
-      title: "1 Month Supply One Time Purchase",
-      images: [oneBottleWithUsFlag],
-      items: [
-        {
-          text: "30-day supply",
-          price: "",
-          isIncluded: true,
-        },
-        {
-          text: "$10 cashback on your next purchase",
-          price: "$10",
-          isStrikethrough: true,
-        },
-        {
-          text: "Free E-book Brazilian Recipes do Loose Weight",
-          price: "$15",
-          isStrikethrough: true,
-        },
-        {
-          text: "Free Water Bottle",
-          price: "$9",
-          isStrikethrough: true,
-        },
-        {
-          text: "Free Scoop",
-          price: "$9",
-          isStrikethrough: true,
-        },
-        {
-          text: "Free Mystery Gift",
-          price: "$9",
-          isStrikethrough: true,
-        },
-      ],
-      comparePrice: "$74",
-      actualPrice: "$64",
-      productId: "46296750096662",
-    },
-  ];
+  const getMetaContent = (name: string): string | null => {
+    if (typeof document === "undefined") return null;
+    const el = document.querySelector(
+      `meta[name="${name}"]`
+    ) as HTMLMetaElement | null;
+    const content = el?.getAttribute("content")?.trim();
+    return content ? content : null;
+  };
 
   // Initialize quantities and slides
   useEffect(() => {
@@ -179,6 +211,16 @@ const BuyBoxesSection: React.FC = () => {
     setDragOffset(initialDragOffset);
     setIsTransitioning(initialIsTransitioning);
     setThumbnailScrollOffset(initialThumbnailScrollOffset);
+  }, []);
+
+  // Load per-box purchase URL overrides from meta tags
+  useEffect(() => {
+    const overrides: Record<number, string> = {};
+    buyBoxes.forEach((b) => {
+      const meta = getMetaContent(`buybox-${b.id}-url`);
+      if (meta) overrides[b.id] = meta;
+    });
+    setPurchaseUrlOverrides(overrides);
   }, []);
 
   // Generate random sales number
@@ -384,12 +426,12 @@ const BuyBoxesSection: React.FC = () => {
     }, 800);
   };
 
-  const updateQuantity = (boxIndex: number, change: number) => {
+  /* const updateQuantity = (boxIndex: number, change: number) => {
     setQuantities((prev) => ({
       ...prev,
       [boxIndex]: Math.max(1, prev[boxIndex] + change),
     }));
-  };
+  }; */
 
   const handleAddToCart = (boxIndex: number) => {
     // Handle add to cart functionality
@@ -406,7 +448,7 @@ const BuyBoxesSection: React.FC = () => {
       backgroundRepeat="no-repeat"
       className="buy-boxes-section relative py-16 px-4 overflow-hidden bg-[#F5FFE9]"
     >
-      <div className="container mx-auto max-w-7xl relative z-10">
+      <div className="container mx-auto max-w-7xl relative z-10" id="buy">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-4 mb-6">
@@ -658,15 +700,28 @@ const BuyBoxesSection: React.FC = () => {
                         </span>
                       </div>
                       {item.price && (
-                        <span
-                          className={`font-bold text-sm md:text-base ${
-                            item.isStrikethrough
-                              ? "text-gray-400 relative rotated-strikethrough"
-                              : "text-gray-700"
-                          }`}
-                        >
-                          {item.price}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`font-bold text-sm md:text-base ${
+                              item.isStrikethrough
+                                ? "text-gray-400 relative rotated-strikethrough"
+                                : "text-gray-700"
+                            }`}
+                          >
+                            {item.price}
+                          </span>
+                          {item.secondPrice && (
+                            <span
+                              className={`font-bold text-sm md:text-base ${
+                                item.isSecondPriceStrikethrough
+                                  ? "text-gray-400 relative rotated-strikethrough"
+                                  : "text-gray-700"
+                              }`}
+                            >
+                              {item.secondPrice}
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
                   ))}
@@ -681,20 +736,37 @@ const BuyBoxesSection: React.FC = () => {
                         />
                       </div>
                       <span className="font-semibold text-sm md:text-base text-black">
-                        Free USA Shipping!
+                        <span className="text-[#639D3D]">Free</span> USA
+                        Shipping!
                       </span>
                     </div>
                     <span className="font-bold text-sm md:text-base text-black relative rotated-strikethrough">
-                      $12
+                      $20
                     </span>
                   </div>
+                  {box.id === 1 && (
+                    <div className="flex items-center justify-between py-3 border-b border-[#639d3d]/20">
+                      <div className="flex items-center gap-3">
+                        <div>
+                          <Check
+                            className="w-5 h-5 text-[#639d3d]"
+                            strokeWidth={3}
+                          />
+                        </div>
+                        <span className="font-semibold text-sm md:text-base text-black">
+                          <span className="text-[#639D3D]">365</span> Money Back
+                          Guarantee
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Pricing */}
               <div className="px-4 mb-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center border border-gray-300 rounded-lg">
+                <div className="flex items-center justify-end">
+                  {/* <div className="flex items-center border border-gray-300 rounded-lg">
                     <button
                       onClick={() => updateQuantity(boxIndex, -1)}
                       className="px-3 py-2 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
@@ -715,7 +787,7 @@ const BuyBoxesSection: React.FC = () => {
                     </button>
                   </div>
 
-                  <div></div>
+                  <div></div> */}
 
                   <div className="flex flex-row text-right gap-3.5">
                     {box.originalPrice && (
@@ -730,29 +802,53 @@ const BuyBoxesSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Add to Cart Button */}
+              {/* Add to Cart / Buy Link */}
               <div className="px-4 mb-4">
-                <button
-                  onClick={() => handleAddToCart(boxIndex)}
-                  className="uppercase w-full bg-[#00ad21] hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
-                  aria-label={`Add ${box.title} to cart`}
-                >
-                  <LazyImage
-                    src={iconCart}
-                    alt="Shopping cart icon"
-                    className="w-6 h-6"
-                    width={27}
-                    height={24}
-                  />
-                  Add to Cart
-                  <LazyImage
-                    src={iconArrow}
-                    alt="Arrow icon"
-                    className="w-3 h-4"
-                    width={12}
-                    height={14}
-                  />
-                </button>
+                {purchaseUrlOverrides[box.id] || box.purchaseUrl ? (
+                  <a
+                    href={purchaseUrlOverrides[box.id] || box.purchaseUrl}
+                    className="uppercase w-full bg-[#00ad21] hover:cursor-pointer hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                    aria-label={`Buy ${box.title}`}
+                  >
+                    <LazyImage
+                      src={iconCart}
+                      alt="Shopping cart icon"
+                      className="w-6 h-6"
+                      width={27}
+                      height={24}
+                    />
+                    Buy Now
+                    <LazyImage
+                      src={iconArrow}
+                      alt="Arrow icon"
+                      className="w-3 h-4"
+                      width={12}
+                      height={14}
+                    />
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => handleAddToCart(boxIndex)}
+                    className="uppercase w-full bg-[#00ad21] hover:cursor-pointer hover:bg-[#009a1e] text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center gap-3 text-lg transition-colors shadow-lg focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
+                    aria-label={`Add ${box.title} to cart`}
+                  >
+                    <LazyImage
+                      src={iconCart}
+                      alt="Shopping cart icon"
+                      className="w-6 h-6"
+                      width={27}
+                      height={24}
+                    />
+                    Add to Cart
+                    <LazyImage
+                      src={iconArrow}
+                      alt="Arrow icon"
+                      className="w-3 h-4"
+                      width={12}
+                      height={14}
+                    />
+                  </button>
+                )}
               </div>
 
               {/* Checklist */}

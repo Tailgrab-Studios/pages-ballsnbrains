@@ -38,7 +38,7 @@ const ReviewItem: React.FC<ReviewItemProps> = ({
             alt="Customer review"
             width={512}
             height={341}
-            className="min-h-[129px] sm:min-h-[274px] md:min-h-[275px]"
+            className="w-full min-h-[129px] sm:min-h-[274px] md:min-h-[275px]"
             loading="lazy"
           />
         </div>

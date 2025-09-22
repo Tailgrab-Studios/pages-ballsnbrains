@@ -43,7 +43,9 @@ const CtaButton: React.FC<CtaButtonProps> = ({ className = "" }) => {
                   />
                 </svg>
               </div>
-              <div className="tracking-normal">60-Day Money Back Guarantee</div>
+              <div className="tracking-normal">
+                365-Day Money Back Guarantee
+              </div>
             </li>
 
             <li className="flex items-center text-left">

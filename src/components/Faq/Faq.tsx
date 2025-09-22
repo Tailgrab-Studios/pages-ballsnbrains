@@ -81,7 +81,7 @@ const faqData: FaqItem[] = [
     question:
       "What if I don't like how I feel or don't feel like it's working?",
     answer:
-      "While this is rare, we have a 60-day 100% money-back guarantee for this exact reason. Our goal is to help you achieve natural appetite control and make your weight loss journey a lot easier, not to sell you something and leave you hanging. Try Bom Dia GLP-1 risk-free and if you don't feel the appetite control benefits for any reason, just let us know and we'll handle it from there. To be eligible for a refund, your order must be within 60 days from the purchase date and your product must be shipped back. Only your most recent order qualifies for a refund (not all orders over time).",
+      "While this is rare, we have a 365-day 100% money-back guarantee for this exact reason. Our goal is to help you achieve natural appetite control and make your weight loss journey a lot easier, not to sell you something and leave you hanging. Try Bom Dia GLP-1 risk-free and if you don't feel the appetite control benefits for any reason, just let us know and we'll handle it from there. To be eligible for a refund, your order must be within 60 days from the purchase date and your product must be shipped back. Only your most recent order qualifies for a refund (not all orders over time).",
   },
 ];
 
@@ -134,11 +134,11 @@ const FaqItemComponent: React.FC<FaqItemProps> = ({
               viewBox="0 0 10 10"
             >
               <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z"
-              fill="currentColor"
-            />
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z"
+                fill="currentColor"
+              />
             </svg>
           </span>
         </button>
