@@ -385,7 +385,7 @@ const Advertorial = () => {
         </div>
 
         {/* Coluna do card de oferta */}
-        <div className="md:w-80 lg:w-96 hidden md:block">
+        <div className="md:w-80 lg:w-96 hidden lg:block">
           <AnimatedCard />
         </div>
       </div>

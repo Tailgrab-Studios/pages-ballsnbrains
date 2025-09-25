@@ -2,13 +2,12 @@ import Header from "./components/Header/Header";
 import TopHeadline from "./components/Header/TopHeadline";
 import Advertorial from "./components/Advertorial/Advertorial";
 import ProblemSection from "./components/ProblemSection";
-import StickyBuyBar from "./components/StickyBuyBar/StickyBuyBar";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
 import SoldOutAlert from "./components/SoldOutAlert";
-import BuyBoxesSection from "./components/BuyBoxesSection";
 import ReviewsShowcase from "./components/ReviewsShowcase";
 import { Suspense, lazy } from "react";
+import { NewBuyBox } from "./components/NewBuyBox/NewBuyBox";
 
 // Lazy load components below the fold
 const FounderSection = lazy(
@@ -90,17 +89,18 @@ function App() {
         <ProductComparison />
         <SoldOutAlert />
         <BrazilianBeachBodySection />
-        <BuyBoxesSection />
+        <NewBuyBox />
+        {/* <BuyBoxesSection /> */}
         <ReviewsSection />
         <Faq />
         <Footer />
       </Suspense>
-      <StickyBuyBar
+      {/* <StickyBuyBar
         productName="Bom Dia GLP-1"
         price="$54"
         originalPrice="$76"
         discount="15% off for life"
-      />
+      /> */}
       <ExitIntentModal
         isOpen={isModalOpen}
         onClose={closeModal}

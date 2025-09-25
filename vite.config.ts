@@ -1,10 +1,15 @@
+import path from "path";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { imagetools } from "vite-imagetools";
 
 export default defineConfig({
   base: "./",
-  plugins: [tailwindcss(), imagetools()],
+  plugins: [tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
   build: {
     target: "es2018",
     cssMinify: true,
