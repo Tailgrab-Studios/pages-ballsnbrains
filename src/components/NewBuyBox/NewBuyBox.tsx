@@ -172,7 +172,7 @@ export const NewBuyBox = () => {
       id="buy"
     >
       {/* Left side - Product Image */}
-      <div className="max-w-[540px] lg:max-w-full flex w-full lg:w-[48%] h-full">
+      <div className="max-w-[540px] lg:max-w-full flex w-full lg:w-[48%] h-full mx-auto">
         <ProductGallery images={galleryImages} />
       </div>
 
@@ -205,8 +205,8 @@ export const NewBuyBox = () => {
                   >
                     {option.badge}
                   </span>
-                  <div className="flex flex-1 flex-col items-center justify-center gap-1 p-4 md:px-6 md:py-5 text-center">
-                    <p className="text-base font-bold text-[#1b1b1b] sm:text-2xl">
+                  <div className="flex flex-1 flex-col items-center justify-center gap-1 p-4 text-center">
+                    <p className="text-base font-bold text-[#1b1b1b] sm:text-[18px]">
                       {option.servings}
                     </p>
                     <p className="text-[12px] text-[#707070] sm:text-base">
