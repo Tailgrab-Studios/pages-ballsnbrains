@@ -34,16 +34,19 @@ export const ProductGallery = ({ images }: ProductGalleryProps) => {
     });
 
     const thumbs = new Splide(thumbsRef.current, {
-      fixedWidth: 88,
-      fixedHeight: 88,
       gap: 12,
       rewind: true,
       pagination: false,
       isNavigation: true,
-      focus: "center",
+      focus: 0,
       arrows: false,
+      autoWidth: true,
+      perMove: 1,
+      trimSpace: false,
       breakpoints: {
-        640: { fixedWidth: 72, fixedHeight: 72, gap: 10 },
+        640: {
+          gap: 8,
+        },
       },
     });
 
@@ -63,11 +66,11 @@ export const ProductGallery = ({ images }: ProductGalleryProps) => {
   if (!validImages.length) return null;
 
   return (
-    <div className="flex w-full flex-col gap-6">
-      <div className="relative overflow-hidden rounded-[32px] bg-[#f6f4ef] p-0 shadow-[0_20px_45px_rgba(0,0,0,0.08)]">
+    <div className="flex w-full flex-col gap-6 h-full p-4">
+      <div className="relative w-full h-full aspect-square overflow-hidden bg-[#f6f4ef] p-0 shadow-[0_20px_45px_rgba(0,0,0,0.08)]">
         <div
           ref={mainRef}
-          className="splide h-[360px] sm:h-[420px]"
+          className="splide h-full w-full"
           aria-label="Product media gallery"
         >
           <div className="splide__track h-full">
@@ -80,7 +83,7 @@ export const ProductGallery = ({ images }: ProductGalleryProps) => {
                   <img
                     src={image.src}
                     alt={image.alt}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </li>
               ))}
@@ -89,21 +92,27 @@ export const ProductGallery = ({ images }: ProductGalleryProps) => {
         </div>
       </div>
 
-      <div ref={thumbsRef} className="splide" aria-label="Product thumbnails">
-        <div className="splide__track">
-          <ul className="splide__list">
-            {validImages.map((image) => (
-              <li key={`thumb-${image.id}`} className="splide__slide">
-                <div className="h-20 w-20 overflow-hidden rounded-xl border bg-white sm:h-[88px] sm:w-[88px]">
-                  <img
-                    src={image.src}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
+      <div className="overflow-hidden">
+        <div ref={thumbsRef} className="splide" aria-label="Product thumbnails">
+          <div className="splide__track">
+            <ul className="splide__list">
+              {validImages.map((image) => (
+                <li
+                  key={`thumb-${image.id}`}
+                  className="splide__slide flex-shrink-0 !border-0 !outline-0 !shadow-none"
+                  style={{ border: "none", outline: "none", boxShadow: "none" }}
+                >
+                  <div className="border-2 border-gray-200 bg-white h-20 w-20 sm:h-[88px] sm:w-[88px] overflow-hidden rounded-md">
+                    <img
+                      src={image.src}
+                      alt=""
+                      className="h-full w-full object-contain p-1"
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </div>

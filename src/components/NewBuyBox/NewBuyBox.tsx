@@ -168,21 +168,11 @@ export const NewBuyBox = () => {
 
   return (
     <div
-      className="flex w-full flex-col items-start gap-10 px-0 py-12 lg:flex-row lg:gap-16 max-w-[1440px] mx-auto"
+      className="flex w-full h-full flex-col items-start gap-10 px-0 py-12 lg:flex-row lg:gap-16 max-w-[1110px] mx-auto"
       id="buy"
     >
       {/* Left side - Product Image */}
-      {/* <div className="w-full lg:w-[48%]">
-        <div className="relative mx-auto flex w-full max-w-[540px] items-center justify-center overflow-hidden rounded-[32px] bg-white shadow-[0_20px_45px_rgba(0,0,0,0.08)] transition-transform duration-500 animate-fade-in">
-          <img
-            className="w-full object-contain"
-            alt="Group media carousel"
-            src="https://c.animaapp.com/mfxibsnayTUziy/img/group---media-carousel.svg"
-          />
-        </div>
-      </div> */}
-
-      <div className="w-full lg:w-[48%]">
+      <div className="max-w-[540px] lg:max-w-full flex w-full lg:w-[48%] h-full">
         <ProductGallery images={galleryImages} />
       </div>
 
@@ -250,20 +240,20 @@ export const NewBuyBox = () => {
               }`}
             >
               <div className="rounded-3xl p-6 sm:p-8">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-3">
                     <RadioGroupItem
                       value="subscribe"
                       id="pricing-subscribe"
                       className="mt-1 h-7 w-7 shrink-0 rounded-full border-[3px] border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651]"
                     />
-                    <span className="text-lg font-bold uppercase text-[#0c3d3d] sm:text-xl">
+                    <span className="text-lg font-bold uppercase text-[#008b0e] sm:text-xl">
                       Subscribe & Save
                     </span>
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <p className="text-2xl font-bold text-black sm:text-3xl">
+                    <p className="text-2xl font-bold text-[#008b0e] sm:text-3xl">
                       {selectedQuantityOption.subscribePrice}
                       {selectedQuantityOption.subscribeSuffix ? (
                         <span className="ml-1 text-base sm:text-lg">
@@ -308,7 +298,7 @@ export const NewBuyBox = () => {
                   : "border-[#e5e5e5] hover:border-[#0c3d3d]/70"
               }`}
             >
-              <div className="flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div className="flex items-start gap-3">
                   <RadioGroupItem
                     value="onetime"
@@ -316,16 +306,18 @@ export const NewBuyBox = () => {
                     className="mt-1 h-7 w-7 shrink-0 rounded-full border-[3px] border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651]"
                   />
                   <div>
-                    <span className="text-lg font-bold uppercase text-[#0c3d3d] sm:text-xl">
+                    <span className="text-lg font-bold uppercase text-[#008b0e] sm:text-xl">
                       Buy One Time
                     </span>
-                    <p className="mt-1 text-sm italic text-[#0c3d3d]/80 sm:text-base">
+                    <p className="mt-1 text-sm italic text-gray-600 sm:text-base">
                       Only includes free shipping
                     </p>
                   </div>
                 </div>
 
-                <p className="text-2xl font-bold text-black sm:text-3xl">$84</p>
+                <p className="text-2xl font-bold text-[#008b0e] sm:text-3xl">
+                  $84
+                </p>
               </div>
             </label>
           </RadioGroup>

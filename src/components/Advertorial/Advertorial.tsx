@@ -27,10 +27,12 @@ const Advertorial = () => {
           eager={false}
         />
         <div className="flex items-center gap-2">
-          <span className="font-medium">Posted by Jenifer Smith</span>
+          <span className="font-medium text-[12px] sm:text-base">
+            Posted by Jenifer Smith
+          </span>
           <span className="mx-2">|</span>
-          <div className="flex items-center gap-1">
-            <BsCalendar3 size={14} />
+          <div className="flex items-center gap-1 text-[12px] sm:text-base">
+            <BsCalendar3 size={18} />
             <span>September 2, 2025</span>
           </div>
         </div>

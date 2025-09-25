@@ -47,7 +47,7 @@ const Banner: FC = () => {
             priority="high"
             aria-label="Banner"
             className="w-full object-cover md:hidden"
-            style={{ maxHeight: "280px" }}
+            style={{ maxHeight: "300px", height: "300px" }}
             width={1001}
             height={942}
             decoding="async"
@@ -69,13 +69,13 @@ const Banner: FC = () => {
 
         {/* Conteúdo sobreposto */}
         <div className="absolute inset-0 flex flex-col justify-end">
-          <div className="container mx-auto max-w-screen-xl pb-6 px-4 md:px-6 lg:px-8">
+          <div className="container mx-auto max-w-screen-xl pb-6 px-2 md:px-6 lg:px-8">
             {/* Tags e tempo de leitura */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="py-1 px-3 text-xs md:text-sm rounded-md border border-white/50">
+              <span className="py-1 px-3 text-xs md:text-sm rounded-md border border-white/50 bg-white/15">
                 Wellness
               </span>
-              <span className="py-1 px-3 text-xs md:text-sm rounded-md border border-white/50">
+              <span className="py-1 px-3 text-xs md:text-sm rounded-md border border-white/50 bg-white/15">
                 Health
               </span>
               <span className="flex items-center gap-1.5 text-sm">
@@ -85,9 +85,8 @@ const Banner: FC = () => {
             </div>
 
             {/* Título */}
-            <h1 className="text-4xl font-bold">
+            <h1 className="text-[22px] md:text-4xl font-bold leading-[26px]">
               "The Brazilian Morning Superfoods That
-              <br className="block" />
               <span className="text-primary">
                 {" "}
                 Makes Weight Loss Feel Easier"
