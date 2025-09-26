@@ -35,18 +35,18 @@ const quantityOptions: QuantityOption[] = [
     servings: "30 Servings",
     pricePerServing: "$2.23/serving",
     badge: "MOST POPULAR",
-    badgeColor: "bg-[#023d3d]",
+    badgeColor: "bg-[#EF9F29]",
     textColor: "text-white",
     subscribePrice: "$67",
-    subscribeSuffix: "/mo",
+    subscribeSuffix: "",
   },
   {
     id: "60",
     servings: "60 Servings",
     pricePerServing: "$2.13/serving",
     badge: "BEST VALUE",
-    badgeColor: "bg-[#46de46]",
-    textColor: "text-black",
+    badgeColor: "bg-[#639D3D]",
+    textColor: "text-white",
     subscribePrice: "$64",
     subscribeSuffix: "/Bottle",
   },
@@ -55,7 +55,7 @@ const quantityOptions: QuantityOption[] = [
     servings: "90 Servings",
     pricePerServing: "$1.97/serving",
     badge: "BEST RESULTS",
-    badgeColor: "bg-[#806b47]",
+    badgeColor: "bg-[#FF4B2A]",
     textColor: "text-white",
     subscribePrice: "$59",
     subscribeSuffix: "/Bottle",
@@ -77,18 +77,22 @@ const subscriptionBenefitsByQuantity: Record<string, string[]> = {
     "$5 cashback on your next purchase",
     "Free E-book Brazilian Recipes to Loose Weight",
     "Free Scoop",
+    "Free Mistery Gift",
     "Free USA shipping",
     "365 Money Back Guarantee",
-    "Deliveries every 60 days",
+    "60 day supply delivered every 2 months",
   ],
   "90": [
-    "28% OFF for life",
-    "$8 cashback on your next purchase",
+    "30% OFF for life",
+    "$10 cashback on your next purchase",
     "Free E-book Brazilian Recipes to Loose Weight",
     "Free Scoop",
+    "Free Bottle",
+    "Free Mistery Gift",
     "Free USA shipping",
+    "Easily edit, skip or cancel anytime",
     "365 Money Back Guarantee",
-    "Deliveries every 90 days",
+    "90 day supply delivered every 3 months",
   ],
 };
 
@@ -168,7 +172,7 @@ export const NewBuyBox = () => {
 
   return (
     <div
-      className="flex w-full h-full flex-col items-start gap-10 px-0 py-12 lg:flex-row lg:gap-16 max-w-[1110px] mx-auto"
+      className="flex w-full h-full flex-col items-start md:gap-8 px-0 py-12 lg:flex-row max-w-[1110px] mx-auto"
       id="buy"
     >
       {/* Left side - Product Image */}
@@ -180,7 +184,7 @@ export const NewBuyBox = () => {
       <div className="flex w-full max-w-[720px] flex-col gap-10 lg:flex-1 mx-auto p-4">
         {/* Quantity Selection */}
         <section>
-          <p className="text-xs font-semibold text-[#0c3d3d] sm:text-sm">
+          <p className="text-base font-semibold text-[#0c3d3d]">
             SELECT QUANTITY:
           </p>
 
@@ -193,7 +197,7 @@ export const NewBuyBox = () => {
                   key={option.id}
                   type="button"
                   aria-pressed={isSelected}
-                  className={`group flex h-full min-h-[128px] flex-col overflow-hidden rounded-[12px] border bg-white text-left transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0c3d3d] focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+                  className={`group flex h-full min-h-[128px] flex-col hover:cursor-pointer overflow-hidden rounded-[8px] border bg-white text-left transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0c3d3d] focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
                     isSelected
                       ? "border-black shadow-[0_8px_18px_rgba(0,0,0,0.12)]"
                       : "border-[#d9d9d9] hover:border-black/70 hover:shadow-[0_8px_18px_rgba(0,0,0,0.08)]"
@@ -221,7 +225,7 @@ export const NewBuyBox = () => {
 
         {/* Pricing Options */}
         <section>
-          <p className="text-xs font-semibold text-[#0c3d3d] sm:text-sm">
+          <p className="text-base font-semibold text-[#0c3d3d]">
             CHOOSE YOUR PRICE:
           </p>
 
@@ -233,19 +237,19 @@ export const NewBuyBox = () => {
             {/* Subscribe & Save Option */}
             <label
               htmlFor="pricing-subscribe"
-              className={`block cursor-pointer rounded-3xl border transition-shadow duration-200 focus-within:ring-2 focus-within:ring-[#0c3d3d] focus-within:ring-offset-2 focus-within:ring-offset-white ${
+              className={`block cursor-pointer rounded-[8px] border transition-shadow duration-200 focus-within:ring-2 focus-within:ring-[#0c3d3d] focus-within:ring-offset-2 focus-within:ring-offset-white ${
                 selectedPricing === "subscribe"
                   ? "border-[#0c3d3d] shadow-[0px_16px_36px_rgba(0,0,0,0.14)]"
-                  : "border-[#e5e5e5] hover:border-[#0c3d3d]/70"
+                  : "border-[#e5e5e5] hover:border-[#FFF]/70"
               }`}
             >
-              <div className="rounded-3xl p-6 sm:p-8">
-                <div className="flex gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-3">
+              <div className="rounded-3xl p-4">
+                <div className="flex gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3">
                     <RadioGroupItem
                       value="subscribe"
                       id="pricing-subscribe"
-                      className="mt-1 h-7 w-7 shrink-0 rounded-full border-[3px] border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651]"
+                      className="mt-1 h-7 w-7 shrink-0 rounded-full border-[3px] border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651] [&_[data-slot=radio-group-indicator]_svg]:text-[#00a651]"
                     />
                     <span className="text-lg font-bold uppercase text-[#008b0e] sm:text-xl">
                       Subscribe & Save
@@ -253,7 +257,7 @@ export const NewBuyBox = () => {
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <p className="text-2xl font-bold text-[#008b0e] sm:text-3xl">
+                    <p className="text-2xl font-bold text-[#008b0e] sm:text-[24px]">
                       {selectedQuantityOption.subscribePrice}
                       {selectedQuantityOption.subscribeSuffix ? (
                         <span className="ml-1 text-base sm:text-lg">
@@ -264,7 +268,7 @@ export const NewBuyBox = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-[#d9dddb] pt-4 sm:mt-6 sm:pt-6">
+                <div className="mt-4 border-t border-[#d9dddb] pt-4">
                   <ul className="space-y-3">
                     {benefitList.map((benefit) => (
                       <li
@@ -292,18 +296,18 @@ export const NewBuyBox = () => {
             {/* One-time Purchase Option */}
             <label
               htmlFor="pricing-onetime"
-              className={`block cursor-pointer rounded-3xl border transition-shadow duration-200 focus-within:ring-2 focus-within:ring-[#0c3d3d] focus-within:ring-offset-2 focus-within:ring-offset-white ${
+              className={`block cursor-pointer border rounded-[6px] transition-shadow duration-200 focus-within:ring-2 focus-within:ring-[#0c3d3d] focus-within:ring-offset-2 focus-within:ring-offset-white ${
                 selectedPricing === "onetime"
                   ? "border-[#0c3d3d] shadow-[0px_16px_36px_rgba(0,0,0,0.14)]"
                   : "border-[#e5e5e5] hover:border-[#0c3d3d]/70"
               }`}
             >
-              <div className="flex gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-                <div className="flex items-start gap-3">
+              <div className="flex gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
                   <RadioGroupItem
                     value="onetime"
                     id="pricing-onetime"
-                    className="mt-1 h-7 w-7 shrink-0 rounded-full border-[3px] border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651]"
+                    className="mt-1 h-7 w-7 shrink-0 border-[3px] rounded-full border-[#c9d7cf] bg-white transition-colors focus-visible:ring-[#00a651] data-[state=checked]:border-[#00a651] data-[state=checked]:bg-white [&_[data-slot=radio-group-indicator]_svg]:size-[14px] [&_[data-slot=radio-group-indicator]_svg]:fill-[#00a651] [&_[data-slot=radio-group-indicator]_svg]:text-[#00a651]"
                   />
                   <div>
                     <span className="text-lg font-bold uppercase text-[#008b0e] sm:text-xl">
@@ -315,7 +319,7 @@ export const NewBuyBox = () => {
                   </div>
                 </div>
 
-                <p className="text-2xl font-bold text-[#008b0e] sm:text-3xl">
+                <p className="text-2xl font-bold text-[#008b0e] sm:text-[24px]">
                   $84
                 </p>
               </div>
