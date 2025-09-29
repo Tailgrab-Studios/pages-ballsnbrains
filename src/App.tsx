@@ -68,7 +68,8 @@ function App() {
   return (
     <>
       <TopHeadline />
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-[1210px] mx-auto px-4">
+        {/* <div className="max-w-[720px] mx-auto px-4"> */}
         <Header />
         <Advertorial />
       </div>

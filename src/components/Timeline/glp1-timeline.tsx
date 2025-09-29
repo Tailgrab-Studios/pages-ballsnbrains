@@ -548,7 +548,7 @@ export function GLP1Timeline() {
 
   return (
     <section className="relative w-full py-16 md:py-24 lg:pb-[32px] bg-white">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-[27px] md:text-5xl lg:text-6xl font-bold lg:font-extrabold text-[#639d3d] leading-tight">
             What Should I Expect From Consistent Use of Bom Dia GLP-1?

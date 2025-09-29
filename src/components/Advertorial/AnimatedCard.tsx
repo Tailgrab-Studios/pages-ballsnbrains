@@ -12,17 +12,15 @@ type Benefit = {
 };
 
 const benefits: Benefit[] = [
-  { text: "30-day supply delivered monthly", price: 54, highlight: true },
-  { text: "30% OFF for life", price: 20, strike: true },
-  { text: "$10 cashback on your next purchase", price: 10, strike: true },
+  { text: "30-day supply delivered monthly", price: 67, highlight: true },
+  { text: "20% OFF for life", price: 17, strike: true },
+  { text: "$2 cashback on your next purchase", price: null, strike: true },
   {
     text: "Free E-book Brazilian Recipes to Loose Weight",
     price: 20,
     strike: true,
   },
-  { text: "Free Bottle", price: 14, strike: true },
-  { text: "Free Scoop", price: 20, strike: true },
-  { text: "Free Mystery Gift", price: 20, strike: true },
+  { text: "Free Scoop", price: 15, strike: true },
   { text: "Free USA Shipping", price: 20, strike: true },
   { text: "365 Money Back Guarantee", price: null },
 ];
@@ -38,7 +36,7 @@ const AnimatedCard = () => {
     []
   );
 
-  const finalPrice = 54; // price for this option
+  const finalPrice = 67; // price for this option
 
   const [now, setNow] = useState<Date>(new Date());
 
@@ -76,8 +74,8 @@ const AnimatedCard = () => {
       className="rounded-xl overflow-hidden border border-black bg-white"
     >
       {/* Header */}
-      <div className="bg-[#ECD241] py-4 px-4 text-center">
-        <h3 className="text-2xl font-extrabold text-zinc-800 tracking-tight">
+      <div className="bg-[#ECD241] p-[12px] text-center">
+        <h3 className="text-[20px] font-extrabold text-zinc-800 tracking-tight">
           Special Offer
         </h3>
       </div>
@@ -97,7 +95,7 @@ const AnimatedCard = () => {
           height={300}
           alt="Hello Ipanema Product"
           title="Hello Ipanema Product"
-          className="max-w-[220px] h-auto object-contain"
+          className="max-w-[120px] h-auto object-contain"
         />
       </div>
 
@@ -110,7 +108,7 @@ const AnimatedCard = () => {
             <div
               key={b.text}
               className={[
-                "flex items-center justify-between py-3",
+                "flex items-center justify-between py-[6px]",
                 showBorderTop ? "border-t border-green-600" : "",
                 showBorderBottom ? "border-b border-green-600" : "",
               ].join(" ")}

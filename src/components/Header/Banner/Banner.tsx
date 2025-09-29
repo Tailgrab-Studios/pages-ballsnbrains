@@ -46,7 +46,7 @@ const Banner: FC = () => {
             loading="eager"
             priority="high"
             aria-label="Banner"
-            className="w-full object-cover md:hidden"
+            className="w-full object-cover md:hidden object-bottom"
             style={{ maxHeight: "300px", height: "300px" }}
             width={1001}
             height={942}
@@ -85,7 +85,7 @@ const Banner: FC = () => {
             </div>
 
             {/* Título */}
-            <h1 className="text-[22px] md:text-4xl font-bold leading-[26px]">
+            <h1 className="text-[22px] leading-[22px] sm:text-[32px] sm:leading-[32px] md:leading-none md:text-4xl font-bold max-w-[820px]">
               "The Brazilian Morning Superfoods That
               <span className="text-primary">
                 {" "}

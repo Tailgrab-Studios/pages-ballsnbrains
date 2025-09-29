@@ -1,29 +1,11 @@
 import React from "react";
-import ProblemLady1 from "../../assets/images/problem-lady1.webp";
 
 const ProblemSection: React.FC = () => {
   return (
     <div className="relative z-[1] bg-[#ffe5a5]">
       <div className="flex justify-between flex-col sm:flex-row-reverse max-w-[1170px] mx-auto gap-6 p-4">
-        {/* Desktop Image Container - Hidden on mobile */}
-        <div className="mr-[25px] md:flex justify-center self-center hidden w-full md:mr-0">
-          <div className="relative w-full">
-            <div className="z-[2] relative w-full max-w-[450px] md:min-w-[287px]">
-              <img
-                className="responsive-image rounded-[15px] mb-0 w-[290px] min-h-[240px] object-cover lg:w-full lg:min-h-auto border-[5px] border-[#639d3d] md:max-w-[287px] lg:max-w-[450px]"
-                src={ProblemLady1}
-                alt="Image"
-                width={400}
-                height={440}
-                loading="lazy"
-                sizes="(max-width: 479px) 480px, (max-width: 767px) 768px, (max-width: 1019px) 1020px, (max-width: 1279px) 1280px"
-              />
-            </div>
-          </div>
-        </div>
-
         {/* Content Container */}
-        <div className="z-[2] flex flex-col items-center justify-center max-sm:basis-full lg:max-w-[664px]">
+        <div className="z-[2] flex flex-col items-center justify-center">
           {/* Main Heading */}
           <div className="w-full">
             <div className="bg-cover bg-center inline-block relative w-full">
@@ -42,24 +24,6 @@ const ProblemSection: React.FC = () => {
                 them in American grocery stores — and even if you could, it
                 would be expensive and take forever to prepare.
               </p>
-            </div>
-          </div>
-
-          {/* Mobile Image - Only visible on mobile, positioned after first paragraph */}
-          <div className="w-full flex justify-center my-4 md:hidden">
-            <div className="relative w-full">
-              <div className="z-[2] relative w-full md:max-w-[380px]">
-                <img
-                  className="responsive-image rounded-[15px] mb-0 border-[3px] border-[#639d3d] w-full"
-                  src={ProblemLady1}
-                  alt="Image"
-                  width={400}
-                  height={440}
-                  loading="lazy"
-                  fetchPriority="low"
-                  sizes="(max-width: 479px) 480px, (max-width: 767px) 768px, (max-width: 1019px) 1020px, (max-width: 1279px) 1280px"
-                />
-              </div>
             </div>
           </div>
 

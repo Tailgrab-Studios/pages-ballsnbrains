@@ -10,7 +10,7 @@ const SuperfoodsSection: React.FC = () => {
         <div className="flex justify-between flex-col sm:flex-row-reverse md:gap-6">
           {/* Image Container */}
           {/* Desktop Image - Hidden on mobile (max-width: 767px) */}
-          <div className="relative hidden md:flex w-full max-w-[450px]">
+          <div className="relative hidden sm:flex w-full max-w-[350px]">
             <LazyImage
               className="rounded-[15px] border-[5px] border-[#639d3d] mb-0 w-full"
               src={MariaWithCup}
@@ -31,8 +31,8 @@ const SuperfoodsSection: React.FC = () => {
             </div>
 
             {/* Mobile Image - Hidden on desktop (min-width: 768px) */}
-            <div className="relative md:hidden w-full">
-              <div className="z-[2] relative w-full lg:max-w-[380px]">
+            <div className="relative sm:hidden w-full">
+              <div className="z-[2] relative w-full max-w-[280px] mx-auto">
                 <img
                   className="rounded-[15px] border-[5px] border-[#639d3d] mb-0 w-full"
                   src={MariaWithCup}
@@ -45,7 +45,7 @@ const SuperfoodsSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="inline-block relative w-full text-black text-[20px] leading-[1.3] py-0 px-0 font-normal max-lg:text-[17px] max-lg:leading-[1.4] max-lg:py-[10px] max-md:text-[17px] max-md:py-0">
+            <div className="text-center inline-block relative w-full text-black text-[20px] leading-[1.3] py-0 px-0 font-normal max-lg:text-[17px] max-lg:leading-[1.4] max-lg:py-[10px] max-md:text-[17px] max-md:py-0">
               <p>100% formulated by women, for women (sorry guys!)</p>
             </div>
           </div>
