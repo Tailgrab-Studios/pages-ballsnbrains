@@ -39,10 +39,25 @@ const AnimatedCard = () => {
   const finalPrice = 67; // price for this option
 
   const [now, setNow] = useState<Date>(new Date());
+  const [checkoutLink, setCheckoutLink] = useState<string>("#");
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="buy-link-30"]'
+    );
+
+    if (meta?.content) {
+      setCheckoutLink(meta.content);
+    }
   }, []);
 
   const { dateLabel, countdown } = useMemo(() => {
@@ -152,14 +167,14 @@ const AnimatedCard = () => {
 
       {/* CTA */}
       <div className="px-4 pb-4">
-        <button
-          type="button"
+        <a
+          href={checkoutLink}
           aria-label="Add to cart"
           title="Add to cart"
           className="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold text-xl py-4 flex items-center justify-center cursor-pointer rounded-sm shadow-sm transition-colors"
         >
           <BsCart3 className="mr-2" size={22} /> ADD TO CART ▶
-        </button>
+        </a>
       </div>
 
       {/* Guarantees & info */}
