@@ -1,4 +1,4 @@
-import { ArrowRight, CheckIcon } from "lucide-react";
+import { ArrowRight, CheckIcon, X, Star } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 /* import {
   Accordion,
@@ -11,12 +11,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ProductGallery } from "./ProductGallery";
 import type { ProductGalleryImage } from "./ProductGallery";
 
-import Image1 from "@/assets/images/carrossel/carrossel01.webp";
+import Image1 from "@/assets/images/carrossel/carrossel01.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import Image2 from "@/assets/images/carrossel/carrossel02.webp";
 import Image3 from "@/assets/images/carrossel/carrossel03.webp";
 import Image4 from "@/assets/images/carrossel/carrossel04.webp";
 import Image5 from "@/assets/images/carrossel/carrossel05.webp";
 import Image6 from "@/assets/images/carrossel/carrossel06.webp";
+import Image7 from "@/assets/images/carrossel/carrossel07.webp";
+import Image8 from "@/assets/images/carrossel/carrossel08.webp";
 
 type QuantityOption = {
   id: string;
@@ -27,6 +29,11 @@ type QuantityOption = {
   textColor: string;
   subscribePrice: string;
   subscribeSuffix?: string;
+};
+
+type SubscriptionBenefit = {
+  text: string;
+  icon?: "check" | "x" | "star";
 };
 
 const quantityOptions: QuantityOption[] = [
@@ -62,37 +69,42 @@ const quantityOptions: QuantityOption[] = [
   },
 ];
 
-const subscriptionBenefitsByQuantity: Record<string, string[]> = {
+const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
   "30": [
-    "20% OFF for life",
-    "$2 cashback on your next purchase",
-    "Free E-book Brazilian Recipes to Loose Weight",
-    "Free Scoop",
-    "Free USA shipping",
-    "365 Money Back Guarantee",
-    "30 day supply delivered monthly",
+    { text: "20% OFF for life", icon: "check" },
+    { text: "$2 cashback on your next purchase", icon: "check" },
+    { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
+    { text: "Free Scoop", icon: "check" },
+    { text: "Free Hello Ipanema Bottle", icon: "x" },
+    { text: "Free Mistery Gift", icon: "x" },
+    { text: "Free USA shipping", icon: "check" },
+    { text: "Easily edit, skip or cancel anytime", icon: "check" },
+    { text: "365 Money Back Guarantee" },
+    { text: "30 day supply delivered monthly" },
   ],
   "60": [
-    "24% OFF for life",
-    "$5 cashback on your next purchase",
-    "Free E-book Brazilian Recipes to Loose Weight",
-    "Free Scoop",
-    "Free Mistery Gift",
-    "Free USA shipping",
-    "365 Money Back Guarantee",
-    "60 day supply delivered every 2 months",
+    { text: "24% OFF for life", icon: "star" },
+    { text: "$5 cashback on your next purchase", icon: "star" },
+    { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
+    { text: "Free Scoop", icon: "check" },
+    { text: "Free Hello Ipanema Bottle", icon: "x" },
+    { text: "Free Mistery Gift", icon: "check" },
+    { text: "Free USA shipping", icon: "check" },
+    { text: "Easily edit, skip or cancel anytime", icon: "check" },
+    { text: "365 Money Back Guarantee", icon: "check" },
+    { text: "60 day supply delivered every 2 months", icon: "check" },
   ],
   "90": [
-    "30% OFF for life",
-    "$10 cashback on your next purchase",
-    "Free E-book Brazilian Recipes to Loose Weight",
-    "Free Scoop",
-    "Free Bottle",
-    "Free Mistery Gift",
-    "Free USA shipping",
-    "Easily edit, skip or cancel anytime",
-    "365 Money Back Guarantee",
-    "90 day supply delivered every 3 months",
+    { text: "30% OFF for life", icon: "star" },
+    { text: "$10 cashback on your next purchase", icon: "star" },
+    { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
+    { text: "Free Scoop", icon: "check" },
+    { text: "Free Bottle", icon: "check" },
+    { text: "Free Mistery Gift", icon: "check" },
+    { text: "Free USA shipping", icon: "check" },
+    { text: "Easily edit, skip or cancel anytime", icon: "check" },
+    { text: "365 Money Back Guarantee", icon: "check" },
+    { text: "90 day supply delivered every 3 months", icon: "check" },
   ],
 };
 
@@ -138,6 +150,14 @@ export const NewBuyBox = () => {
     });
   }, []);
 
+  const handlePricingChange = (value: string) => {
+    setSelectedPricing(value);
+
+    if (value === "onetime") {
+      setSelectedQuantity("30");
+    }
+  };
+
   const selectedQuantityOption = useMemo(
     () =>
       quantityOptions.find((option) => option.id === selectedQuantity) ??
@@ -168,6 +188,8 @@ export const NewBuyBox = () => {
     { id: "img-4", src: Image4, alt: "Hello Ipanema product image 4" },
     { id: "img-5", src: Image5, alt: "Hello Ipanema product image 5" },
     { id: "img-6", src: Image6, alt: "Hello Ipanema product image 6" },
+    { id: "img-7", src: Image7, alt: "Hello Ipanema product image 7" },
+    { id: "img-8", src: Image8, alt: "Hello Ipanema product image 8" },
   ];
 
   return (
@@ -231,7 +253,7 @@ export const NewBuyBox = () => {
 
           <RadioGroup
             value={selectedPricing}
-            onValueChange={setSelectedPricing}
+            onValueChange={handlePricingChange}
             className="mt-4 space-y-6"
           >
             {/* Subscribe & Save Option */}
@@ -270,17 +292,50 @@ export const NewBuyBox = () => {
 
                 <div className="mt-4 border-t border-[#d9dddb] pt-4">
                   <ul className="space-y-3">
-                    {benefitList.map((benefit) => (
-                      <li
-                        key={benefit}
-                        className="flex items-start gap-3 text-sm text-[#0a2626] sm:text-base"
-                      >
-                        <span className="mt-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#00a651]/10">
-                          <CheckIcon className="h-3.5 w-3.5 text-[#00a651]" />
-                        </span>
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
+                    {benefitList.map((benefit) => {
+                      const iconType = benefit.icon ?? "check";
+
+                      let IconComponent = CheckIcon;
+                      let iconWrapperClasses = "bg-[#00a651]/10";
+                      let iconClasses = "text-[#00a651]";
+                      let wrapperExtraClasses = "";
+                      let duplicateIconCount = 1;
+
+                      if (iconType === "x") {
+                        IconComponent = X;
+                        iconWrapperClasses = "bg-[#ff4b2a]/10";
+                        iconClasses = "text-[#ff4b2a]";
+                      } else if (iconType === "star") {
+                        IconComponent = Star;
+                        iconWrapperClasses = "";
+                        iconClasses = "fill-[#f59e0b] text-[#f59e0b]";
+                        if (selectedQuantity === "90") {
+                          duplicateIconCount = 2;
+                          wrapperExtraClasses = "";
+                        }
+                      }
+
+                      return (
+                        <li
+                          key={benefit.text}
+                          className="flex items-start gap-2 text-sm text-[#0a2626] sm:text-base"
+                        >
+                          <span
+                            className={`mt-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full ${iconWrapperClasses} ${wrapperExtraClasses}`}
+                          >
+                            {Array.from({ length: duplicateIconCount }).map(
+                              (_, index) => (
+                                <IconComponent
+                                  key={`${benefit.text}-icon-${index}`}
+                                  className={`h-5 w-5 ${iconClasses}`}
+                                />
+                              )
+                            )}
+                          </span>
+                          <span>{benefit.text}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
