@@ -4,6 +4,10 @@ import bg from "../../assets/images/backgrounds/bg-highdemand.png";
 import bgMobile from "../../assets/images/backgrounds/bg-mobile-highdemand.png";
 
 const SoldOutAlert: React.FC = () => {
+  const currentMonthName = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+  }).format(new Date());
+
   return (
     <section className="bg-white">
       <style>{`
@@ -91,8 +95,8 @@ const SoldOutAlert: React.FC = () => {
             <div className="tracking-normal text-center text-white font-bold sm:text-start">
               <p className="text-[20px] lg:text-[32px]">
                 Due to high demand and limited sourcing of Brazilian Superfoods,{" "}
-                <strong className="text-[#639d3d]">August</strong> has a very
-                high risk of selling out ⚠
+                <strong className="text-[#639d3d]">{currentMonthName}</strong>{" "}
+                has a very high risk of selling out ⚠
               </p>
             </div>
 

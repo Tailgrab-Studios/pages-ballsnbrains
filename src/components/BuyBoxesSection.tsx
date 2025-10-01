@@ -440,6 +440,10 @@ const BuyBoxesSection: React.FC = () => {
     );
   };
 
+  const currentMonthName = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+  }).format(new Date());
+
   return (
     <LazyBackground
       src={bgPricing}
@@ -474,8 +478,8 @@ const BuyBoxesSection: React.FC = () => {
           {/* Disclaimer */}
           <div className="text-black px-6 py-3 rounded-lg inline-block font-normal text-sm md:text-base max-w-[360px]">
             <p>
-              <span className="font-bold">🚨 August</span> has a high risk of
-              selling out{" "}
+              <span className="font-bold">🚨 {currentMonthName}</span> has a
+              high risk of selling out{" "}
               <span className="font-bold text-red-600 decoration-1 underline">
                 {randomSales}
               </span>{" "}

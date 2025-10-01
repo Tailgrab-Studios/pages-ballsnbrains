@@ -11,7 +11,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ProductGallery } from "./ProductGallery";
 import type { ProductGalleryImage } from "./ProductGallery";
 
-import Image1 from "@/assets/images/carrossel/carrossel01.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
+import sevings90 from "@/assets/images/carrossel/90-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
+import sevings60 from "@/assets/images/carrossel/60-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
+import sevings30 from "@/assets/images/carrossel/30-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import Image2 from "@/assets/images/carrossel/carrossel02.webp";
 import Image3 from "@/assets/images/carrossel/carrossel03.webp";
 import Image4 from "@/assets/images/carrossel/carrossel04.webp";
@@ -29,6 +31,7 @@ type QuantityOption = {
   textColor: string;
   subscribePrice: string;
   subscribeSuffix?: string;
+  defaultPricing: "subscribe" | "onetime";
 };
 
 type SubscriptionBenefit = {
@@ -42,10 +45,11 @@ const quantityOptions: QuantityOption[] = [
     servings: "30 Servings",
     pricePerServing: "$2.23/serving",
     badge: "MOST POPULAR",
-    badgeColor: "bg-[#EF9F29]",
+    badgeColor: "bg-[#639D3D]",
     textColor: "text-white",
     subscribePrice: "$67",
     subscribeSuffix: "",
+    defaultPricing: "subscribe",
   },
   {
     id: "60",
@@ -56,16 +60,18 @@ const quantityOptions: QuantityOption[] = [
     textColor: "text-white",
     subscribePrice: "$64",
     subscribeSuffix: "/Bottle",
+    defaultPricing: "subscribe",
   },
   {
     id: "90",
     servings: "90 Servings",
     pricePerServing: "$1.97/serving",
     badge: "BEST RESULTS",
-    badgeColor: "bg-[#FF4B2A]",
+    badgeColor: "bg-[#639D3D]",
     textColor: "text-white",
     subscribePrice: "$59",
     subscribeSuffix: "/Bottle",
+    defaultPricing: "subscribe",
   },
 ];
 
@@ -76,7 +82,7 @@ const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
     { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
     { text: "Free Scoop", icon: "check" },
     { text: "Free Hello Ipanema Bottle", icon: "x" },
-    { text: "Free Mistery Gift", icon: "x" },
+    { text: "Free Mystery Gift", icon: "x" },
     { text: "Free USA shipping", icon: "check" },
     { text: "Easily edit, skip or cancel anytime", icon: "check" },
     { text: "365 Money Back Guarantee" },
@@ -88,7 +94,7 @@ const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
     { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
     { text: "Free Scoop", icon: "check" },
     { text: "Free Hello Ipanema Bottle", icon: "x" },
-    { text: "Free Mistery Gift", icon: "check" },
+    { text: "Free Mystery Gift", icon: "check" },
     { text: "Free USA shipping", icon: "check" },
     { text: "Easily edit, skip or cancel anytime", icon: "check" },
     { text: "365 Money Back Guarantee", icon: "check" },
@@ -100,7 +106,7 @@ const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
     { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
     { text: "Free Scoop", icon: "check" },
     { text: "Free Bottle", icon: "check" },
-    { text: "Free Mistery Gift", icon: "check" },
+    { text: "Free Mystery Gift", icon: "check" },
     { text: "Free USA shipping", icon: "check" },
     { text: "Easily edit, skip or cancel anytime", icon: "check" },
     { text: "365 Money Back Guarantee", icon: "check" },
@@ -181,16 +187,52 @@ export const NewBuyBox = () => {
       ? subscribeHref ?? "#"
       : purchaseLinks.onetime ?? "#";
 
-  const galleryImages: ProductGalleryImage[] = [
-    { id: "img-1", src: Image1, alt: "Hello Ipanema product image 1" },
-    { id: "img-2", src: Image2, alt: "Hello Ipanema product image 2" },
-    { id: "img-3", src: Image3, alt: "Hello Ipanema product image 3" },
-    { id: "img-4", src: Image4, alt: "Hello Ipanema product image 4" },
-    { id: "img-5", src: Image5, alt: "Hello Ipanema product image 5" },
-    { id: "img-6", src: Image6, alt: "Hello Ipanema product image 6" },
-    { id: "img-7", src: Image7, alt: "Hello Ipanema product image 7" },
-    { id: "img-8", src: Image8, alt: "Hello Ipanema product image 8" },
-  ];
+  const baseGalleryImages = useMemo<ProductGalleryImage[]>(
+    () => [
+      { id: "img-2", src: Image2, alt: "Hello Ipanema lifestyle image 2" },
+      { id: "img-3", src: Image3, alt: "Hello Ipanema lifestyle image 3" },
+      { id: "img-4", src: Image4, alt: "Hello Ipanema lifestyle image 4" },
+      { id: "img-5", src: Image5, alt: "Hello Ipanema lifestyle image 5" },
+      { id: "img-6", src: Image6, alt: "Hello Ipanema lifestyle image 6" },
+      { id: "img-7", src: Image7, alt: "Hello Ipanema lifestyle image 7" },
+      { id: "img-8", src: Image8, alt: "Hello Ipanema lifestyle image 8" },
+    ],
+    []
+  );
+
+  const heroImageByQuantity: Record<string, ProductGalleryImage> = useMemo(
+    () => ({
+      "30": {
+        id: "hero-30",
+        src: sevings30,
+        alt: "Hello Ipanema 30 servings packaging",
+      },
+      "60": {
+        id: "hero-60",
+        src: sevings60,
+        alt: "Hello Ipanema 60 servings packaging",
+      },
+      "90": {
+        id: "hero-90",
+        src: sevings90,
+        alt: "Hello Ipanema 90 servings packaging",
+      },
+    }),
+    []
+  );
+
+  const galleryImages = useMemo(() => {
+    const heroImage = heroImageByQuantity[selectedQuantity];
+    if (!heroImage) {
+      return baseGalleryImages;
+    }
+
+    const otherImages = baseGalleryImages.filter(
+      (image) => image.id !== heroImage.id
+    );
+
+    return [heroImage, ...otherImages];
+  }, [baseGalleryImages, heroImageByQuantity, selectedQuantity]);
 
   return (
     <div
@@ -199,7 +241,7 @@ export const NewBuyBox = () => {
     >
       {/* Left side - Product Image */}
       <div className="max-w-[540px] lg:max-w-full flex w-full lg:w-[48%] h-full mx-auto">
-        <ProductGallery images={galleryImages} />
+        <ProductGallery key={selectedQuantity} images={galleryImages} />
       </div>
 
       {/* Right side - Product Details */}
@@ -224,7 +266,12 @@ export const NewBuyBox = () => {
                       ? "border-black shadow-[0_8px_18px_rgba(0,0,0,0.12)]"
                       : "border-[#d9d9d9] hover:border-black/70 hover:shadow-[0_8px_18px_rgba(0,0,0,0.08)]"
                   }`}
-                  onClick={() => setSelectedQuantity(option.id)}
+                  onClick={() => {
+                    setSelectedQuantity(option.id);
+                    if (option.defaultPricing) {
+                      setSelectedPricing(option.defaultPricing);
+                    }
+                  }}
                 >
                   <span
                     className={`flex h-10 items-center justify-center px-4 text-[0.7rem] font-semibold uppercase text-center ${option.badgeColor} ${option.textColor}`}
