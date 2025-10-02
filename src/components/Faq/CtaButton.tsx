@@ -13,7 +13,7 @@ const CtaButton: React.FC<CtaButtonProps> = ({ className = "" }) => {
           <div className="hidden md:block absolute w-[15px] h-[15px] border-2 border-[#40a754] right-[4px] bottom-[-3px] border-l-0 border-t-0" />
 
           <a
-            href="#join_pkg"
+            href="#buy"
             className="bg-[#00ad21] hover:bg-[#009a1e] transition-colors duration-200 py-[2.5px] px-[20px] md:px-[2.5px] w-full flex gap-[10px] justify-center items-center font-bold uppercase no-underline text-white shadow-[0_3px_3px_2px_rgba(0,0,0,0.2)] relative z-10 text-[17px] md:text-[19px] lg:text-[21px] rounded-sm focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
             data-cy="cta-button"
             aria-label="Unlock your natural GLP-1 boost - Go to pricing section"

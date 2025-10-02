@@ -103,10 +103,12 @@ const SoldOutAlert: React.FC = () => {
             {/* CTA Button */}
             <div className="flex justify-center sm:justify-start">
               <div className="text-center flex flex-col gap-[5px] max-w-[465px]">
-                <div className="cta-button__block-btn-wrapper max-w-[345px] xsm:max-w-[440px] mx-auto relative w-full h-[70px] py-[5px] px-[10px] flex max-xsm:px-0">
-                  <button className="px-4 bg-[#00ad21] hover:bg-[#009e1f] w-full font-bold uppercase text-white shadow-[0_3px_3px_2px_rgba(0,0,0,0.2)] text-[17px] md:text-[21px] max-lg:text-[17px]">
-                    UNLOCK YOUR NATURAL GLP-1 BOOST
-                  </button>
+                <div className="cta-button__block-btn-wrapper max-w-[345px] mx-auto relative w-full h-[70px] py-[5px] px-[10px] flex max-xsm:px-0">
+                  <a href="#buy">
+                    <button className="hover:cursor-pointer px-4 bg-[#00ad21] hover:bg-[#009e1f] w-full font-bold uppercase text-white shadow-[0_3px_3px_2px_rgba(0,0,0,0.2)] text-[17px] md:text-[21px] max-lg:text-[17px]">
+                      UNLOCK YOUR NATURAL GLP-1 BOOST
+                    </button>
+                  </a>
                 </div>
               </div>
             </div>

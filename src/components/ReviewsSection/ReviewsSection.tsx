@@ -2,7 +2,11 @@ import React, { useState, useEffect } from "react";
 import LazyImage from "../LazyImage/LazyImage";
 
 // Reviews para usar (Já importados)
-import reviews001 from "/src/assets/images/reviews/reviews001.png";
+import reviews001 from "/src/assets/images/reviews/reviews001.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import reviews002 from "/src/assets/images/reviews/reviews002.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import reviews003 from "/src/assets/images/reviews/reviews003.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import reviews004 from "/src/assets/images/reviews/reviews004.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import reviews005 from "/src/assets/images/reviews/reviews005.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
 import reviews5 from "/src/assets/images/reviews/reviews5.webp";
 import reviews6 from "/src/assets/images/reviews/reviews6.webp";
 import reviews7 from "/src/assets/images/reviews/reviews7.webp";
@@ -68,7 +72,7 @@ const mockReviews: Review[] = [
     rating: 4,
     title: "Hello Ipanema",
     text: "I experienced a real change in my appetite control and energy levels throughout the day. And the tropical flavor is actually pleasant...",
-    photo: reviews6,
+    photo: reviews005,
     verified: true,
     helpful: 8,
     hasPhoto: true,
@@ -95,7 +99,8 @@ const mockReviews: Review[] = [
     text: "After a month of use, I've already seen dramatic improvement in my morning appetite control and afternoon energy stability. No more 3pm snack attacks or constant food thoughts! Already a huge success in my book!",
     verified: true,
     helpful: 6,
-    hasPhoto: false,
+    hasPhoto: true,
+    photo: reviews002,
   },
   {
     id: 6,
@@ -143,7 +148,8 @@ const mockReviews: Review[] = [
     text: "So far I am absolutely loving Bom Dia GLP-1 and the appetite control it provides! I have noticed that my tummy has gotten flatter within just the first month. I do have more sustained energy and my appetite has been naturally controlled which is fantastic because I'm trying to lose weight. I feel like I can trust my hunger signals again instead of fighting them constantly. I'm looking forward to what my second month brings..❤️❤️❤️\nI highly recommend it to any woman who's tired of being hungry all the time!",
     verified: true,
     helpful: 7,
-    hasPhoto: false,
+    hasPhoto: true,
+    photo: reviews003,
   },
   {
     id: 10,
@@ -191,7 +197,8 @@ const mockReviews: Review[] = [
     text: "The quality and effectiveness of this product is outstanding. I've experienced incredible improvements in my health and energy levels.",
     verified: true,
     helpful: 3,
-    hasPhoto: false,
+    hasPhoto: true,
+    photo: reviews004,
   },
   {
     id: 14,

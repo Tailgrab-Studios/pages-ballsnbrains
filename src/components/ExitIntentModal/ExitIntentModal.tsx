@@ -1,3 +1,5 @@
+import { useScrollToBuy } from "../../hooks/useScrollToBuy";
+
 interface ExitIntentModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -9,7 +11,19 @@ const ExitIntentModal = ({
   onClose,
   onClaim,
 }: ExitIntentModalProps) => {
+  const { scrollToBuy } = useScrollToBuy();
+
   if (!isOpen) return null;
+
+  const handleClaim = () => {
+    try {
+      onClaim();
+    } finally {
+      onClose();
+    }
+    
+    scrollToBuy();
+  };
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center">
@@ -33,7 +47,7 @@ const ExitIntentModal = ({
           <div className="text-4xl mb-6 animate-pulse">🎁</div>
 
           <button
-            onClick={onClaim}
+            onClick={handleClaim}
             className="hover:cursor-pointer w-full bg-white hover:bg-[#FDCF8E] text-[#2C2C2C] font-bold py-4 px-6 rounded-full text-lg transition-all duration-200 transform hover:scale-105 shadow-lg mb-4 focus:outline-none focus:ring-2 focus:ring-[#639d3d] focus:ring-offset-2"
           >
             CLAIM GIFTS →

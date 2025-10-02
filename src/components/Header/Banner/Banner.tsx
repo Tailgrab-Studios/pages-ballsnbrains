@@ -85,11 +85,11 @@ const Banner: FC = () => {
             </div>
 
             {/* Título */}
-            <h1 className="text-[22px] leading-[22px] sm:text-[32px] sm:leading-[32px] md:leading-none md:text-4xl font-bold max-w-[820px]">
-              "The Brazilian Morning Superfoods That
+            <h1 className="text-[22px] leading-[22px] sm:text-[32px] sm:leading-[32px] md:leading-none md:text-4xl font-bold max-w-[820px] p-2 sm:p-0">
+              "Why I Used to Think About Food 24/7
               <span className="text-primary">
                 {" "}
-                Makes Weight Loss Feel Easier"
+                And How I Finally Stopped Craving It"
               </span>
             </h1>
           </div>

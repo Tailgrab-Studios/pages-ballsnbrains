@@ -18,7 +18,7 @@ const Advertorial = () => {
   return (
     <>
       {/* Conteúdo em duas colunas */}
-      <div className="flex w-full flex-col md:flex-row items-start gap-8 text-xl lg:gap-[62px] pt-4 md:pt-8">
+      <div className="flex w-full flex-col md:flex-row items-start gap-8 text-xl lg:gap-[62px] pt-4 md:pt-8 px-4">
         {/* Coluna de conteúdo principal */}
         <div className="w-full">
           {/* Autor e data */}
@@ -409,7 +409,7 @@ const Advertorial = () => {
             </p>
             <div className="text-center">
               <a
-                href="#"
+                href="#buy"
                 className="inline-block text-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg transition-colors duration-300 text-xl uppercase"
               >
                 TRY BOM DIA GLP-1 TODAY

@@ -4,6 +4,7 @@ import Advertorial from "./components/Advertorial/Advertorial";
 import ProblemSection from "./components/ProblemSection";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
+import { useScrollToBuy } from "./hooks/useScrollToBuy";
 import SoldOutAlert from "./components/SoldOutAlert";
 import ReviewsShowcase from "./components/ReviewsShowcase";
 import { Suspense, lazy } from "react";
@@ -55,21 +56,17 @@ function App() {
     delay: 500,
   });
 
+  const { scrollToBuy } = useScrollToBuy();
+
   const handleClaimGifts = () => {
-    const pricingSection = document.getElementById("pricing-section");
-    if (pricingSection) {
-      pricingSection.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollToBuy();
     closeModal();
   };
 
   return (
     <>
       <TopHeadline />
-      <div className="max-w-[1210px] mx-auto px-4">
-        {/* <div className="max-w-[720px] mx-auto px-4"> */}
+      <div className="max-w-[1210px] mx-auto">
         <Header />
         <Advertorial />
       </div>
@@ -91,17 +88,10 @@ function App() {
         <SoldOutAlert />
         <BrazilianBeachBodySection />
         <NewBuyBox />
-        {/* <BuyBoxesSection /> */}
         <ReviewsSection />
         <Faq />
         <Footer />
       </Suspense>
-      {/* <StickyBuyBar
-        productName="Bom Dia GLP-1"
-        price="$54"
-        originalPrice="$76"
-        discount="15% off for life"
-      /> */}
       <ExitIntentModal
         isOpen={isModalOpen}
         onClose={closeModal}
