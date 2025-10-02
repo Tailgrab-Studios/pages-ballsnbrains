@@ -78,7 +78,7 @@ const FounderSection: React.FC = () => {
                 {/* Title */}
                 <div className="w-full">
                   <h2
-                    className="text-[32px] text-center  mb-[24px] md:text-start lg:text-[45px] md:text-[34px] sm:text-[22px] font-bold leading-[1.1] md:leading-[1.4] md:mb-0 md:mb-[10px]"
+                    className="text-[32px] text-center  mb-[24px] md:text-start lg:text-[45px] md:text-[34px] sm:text-[22px] font-bold leading-[1.1] md:leading-[1.4] md:mb-0"
                     style={{ color: "#639d3d" }}
                   >
                     Hey, I'm Maria!

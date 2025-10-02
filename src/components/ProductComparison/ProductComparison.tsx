@@ -215,9 +215,9 @@ const ProductComparison: React.FC = () => {
                   </div>
                   <div className="product-comparison__column-one-title px-2 sm:px-4 my-6">
                     <h3 className="text-black">
-                      WITH <br className="hidden md:block" />
-                      Bom Dia <br className="hidden md:block" />
-                      GLP-1
+                      Bom Dia Glp-1's <br className="hidden md:block" />
+                      Brazilian <br className="hidden md:block" />
+                      Superfoods
                     </h3>
                   </div>
                 </div>
@@ -234,7 +234,7 @@ const ProductComparison: React.FC = () => {
                     VS
                   </div>
                   <div className="product-comparison__column-two-title px-[9px] text-white text-[14px] sm:text-[24px] md:text-[28px] font-bold">
-                    <h3>What You Get</h3>
+                    <h3>Which Provides:</h3>
                   </div>
                 </div>
 

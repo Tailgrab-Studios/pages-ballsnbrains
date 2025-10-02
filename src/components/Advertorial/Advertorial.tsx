@@ -46,12 +46,14 @@ const Advertorial = () => {
           </div>
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
-              Something is deeply wrong with how American women eat today
+              Let’s be REAL about those cravings that hit out of nowhere
             </h2>
 
             <p className="mb-4">
-              We're more exhausted, anxious, inflamed, hormonally unstable and
-              more out of control with food than any country in the world.
+              <strong>You know the feeling:</strong> that 3 p.m. slump that
+              sends you reaching for snacks… or the 10 p.m. raid when you’re
+              suddenly standing there with a spoon in the peanut-butter jar,
+              wondering how you got there—again.
             </p>
 
             <LazyImage
@@ -63,14 +65,20 @@ const Advertorial = () => {
             />
 
             <p className="mb-4">
-              And it's not because we're doing something wrong. It's because
-              we've been taken so far out of alignment with{" "}
-              <strong>what our biology actually needs to thrive</strong>.
+              If this is your reality, please know{" "}
+              <strong>you're not alone.</strong>.
             </p>
 
             <p className="mb-4">
-              In most countries, women are nourished by the land: they eat
-              fiber-rich foods from nature everyday.
+              Our American modern diet has thrown our natural hunger signals so
+              out of whack that we're left in a constant battle with our own
+              bodies.
+            </p>
+
+            <p className="mb-4">
+              That overwhelming urge for junk food isn't a weakness. It's your
+              body's desperate <strong>SOS signal</strong> for the real,
+              essential nutrients it's starving for.
             </p>
 
             <LazyImage
@@ -82,9 +90,13 @@ const Advertorial = () => {
             />
 
             <p className="mb-4">
-              And here, we eat synthetic snacks, take synthetic appetite
-              suppressants and live synthetic lives. And we wonder why we feel
-              so hungry, so depleted, so not like ourselves.
+              <strong>But here's the cruel joke:</strong> the very foods we're
+              driven to crave are designed to make the cravings ten times worse.
+            </p>
+
+            <p className="mb-4">
+              It's like being desperately thirsty and drinking salt water.{" "}
+              <strong>The more you drink, the thirstier you get.</strong>
             </p>
 
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
@@ -101,8 +113,8 @@ const Advertorial = () => {
             <div className="flex flex-col md:flex-row gap-4 mt-6 mb-8">
               {/* Card 1 - Laranja com X */}
               <div className="flex-1 bg-primary rounded-lg p-5 text-white relative">
-                <BsX size={34} className="text-white absolute top-3 right-3" />
-                <p className="font-medium text-lg pr-8">
+                <BsX size={34} className="text-white absolute top-1 right-1" />
+                <p className="font-medium text-lg">
                   You weren't built for processed foods, hidden sugar, or
                   chemical additives
                 </p>
@@ -110,8 +122,8 @@ const Advertorial = () => {
 
               {/* Card 2 - Laranja com X */}
               <div className="flex-1 bg-primary rounded-lg p-5 text-white relative">
-                <BsX size={34} className="text-white absolute top-3 right-3" />
-                <p className="font-medium text-lg pr-8">
+                <BsX size={34} className="text-white absolute top-1 right-1" />
+                <p className="font-medium text-lg">
                   You weren't built for synthetic stimulants or diet pills to
                   replace real nourishment
                 </p>
@@ -121,9 +133,9 @@ const Advertorial = () => {
               <div className="flex-1 bg-green-600 rounded-lg p-5 text-white relative">
                 <BsCheckLg
                   size={34}
-                  className="text-white absolute top-3 right-3"
+                  className="text-white absolute top-1 right-1"
                 />
-                <p className="font-medium text-lg pr-8">
+                <p className="font-medium text-lg">
                   You were built to be nourished: deeply, naturally, and
                   instinctively
                 </p>
@@ -132,8 +144,10 @@ const Advertorial = () => {
 
             <p className="mb-4">
               Take for example: Brazilian women are nourished differently. They
-              know what modern American culture has forgotten: that natural
-              superfoods are sacred sources of vitality.
+              know what modern American culture has forgotten: that{" "}
+              <strong>
+                natural superfoods are sacred sources of vitality.
+              </strong>
             </p>
 
             <p className="mb-4">
@@ -142,7 +156,8 @@ const Advertorial = () => {
             </p>
 
             <p className="mb-4">
-              But American food companies got greedy. And we’ve paid the price
+              But American food companies got greedy.{" "}
+              <strong>And we’ve paid the price</strong>
             </p>
 
             <div className="relative flex items-center justify-center">
@@ -159,7 +174,7 @@ const Advertorial = () => {
               />
             </div>
 
-            <p className="mb-4">
+            <p className="mb-4 font-bold">
               The constant cravings. The energy crashes. The disappearing
               metabolism. The weight gain. The hunger that's not just "appetite"
               but full biological chaos.
@@ -170,8 +185,10 @@ const Advertorial = () => {
             <p className="mb-4">
               It’s what happens when your gut is starved of real prebiotics,
               fibers and nutrients — the exact fuel your microbiome needs to run
-              one of the most important hormonal processes in your body: GLP-1
-              production.
+              one of the most important hormonal processes in your body:{" "}
+              <span className="font-bold text-[#EF9F29]">
+                GLP-1 production.
+              </span>
             </p>
 
             <p className="mb-4">
@@ -181,9 +198,11 @@ const Advertorial = () => {
             </p>
 
             <p className="mb-4">
-              We've tried living on ultra-processed American foods. Now it's
-              time to do what beautiful and sexy, average Brazilian women do
-              everyday.
+              We've tried living on ultra-processed American foods.{" "}
+              <span className="font-bold text-[#EF9F29]">
+                Now it's time to do what beautiful and sexy, average Brazilian
+                women do everyday.
+              </span>
             </p>
 
             <LazyImage
@@ -199,10 +218,11 @@ const Advertorial = () => {
               Production
             </h2>
             <p className="mb-4">
-              Hello Ipanema's Bom Dia GLP-1 isn’t a diet pill. It isn't a
-              synthetic injection made in a lab. And it wasn’t created to fit
-              into trends - it was created to restore what was lost when America
-              abandoned real nutrition.
+              <strong>Hello Ipanema's Bom Dia GLP-1</strong> isn’t a diet pill.
+              It isn't a synthetic injection made in a lab. And it{" "}
+              <strong>wasn’t created to fit into trends</strong> - it was
+              created to restore what was lost when America abandoned real
+              nutrition.
             </p>
 
             <LazyImage
@@ -214,10 +234,10 @@ const Advertorial = () => {
             />
 
             <p className="mb-4">
-              This is the first female-focused prebiotic blend made from the
-              most powerful Brazilian superfoods. The same superfoods behind
-              those toned, slim, Brazilian beach bodies admired around the
-              world.
+              This is the <strong>first female-focused prebiotic blend</strong>{" "}
+              made from the most powerful Brazilian superfoods. The same
+              superfoods behind those toned, slim, Brazilian beach bodies
+              admired around the world.
             </p>
 
             {/* Componente de superfoods com layout como no HTML fornecido usando rem/em */}
@@ -316,7 +336,7 @@ const Advertorial = () => {
             </LazyBackground>
             <p className="mb-4">
               No fillers. No synthetic junk. Just pure, powerful nourishment
-              from Brazil that your body has been craving.
+              from Brazil that <strong>your body has been craving.</strong>
             </p>
 
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
@@ -336,7 +356,7 @@ const Advertorial = () => {
               width={1200}
               height={639}
             />
-            <p className="mb-4">
+            <p className="mb-4 font-bold">
               This isn't a miracle. It's not hype. It’s your biology, finally
               working WITH you again!
             </p>
@@ -344,9 +364,9 @@ const Advertorial = () => {
               If You’ve Tried Everything and Still Feel Out of Control…
             </h2>
             <p className="mb-4">
-              Bom dia GLP-1 is different. It doesn't just put a band-aid on your
-              uncontrollable hunger — it gets to the root of weight gain by
-              helping your body produce its own GLP-1, naturally.
+              <strong>Bom dia GLP-1</strong> is different. It doesn't just put a
+              band-aid on your uncontrollable hunger — it gets to the root of
+              weight gain by helping your body produce its own GLP-1, naturally.
             </p>
 
             {/* Seção de garantia - versão mais fiel à imagem de referência */}

@@ -1,8 +1,8 @@
 import type { FC } from "react";
 import { useEffect } from "react";
 import { BsClock } from "react-icons/bs";
-import bannerMobile from "../../../assets/images/banner-header-mobile.webp";
-import bannerDesktop from "../../../assets/images/banner-header-desk.webp";
+import bannerMobile from "../../../assets/images/bg-hero-mobile.webp";
+import bannerDesktop from "../../../assets/images/bg-hero-desktop.webp";
 import { LazyImage } from "../../LazyImage";
 
 const Banner: FC = () => {

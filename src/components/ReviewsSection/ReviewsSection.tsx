@@ -668,7 +668,7 @@ const ReviewsSection: React.FC = () => {
   ];
 
   const totalReviews = 12351;
-  const averageRating = 4.4;
+  const averageRating = 4.7;
 
   // Filter and sort reviews
   useEffect(() => {

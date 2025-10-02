@@ -14,6 +14,7 @@ import type { ProductGalleryImage } from "./ProductGallery";
 import sevings90 from "@/assets/images/carrossel/90-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import sevings60 from "@/assets/images/carrossel/60-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import sevings30 from "@/assets/images/carrossel/30-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
+import ImageBottle from "@/assets/images/carrossel/carrossel09.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import Image2 from "@/assets/images/carrossel/carrossel02.webp";
 import Image3 from "@/assets/images/carrossel/carrossel03.webp";
 import Image4 from "@/assets/images/carrossel/carrossel04.webp";
@@ -105,7 +106,7 @@ const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
     { text: "$10 cashback on your next purchase", icon: "star" },
     { text: "Free E-book Brazilian Recipes to Lose Weight", icon: "check" },
     { text: "Free Scoop", icon: "check" },
-    { text: "Free Bottle", icon: "check" },
+    { text: "Free Hello Ipanema Bottle", icon: "check" },
     { text: "Free Mystery Gift", icon: "check" },
     { text: "Free USA shipping", icon: "check" },
     { text: "Easily edit, skip or cancel anytime", icon: "check" },
@@ -122,7 +123,7 @@ const subscriptionBenefitsByQuantity: Record<string, SubscriptionBenefit[]> = {
 ]; */
 
 export const NewBuyBox = () => {
-  const [selectedQuantity, setSelectedQuantity] = useState("30");
+  const [selectedQuantity, setSelectedQuantity] = useState("90");
   const [selectedPricing, setSelectedPricing] = useState("subscribe");
   const [purchaseLinks, setPurchaseLinks] = useState<{
     subscribe: Record<string, string>;
@@ -189,13 +190,14 @@ export const NewBuyBox = () => {
 
   const baseGalleryImages = useMemo<ProductGalleryImage[]>(
     () => [
-      { id: "img-2", src: Image2, alt: "Hello Ipanema lifestyle image 2" },
-      { id: "img-3", src: Image3, alt: "Hello Ipanema lifestyle image 3" },
-      { id: "img-4", src: Image4, alt: "Hello Ipanema lifestyle image 4" },
-      { id: "img-5", src: Image5, alt: "Hello Ipanema lifestyle image 5" },
-      { id: "img-6", src: Image6, alt: "Hello Ipanema lifestyle image 6" },
-      { id: "img-7", src: Image7, alt: "Hello Ipanema lifestyle image 7" },
-      { id: "img-8", src: Image8, alt: "Hello Ipanema lifestyle image 8" },
+      { id: "img-2", src: ImageBottle, alt: "Hello Ipanema lifestyle image 2" },
+      { id: "img-3", src: Image2, alt: "Hello Ipanema lifestyle image 2" },
+      { id: "img-4", src: Image3, alt: "Hello Ipanema lifestyle image 3" },
+      { id: "img-5", src: Image4, alt: "Hello Ipanema lifestyle image 4" },
+      { id: "img-6", src: Image5, alt: "Hello Ipanema lifestyle image 5" },
+      { id: "img-7", src: Image6, alt: "Hello Ipanema lifestyle image 6" },
+      { id: "img-8", src: Image7, alt: "Hello Ipanema lifestyle image 7" },
+      { id: "img-9", src: Image8, alt: "Hello Ipanema lifestyle image 8" },
     ],
     []
   );
