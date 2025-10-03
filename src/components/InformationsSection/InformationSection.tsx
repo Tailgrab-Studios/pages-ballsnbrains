@@ -128,7 +128,7 @@ export const InformationSection = () => {
       <div className="max-w-[760px] mx-auto">
         {/* Main Headline */}
         <header className="text-start mb-6 md:mb-8 animate-fade-in">
-          <h1 className="[font-family:'Inter',Helvetica] font-bold text-[#123456] text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 md:mb-6">
+          <h1 className="[font-family:'Inter',Helvetica] font-bold text-[#639D3D] text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 md:mb-6">
             10 Reasons Why This Brazilian Superfood Blend Is Becoming America's
             New Secret Weapon Against Cravings (Finally, A Way To Stop
             Sabotaging Your Weight Loss For Good)
@@ -137,7 +137,7 @@ export const InformationSection = () => {
 
         {/* Author Badge */}
         <div className="flex justify-start mb-4 md:mb-6 animate-fade-in [--animation-delay:200ms]">
-          <div className="flex items-center gap-3 text-[#0d3063]">
+          <div className="flex items-center gap-3 text-[#125642]">
             <span className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden flex-shrink-0 border border-[#f0c9a6]">
               <img
                 src="https://c.animaapp.com/mga0efwkZzgix1/img/link---mask-group-4-png.png"
@@ -147,7 +147,7 @@ export const InformationSection = () => {
               />
             </span>
 
-            <span className="[font-family:'Inter',Helvetica] font-normal text-[#0d3063] text-xs md:text-sm leading-tight text-left">
+            <span className="[font-family:'Inter',Helvetica] font-normal text-[#125642] text-xs md:text-sm leading-tight text-left">
               By <span className="font-bold">Katie B.</span>
               <br />
               Last Updated Nov. 16, 2024
@@ -155,8 +155,8 @@ export const InformationSection = () => {
           </div>
         </div>
 
-        <div className="text-start text-[#0d3063] text-sm md:text-base leading-relaxed">
-          <p className="text-start text-[#0d3063] mt-4">
+        <div className="text-start text-[#125642] text-sm md:text-base leading-relaxed">
+          <p className="text-start text-[#125642] mt-4">
             <span className="font-bold">Summary: </span> Forget diets that feel
             like punishment and shots that wreck your body. Created with
             Brazilian nutrition science, Bom Dia GLP-1 is the only daily
@@ -168,26 +168,26 @@ export const InformationSection = () => {
 
         {/* Summary Section */}
         <section className="mt-4 mb-6 md:mb-8 animate-fade-in [--animation-delay:400ms]">
-          <div className="overflow-x-auto border border-[#dbe6f7] bg-white shadow-sm mb-4">
-            <table className="min-w-[520px] w-full border-collapse [font-family:'Inter',Helvetica] text-[11px] md:text-sm">
+          <div className="overflow-x-auto border border-[#EF9F29] bg-white shadow-sm mb-4">
+            <table className="min-w-[520px] w-full border-collapse text-[11px] md:text-sm">
               <thead>
-                <tr className="bg-[#0d3063] text-white uppercase text-[10px] md:text-xs tracking-wide">
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                <tr className="bg-[#EF9F29] text-white uppercase text-[10px] md:text-xs tracking-wide">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Brand
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Key Feature
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Artificial Ingredients
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Side Effects
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Cost Per Serving
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#d1ddef]">
+                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
                     Taste
                   </th>
                 </tr>
@@ -195,22 +195,22 @@ export const InformationSection = () => {
               <tbody>
                 {comparisonRows.map((row, index) => {
                   const rowClasses = `${
-                    row.isHighlight ? "bg-[#e6f5ff]" : "bg-white"
+                    row.isHighlight ? "bg-[#EF9F29]/15" : "bg-white"
                   } ${
                     index !== comparisonRows.length - 1
-                      ? "border-b border-[#dbe6f7]"
+                      ? "border-b border-[#EF9F29]"
                       : ""
                   }`;
                   const valueClasses = row.isHighlight
-                    ? "text-[#0d3063]"
-                    : "text-[#d85c5c]";
+                    ? "text-[#125642]"
+                    : "text-[#125642]";
 
                   return (
                     <tr
                       key={row.brand}
                       className={`${rowClasses} text-center align-middle`}
                     >
-                      <td className="py-3 px-3 font-semibold text-[#0d3063] text-center align-middle">
+                      <td className="py-3 px-3 font-semibold text-[#125642] text-center align-middle">
                         {row.brand}
                       </td>
                       <td
@@ -270,12 +270,12 @@ export const InformationSection = () => {
 
                   {/* Content */}
                   <div className="w-full order-2 space-y-3 md:space-y-4 px-4 md:px-0">
-                    <h2 className="[font-family:'Inter',Helvetica] font-bold text-[#123456] text-xl md:text-2xl lg:text-3xl leading-tight">
+                    <h2 className="[font-family:'Inter',Helvetica] font-bold text-[#639D3D] text-xl md:text-2xl lg:text-3xl leading-tight">
                       {section.title}
                     </h2>
 
                     <div
-                      className="[font-family:'Inter',Helvetica] text-[#0d3063] text-sm md:text-base leading-relaxed space-y-3 md:space-y-4 [&_strong]:font-bold"
+                      className="[font-family:'Inter',Helvetica] text-[#125642] text-sm md:text-base leading-relaxed space-y-3 md:space-y-4 [&_strong]:font-bold"
                       dangerouslySetInnerHTML={{
                         __html: section.descriptionHtml,
                       }}

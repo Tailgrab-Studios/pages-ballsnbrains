@@ -1,54 +1,19 @@
-import ProblemSection from "./components/ProblemSection";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
 import { useScrollToBuy } from "./hooks/useScrollToBuy";
-import SoldOutAlert from "./components/SoldOutAlert";
-import ReviewsShowcase from "./components/ReviewsShowcase";
-import { Suspense, lazy } from "react";
-import { NewBuyBox } from "./components/NewBuyBox/NewBuyBox";
 import { InformationSection } from "./components/InformationsSection/InformationSection";
 import Header from "./components/Header/Header";
 import { HighlightSection } from "./components/HightLightSession/HightLightSession";
-
-// Lazy load components below the fold
-const FounderSection = lazy(
-  () => import("./components/FounderSection/FounderSection")
-);
-const BrazilianBodySection = lazy(
-  () => import("./components/BrazilianBodySection")
-);
-const BrazilianBeachBodySection = lazy(
-  () => import("./components/BrazilianBeachBodySection")
-);
-const BrazilianStorySection = lazy(
-  () => import("./components/BrazilianStorySection")
-);
-const BenefitBoxSection = lazy(() => import("./components/BenefitBoxSection"));
-const SuperfoodsSection = lazy(
-  () => import("./components/SuperfoodsSection/SuperfoodsSection")
-);
-const VideoSection = lazy(() =>
-  import("./components/VideoSection").then((module) => ({
-    default: module.VideoSection,
-  }))
-);
-const FacilityVideoSection = lazy(() =>
-  import("./components/VideoSection").then((module) => ({
-    default: module.FacilityVideoSection,
-  }))
-);
-const Faq = lazy(() => import("./components/Faq/Faq"));
-const Footer = lazy(() => import("./components/Footer/Footer"));
-const ClinicalStudySection = lazy(
-  () => import("./components/ClinicalStudySection/ClinicalStudySection")
-);
-const GLP1Timeline = lazy(() =>
-  import("./components/Timeline/glp1-timeline").then((module) => ({
-    default: module.GLP1Timeline,
-  }))
-);
-const ReviewsSection = lazy(() => import("./components/ReviewsSection"));
-const ProductComparison = lazy(() => import("./components/ProductComparison"));
+import DailyRitualSection from "./components/DailyRitualSection";
+import ScienceFormulaSection from "./components/ScienceFormulaSection";
+import ComparisonTableSection from "./components/ComparisonTableSection";
+import TestimonialsSection from "./components/TestimonialsSection";
+import TryUsRiskFreeSection from "./components/TryUsRiskFreeSection";
+import HydrationBenefitsSection from "./components/HydrationBenefitsSection";
+import Footer from "./components/Footer/Footer";
+import FaqSection from "./components/FaqSection";
+import ReviewsSection from "./components/ReviewsSection";
+import ReviewsShowcaseSection from "./components/ReviewsShowcaseSection";
 
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
@@ -70,28 +35,16 @@ function App() {
       <div className="max-w-[760px] mx-auto px-4 md:px-0">
         <HighlightSection />
       </div>
-      <Suspense fallback={<div>Loading...</div>}>
-        <FounderSection />
-        <BrazilianBodySection />
-        <BrazilianStorySection />
-        <BenefitBoxSection />
-      </Suspense>
-      <ProblemSection />
-      <Suspense fallback={<div>Loading...</div>}>
-        <SuperfoodsSection />
-        <FacilityVideoSection />
-        <GLP1Timeline />
-        <ClinicalStudySection />
-        <ReviewsShowcase />
-        <VideoSection />
-        <ProductComparison />
-        <SoldOutAlert />
-        <BrazilianBeachBodySection />
-        <NewBuyBox />
-        <ReviewsSection />
-        <Faq />
-        <Footer />
-      </Suspense>
+      <HydrationBenefitsSection />
+      <ScienceFormulaSection />
+      <DailyRitualSection />
+      <ComparisonTableSection />
+      <TestimonialsSection />
+      <FaqSection />
+      <ReviewsShowcaseSection />
+      <ReviewsSection />
+      <TryUsRiskFreeSection />
+      <Footer />
       <ExitIntentModal
         isOpen={isModalOpen}
         onClose={closeModal}

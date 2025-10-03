@@ -104,7 +104,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full min-h-10 relative bg-[#0d3063] animate-fade-in [--animation-delay:0ms] items-center">
+    <header className="w-full min-h-10 relative bg-[#639D3D] animate-fade-in [--animation-delay:0ms] items-center">
       <div className="flex flex-col md:flex-row items-center justify-center h-full gap-2 px-4 py-2 sm:py-1">
         <div className="flex flex-row items-center gap-2">
           <img
