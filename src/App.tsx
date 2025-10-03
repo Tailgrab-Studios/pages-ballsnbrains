@@ -1,6 +1,3 @@
-import Header from "./components/Header/Header";
-import TopHeadline from "./components/Header/TopHeadline";
-import Advertorial from "./components/Advertorial/Advertorial";
 import ProblemSection from "./components/ProblemSection";
 import ExitIntentModal from "./components/ExitIntentModal/ExitIntentModal";
 import { useExitIntent } from "./hooks/useExitIntent";
@@ -9,6 +6,9 @@ import SoldOutAlert from "./components/SoldOutAlert";
 import ReviewsShowcase from "./components/ReviewsShowcase";
 import { Suspense, lazy } from "react";
 import { NewBuyBox } from "./components/NewBuyBox/NewBuyBox";
+import { InformationSection } from "./components/InformationsSection/InformationSection";
+import Header from "./components/Header/Header";
+import { HighlightSection } from "./components/HightLightSession/HightLightSession";
 
 // Lazy load components below the fold
 const FounderSection = lazy(
@@ -65,10 +65,10 @@ function App() {
 
   return (
     <>
-      <TopHeadline />
-      <div className="max-w-[1210px] mx-auto">
-        <Header />
-        <Advertorial />
+      <Header />
+      <InformationSection />
+      <div className="max-w-[760px] mx-auto px-4 md:px-0">
+        <HighlightSection />
       </div>
       <Suspense fallback={<div>Loading...</div>}>
         <FounderSection />
