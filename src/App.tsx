@@ -14,6 +14,7 @@ import Footer from "./components/Footer/Footer";
 import FaqSection from "./components/FaqSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ReviewsShowcaseSection from "./components/ReviewsShowcaseSection";
+import { NewBuyBox } from "./components/NewBuyBox/NewBuyBox";
 
 function App() {
   const { isModalOpen, closeModal } = useExitIntent({
@@ -35,6 +36,7 @@ function App() {
       <div className="max-w-[760px] mx-auto px-4 md:px-0">
         <HighlightSection />
       </div>
+      <NewBuyBox />
       <HydrationBenefitsSection />
       <ScienceFormulaSection />
       <DailyRitualSection />

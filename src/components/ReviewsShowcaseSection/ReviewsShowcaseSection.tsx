@@ -39,12 +39,12 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       <div className="max-w-6xl mx-auto">
         {/* Main Heading */}
         <div className="text-center mb-4">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
-            <span className="text-[#125642] block md:inline">
+          <h2 className="text-[28px] md:text-3xl lg:text-4xl font-bold leading-tight">
+            <span className="text-[#125642]">
               Real, Verified Relief - See Why Thousands Say
             </span>
-            <br className="hidden md:block" />
-            <span className="text-[#F89500] font-black block md:inline mt-2 md:mt-0">
+            <br />
+            <span className="text-[#F89500] font-black">
               "I Had No Idea I Was Even Craving This Much"
             </span>
           </h2>

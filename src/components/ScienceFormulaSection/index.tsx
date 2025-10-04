@@ -1,12 +1,12 @@
 import React from "react";
 
 // Import ingredient images
-import pinkSaltImage from "../../assets/images/mgab3yof-pyu6ica.png";
-import magnesiumCitrateImage from "../../assets/images/mgab3yof-pvclyzr.png";
-import potassiumCitrateImage from "../../assets/images/mgab3yof-d4qbqn0.png";
-import calciumCitrateImage from "../../assets/images/mgab3yof-9spow67.png";
-import organicFruitImage from "../../assets/images/mgab3yof-ju7q4pl.png";
-import chlorideImage from "../../assets/images/mgab3yof-ojm0les.png";
+import acai from "@/assets/images/ingredients/v2/acai.png";
+import banana from "@/assets/images/ingredients/v2/banana.png";
+import guarana from "@/assets/images/ingredients/v2/guarana.png";
+import cupu from "@/assets/images/ingredients/v2/cupu.png";
+import fiber from "@/assets/images/ingredients/v2/fiber.png";
+import yerba from "@/assets/images/ingredients/v2/yerba.png";
 
 interface IngredientCardProps {
   title: string;
@@ -21,9 +21,9 @@ const IngredientCard: React.FC<IngredientCardProps> = ({
   image,
   imageAlt,
 }) => (
-  <div className="bg-[#fafafa] border border-gray-300 rounded-lg p-4 sm:p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
+  <div className="bg-[#fafafa] border border-gray-300 rounded-lg p-4 sm:p-6 flex flex-row items-start justify-between gap-4">
     <div className="flex-1">
-      <h3 className="text-[#F89500] text-lg sm:text-xl lg:text-2xl font-black leading-tight mb-3">
+      <h3 className="text-[#125642] text-lg sm:text-xl lg:text-2xl font-black leading-tight mb-3">
         {title}
       </h3>
       <p className="text-[#125642] text-sm sm:text-base leading-relaxed">
@@ -34,7 +34,7 @@ const IngredientCard: React.FC<IngredientCardProps> = ({
       <img
         src={image}
         alt={imageAlt}
-        className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded"
+        className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-cover rounded-full"
       />
     </div>
   </div>
@@ -46,42 +46,42 @@ const ScienceFormulaSection: React.FC = () => {
       title: "Açaí Berry",
       description:
         "This antioxidant powerhouse helps fight the oxidative stress that can disrupt appetite-regulating hormones.",
-      image: pinkSaltImage,
+      image: acai,
       imageAlt: "Açaí Berry",
     },
     {
       title: "Guaraná",
       description:
         "A natural Brazilian seed rich in caffeine and theobromine that keeps energy steady, reduces appetite, and accelerates fat burning without the jitters.",
-      image: magnesiumCitrateImage,
+      image: guarana,
       imageAlt: "Guaraná",
     },
     {
       title: "Akkermansia muciniphila (Probiotic)",
       description:
         "A next-generation probiotic linked to lean body weight and metabolic health. Akkermansia thrives on resistant starch and fibers, reinforcing the gut lining and boosting GLP-1 production.",
-      image: potassiumCitrateImage,
+      image: fiber,
       imageAlt: "Akkermansia muciniphila (Probiotic)",
     },
     {
       title: "Green Banana Flour",
       description:
         "This prebiotic fiber feeds the good bacteria in your gut, which is directly linked to reduced cravings and improved mood.",
-      image: calciumCitrateImage,
+      image: banana,
       imageAlt: "Green Banana Flour",
     },
     {
       title: "Yerba Mate",
       description:
         "Provides a smooth, sustained energy lift without the jittery spike and crash that leads to reaching for sugary snacks.",
-      image: organicFruitImage,
+      image: yerba,
       imageAlt: "Yerba Mate",
     },
     {
       title: "Cupuaçu",
       description:
         "Rich in polyphenol antioxidants that help balance your body's response to inflammation, a hidden trigger for cravings.",
-      image: chlorideImage,
+      image: cupu,
       imageAlt: "Cupuaçu",
     },
   ];

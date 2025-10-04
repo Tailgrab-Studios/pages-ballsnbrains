@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import poteImage from "@/assets/images/bottle/1-unidade.webp";
 
 export const HighlightSection = () => {
   return (
@@ -10,7 +11,10 @@ export const HighlightSection = () => {
             <div className="flex flex-col md:grid md:grid-cols-2 gap-6 md:gap-8 items-center">
               {/* Product Image */}
               <div className="w-full flex justify-center animate-fade-in [--animation-delay:200ms]">
-                <div className="w-full max-w-[280px] md:max-w-[320px] h-[280px] md:h-[320px] bg-[url(https://c.animaapp.com/mga0efwkZzgix1/img/link---group-1484581296-png.png)] bg-contain bg-center bg-no-repeat" />
+                <div
+                  className="w-full max-w-[280px] md:max-w-[320px] h-[280px] md:h-[320px] bg-contain bg-center bg-no-repeat"
+                  style={{ backgroundImage: `url(${poteImage})` }}
+                />
               </div>
 
               {/* Content */}

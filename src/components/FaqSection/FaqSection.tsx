@@ -92,7 +92,7 @@ const FaqSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-16">
           {/* Left Content - Title */}
           <div className="lg:max-w-md xl:max-w-lg">
-            <h2 className="text-[#EF9F29] text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+            <h2 className="text-[#EF9F29] text-[20px] sm:text-3xl lg:text-4xl font-bold leading-tight">
               Still Not Sure? Here Are The Top 6 Questions We Get About Bom Dia
               GLP-1
             </h2>

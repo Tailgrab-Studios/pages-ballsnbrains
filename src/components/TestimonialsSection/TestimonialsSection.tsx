@@ -257,7 +257,7 @@ const TestimonialsSection: React.FC = () => {
     <section className="bg-white py-11 px-4">
       <div className="max-w-[1100px] mx-auto">
         {/* Main Heading */}
-        <h2 className="text-[#125642] font-bold text-3xl lg:text-[41px] leading-[1.3] text-center mb-4 font-inter mx-auto">
+        <h2 className="text-[#125642] font-bold text-[32px] lg:text-[41px] leading-[1.3] text-center mb-4 font-inter mx-auto">
           Join 12,000+ Other Women Who Have
           <br />
           Changed Their Lives With Bom Dia GLP-1

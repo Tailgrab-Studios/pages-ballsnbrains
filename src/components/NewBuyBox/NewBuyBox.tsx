@@ -1,4 +1,4 @@
-import { ArrowRight, CheckIcon, X, Star } from "lucide-react";
+import { ArrowRight, CheckIcon, X, Star, CircleCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 /* import {
   Accordion,
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ProductGallery } from "./ProductGallery";
 import type { ProductGalleryImage } from "./ProductGallery";
+import { getShippingDate } from "@/lib/dateUtils";
 
 import sevings90 from "@/assets/images/carrossel/90-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
 import sevings60 from "@/assets/images/carrossel/60-servings.png?fit=inside&w=1080&h=1080&format=webp&quality=100&withoutEnlargement&imagetools";
@@ -22,6 +23,9 @@ import Image5 from "@/assets/images/carrossel/carrossel05.webp";
 import Image6 from "@/assets/images/carrossel/carrossel06.webp";
 import Image7 from "@/assets/images/carrossel/carrossel07.webp";
 import Image8 from "@/assets/images/carrossel/carrossel08.webp";
+
+import unitedStatesOfAmericaFlag from "@/assets/images/icons/united-states-of-america.svg";
+import shippingIcon from "@/assets/images/icons/delivery.svg";
 
 type QuantityOption = {
   id: string;
@@ -250,6 +254,86 @@ export const NewBuyBox = () => {
       <div className="flex w-full max-w-[720px] flex-col gap-10 lg:flex-1 mx-auto p-4">
         {/* Quantity Selection */}
         <section>
+          <div className="text-center mb-12 mx-auto">
+            <div className="flex flex-col items-center justify-center lg:items-start lg:justify-start gap-4 mb-6">
+              <div className="flex flex-row items-start gap-2">
+                {/* Repeat star five times */}
+                <div className="flex items-start gap-1">
+                  {[...Array(5)].map((_, index) => (
+                    <Star
+                      className="text-yellow-400 fill-yellow-400 w-[20px]"
+                      key={index}
+                    />
+                  ))}
+                </div>
+                <span>
+                  Excellent <strong>4.8</strong> | <strong>12,000+</strong>{" "}
+                  Trusted Reviews
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-3xl font-bold text-black">
+                Daily Food Craving Control
+              </h2>
+              <p className="font-semibold text-start">
+                Transform Your Relationship With Food Forever
+              </p>
+              <ul className="text-start space-y-2 md:text-center">
+                <li className="flex items-center gap-2">
+                  <CircleCheck className="text-green-600 fill-green-300/20 min-w-[24px]" />{" "}
+                  The only daily blend formulated to naturally boost GLP-1
+                </li>
+                <li className="flex items-center gap-2">
+                  <CircleCheck className="text-green-600 fill-green-300/20 min-w-[24px]" />{" "}
+                  Delicious tropical taste from real Brazilian superfoods
+                </li>
+                <li className="flex items-center gap-2">
+                  <CircleCheck className="text-green-600 fill-green-300/20 min-w-[24px]" />{" "}
+                  Sugar Free, Low Calories & No Artificial Junk
+                </li>
+                <li className="flex items-center gap-2">
+                  <CircleCheck className="text-green-600 fill-green-300/20 min-w-[24px]" />{" "}
+                  Doctor-formulated to target the root cause of cravings
+                </li>
+                <li className="flex items-center gap-2">
+                  <CircleCheck className="text-green-600 fill-green-300/20 min-w-[24px]" />{" "}
+                  Costs a fraction of synthetic GLP-1 injections
+                </li>
+              </ul>
+            </div>
+            <div className="flex w-full justify-center lg:justify-start">
+              <ul className="flex w-fit px-6 gap-4 items-center justify-start bg-white rounded-full p-2 border border-[#000]/20">
+                <li className="font-semibold flex items-center gap-2">
+                  <div>
+                    <img
+                      src={shippingIcon}
+                      alt="Shipping Icon"
+                      className="w-[32px] h-[32px]"
+                    />
+                  </div>
+                  <p className="text-[12px]">
+                    Ships by{" "}
+                    <strong className="text-green-700">
+                      {getShippingDate()}
+                    </strong>
+                  </p>
+                </li>
+                <li className="flex font-semibold items-center gap-2">
+                  {/* Import EUA Flag Responsive Image */}
+                  <div>
+                    <img
+                      src={unitedStatesOfAmericaFlag}
+                      alt="United States of America Flag"
+                      className="w-[26px] h-[26px]"
+                    />
+                  </div>
+                  <p className="text-[12px]">
+                    Expedited{" "}
+                    <strong className="text-red-600">USPS Shipping</strong>
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
           <p className="text-base font-semibold text-[#0c3d3d]">
             SELECT QUANTITY:
           </p>

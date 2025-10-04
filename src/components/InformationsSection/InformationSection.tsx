@@ -1,21 +1,34 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
+import image01 from "@/assets/images/advertorial/benefit-one.webp";
+import image02 from "@/assets/images/advertorial/benefit-two.jpeg?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image03 from "@/assets/images/advertorial/benefit-three.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image04 from "@/assets/images/advertorial/benefit-four.jpg?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image05 from "@/assets/images/advertorial/benefit-five.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image06 from "@/assets/images/advertorial/benefit-six.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image07 from "@/assets/images/advertorial/benefit-seven.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import image08 from "@/assets/images/advertorial/benefit-eight.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image09 from "@/assets/images/advertorial/benefit-nine.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image10 from "@/assets/images/advertorial/benefit-ten.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+
 export const InformationSection = () => {
   const sections = [
     {
       id: 1,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3529-1-png.png",
-      title: "1. It Silences The Constant “Food Noise” In Your Head.",
+      image: image01,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
+      title: '1. It Silences The Constant "Food Noise" In Your Head.',
       descriptionHtml: `
         <p>That little voice that’s always thinking about the next meal? The one that makes you drive past a bakery and mentally wrestle with yourself? That’s “food noise”, and it’s exhausting. <strong>Bom Dia GLP-1</strong> is formulated with Brazilian superfoods that help regulate your body’s natural appetite signals, turning down the volume on that noise so you can finally find peace and control.</p>
       `,
     },
     {
       id: 2,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---christina-f--png.png",
+      image: image02,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
       title: "Stop the Afternoon Sugar Ambush",
       descriptionHtml: `
         <p>That 3PM crash where candy bars or office snacks suddenly feel impossible to resist? That’s not a lack of willpower — it’s your appetite signals misfiring. Bom Dia GLP-1 stabilizes those signals so cravings don’t hijack your day, letting you power through without sugar traps.</p>
@@ -23,16 +36,18 @@ export const InformationSection = () => {
     },
     {
       id: 3,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---image-23140-png.png",
+      image: image03,
+      objectFit: "cover" as const,
+      objectPosition: "top" as const,
       title: "3. Break Free From the Nighttime Binge Cycle",
       descriptionHtml: `
         <p>It’s not the kale salads at lunch that ruin progress — it’s the late-night pantry raids when discipline runs out. By naturally supporting GLP-1, Bom Dia GLP-1 helps you feel satisfied earlier, so evenings aren’t spent in “snack blackout mode” with empty chip bags and regret.</p>`,
     },
     {
       id: 4,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---rectangle-2116-png.png",
+      image: image04,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
       title: "4. Uncontrolled Cravings Are The #1 Reason Diets Fail.",
       descriptionHtml: `
         <p>It’s a fact: you can have the perfect diet and exercise plan, but if you can’t control your cravings, you’re destined to fail and keep gaining weight. The constant battle wears you down until you eventually give in. By targeting the root cause of cravings, <strong>Bom Dia GLP-1</strong> helps you break free from this cycle, allowing you to finally stay consistent with your health goals and see lasting results.</p>
@@ -40,8 +55,9 @@ export const InformationSection = () => {
     },
     {
       id: 5,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
+      image: image05,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
       title: "5. It Naturally Boosts Your Body's Own GLP-1 Without Injections",
       descriptionHtml: `
         <p>Tired of hearing about $1,000/month GLP-1 shots with nasty side effects? <strong>Bom Dia GLP-1</strong> uses Brazilian superfoods to naturally boost your own GLP-1 production — so you get the benefits without the nausea, the ‘Ozempic face’, or the sky-high price tag.</p>
@@ -49,27 +65,30 @@ export const InformationSection = () => {
     },
     {
       id: 6,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
-      title: "6. Over 12,000+ Women Can’t Be Wrong.",
+      image: image06,
+      objectFit: "cover" as const,
+      objectPosition: "left" as const,
+      title: "6. Over 12,000+ Women Can't Be Wrong.",
       descriptionHtml: `
         <p>Since launching, <strong>Bom Dia GLP-1</strong> has become the go-to secret weapon for thousands of women who were tired of the endless cycle of cravings and guilt. From busy moms to high-powered executives, they’ve all made it a non-negotiable part of their daily routine. If that isn’t enough to convince you, take it from the 82% of women that keep coming back for more.</p>
       `,
     },
     {
       id: 7,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
+      image: image07,
+      objectFit: "contain" as const,
+      objectPosition: "center" as const,
       title:
-        "7. It’s Made With Real Brazilian Superfoods, Not Mystery “Proprietary Blends”.",
+        '7. It\'s Made With Real Brazilian Superfoods, Not Mystery "Proprietary Blends".',
       descriptionHtml: `
         <p>Ever wonder what’s actually in those “proprietary blends” you see on other products? It can be anything from cheap fillers to artificial junk. We do things differently. Bom Dia GLP-1 is made with a powerful blend of over 20 real-food phytonutrients, vitamins, and minerals from Brazilian superfoods like Açaí Berry, Cupuaçu, and Guaraná. No secrets, just real, effective ingredients.</p>
       `,
     },
     {
       id: 8,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
+      image: image08,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
       title: "8. It Is Scientifically Formulated and Approved.",
       descriptionHtml: `
         <p>This isn’t just a random mix of ingredients. Bom Dia GLP-1 was developed by a team of doctors and nutritionists to naturally boost your body’s own GLP-1 production. This hormone is crucial for regulating appetite and satiety. Instead of injecting a synthetic version with harsh side effects, you’re supporting your body’s own ability to control hunger and cravings safely and effectively.</p>
@@ -77,8 +96,9 @@ export const InformationSection = () => {
     },
     {
       id: 9,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
+      image: image09,
+      objectFit: "cover" as const,
+      objectPosition: "center" as const,
       title: "9. You Can Stay On Track Year Round.",
       descriptionHtml: `
         <p>It’s easy to be “good” on a Tuesday morning. But what about when the weekend comes, or you’re at a holiday party, or your hormones are raging? Those are the moments that truly test you. Because Bom Dia GLP-1 helps keep you feeling balanced and satisfied every single day, you’ll have the strength to navigate those tricky situations without falling off track.</p>
@@ -86,9 +106,10 @@ export const InformationSection = () => {
     },
     {
       id: 10,
-      image:
-        "https://c.animaapp.com/mga0efwkZzgix1/img/link---nectar-092524-3479-2-png.png",
-      title: "10. If You Made It This Far, Bom Dia GLP-1’s For You.",
+      image: image10,
+      objectFit: "contain" as const,
+      objectPosition: "center" as const,
+      title: "10. If You Made It This Far, Bom Dia GLP-1's For You.",
       descriptionHtml: `
         <p>It’s hard to admit that you need help, but the fact that you’re still reading means you’re ready for a real solution. You’re tired of the struggle with food cravings, and you know you deserve better. We’re so confident that <strong>Bom Dia GLP-1</strong> is the answer you’ve been looking for that we’re giving you up to 30% off on your subscription. After your first sip, you won’t look back.</p>
       `,
@@ -264,7 +285,13 @@ export const InformationSection = () => {
                   <div className="w-full order-1">
                     <div
                       className="w-full h-64 md:min-h-80 rounded-xl bg-cover bg-center"
-                      style={{ backgroundImage: `url(${section.image})` }}
+                      style={{
+                        backgroundImage: `url(${section.image})`,
+                        backgroundSize:
+                          section.objectFit === "contain" ? "contain" : "cover",
+                        backgroundRepeat: "no-repeat",
+                        backgroundPosition: section.objectPosition,
+                      }}
                     />
                   </div>
 

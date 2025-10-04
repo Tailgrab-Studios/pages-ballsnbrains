@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, CircleCheck, Package, Star } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import LazyImage from "./LazyImage/LazyImage";
 import LazyBackground from "./LazyBackground/LazyBackground";
@@ -7,9 +7,10 @@ import oneBottleWithUsFlag from "./../assets/images/bottle/made-in-usa.png?fit=i
 import iconCart from "./../assets/images/icons/cart-button.webp";
 import iconArrow from "./../assets/images/icons/arrow-button.webp";
 import bgPricing from "./../assets/images/backgrounds/bg-pricing.webp";
-import arrowGreenPricing from "./../assets/images/icons/arrow-green-pricing.png?fit=inside&w=700&h=700&format=webp&quality=100&withoutEnlargement&imagetools";
+import unitedStatesOfAmericaFlag from "@/assets/images/icons/united-states-of-america.svg";
+import shippingIcon from "@/assets/images/icons/delivery.svg";
 
-import carrossel01 from "./../assets/images/carrossel/carrossel01.webp";
+import carrossel01 from "./../assets/images/carrossel/carrossel01.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import carrossel02 from "./../assets/images/carrossel/carrossel02.webp";
 import carrossel03 from "./../assets/images/carrossel/carrossel03.webp";
 import carrossel04 from "./../assets/images/carrossel/carrossel04.webp";
@@ -440,10 +441,6 @@ const BuyBoxesSection: React.FC = () => {
     );
   };
 
-  const currentMonthName = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-  }).format(new Date());
-
   return (
     <LazyBackground
       src={bgPricing}
@@ -454,37 +451,73 @@ const BuyBoxesSection: React.FC = () => {
     >
       <div className="container mx-auto max-w-7xl relative z-10" id="buy">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <LazyImage
-              src={arrowGreenPricing}
-              alt="Arrow"
-              className="w-[26px] h-[36px] hidden md:block"
-              width={26}
-              height={36}
-            />
+        <div className="text-center mb-12 max-w-[690px] mx-auto">
+          <div className="flex flex-col items-center justify-center gap-4 mb-6">
+            <div className="flex flex-row items-center gap-4">
+              {/* Repeat star five times */}
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, index) => (
+                  <Star
+                    className="text-yellow-400 fill-yellow-400 w-[20px]"
+                    key={index}
+                  />
+                ))}
+              </div>
+              <span>
+                Excellent <strong>4.8</strong> | <strong>12,000+</strong>{" "}
+                Trusted Reviews
+              </span>
+            </div>
             <h2 className="text-3xl md:text-4xl lg:text-[52px] font-bold text-black">
-              Join Hello Ipanema Today
+              Daily Food Craving Control
             </h2>
-            <LazyImage
-              src={arrowGreenPricing}
-              alt="Arrow"
-              className="w-[26px] h-[36px] hidden md:block"
-              width={26}
-              height={36}
-            />
-          </div>
-
-          {/* Disclaimer */}
-          <div className="text-black px-6 py-3 rounded-lg inline-block font-normal text-sm md:text-base max-w-[360px]">
-            <p>
-              <span className="font-bold">🚨 {currentMonthName}</span> has a
-              high risk of selling out{" "}
-              <span className="font-bold text-red-600 decoration-1 underline">
-                {randomSales}
-              </span>{" "}
-              purchases made today.
+            <p className="font-semibold mb-8">
+              Transform Your Relationship With Food Forever
             </p>
+            <ul className="text-start space-y-2 md:text-center">
+              <li className="flex items-center gap-2">
+                <CircleCheck className="text-green-600 fill-green-300/50 min-w-[24px]" />{" "}
+                The only daily blend formulated to naturally boost GLP-1
+              </li>
+              <li className="flex items-center gap-2">
+                <CircleCheck className="text-green-600 fill-green-300/50 min-w-[24px]" />{" "}
+                Delicious tropical taste from real Brazilian superfoods
+              </li>
+              <li className="flex items-center gap-2">
+                <CircleCheck className="text-green-600 fill-green-300/50 min-w-[24px]" />{" "}
+                Sugar Free, Low Calories & No Artificial Junk
+              </li>
+              <li className="flex items-center gap-2">
+                <CircleCheck className="text-green-600 fill-green-300/50 min-w-[24px]" />{" "}
+                Doctor-formulated to target the root cause of cravings
+              </li>
+              <li className="flex items-center gap-2">
+                <CircleCheck className="text-green-600 fill-green-300/50 min-w-[24px]" />{" "}
+                Costs a fraction of synthetic GLP-1 injections
+              </li>
+            </ul>
+          </div>
+          <div>
+            <ul className="flex flex-row flex-wrap w-fit px-6 mx-auto gap-4 items-center justify-center bg-white rounded-full p-2 border border-[#000]/20">
+              <li className="font-semibold flex items-center gap-2">
+                <img
+                  src={shippingIcon}
+                  alt="Shipping Icon"
+                  className="w-[32px] h-[32px]"
+                />
+                Ships by <strong className="text-green-700">Tue, Sep 30</strong>
+              </li>
+              <li className="flex font-semibold items-center gap-2">
+                {/* Import EUA Flag Responsive Image */}
+                <img
+                  src={unitedStatesOfAmericaFlag}
+                  alt="United States of America Flag"
+                  className="w-[32px] h-[32px]"
+                />
+                Expedited{" "}
+                <strong className="text-red-600">USPS Shipping</strong>
+              </li>
+            </ul>
           </div>
         </div>
 

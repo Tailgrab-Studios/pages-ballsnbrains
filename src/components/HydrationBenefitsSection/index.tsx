@@ -2,12 +2,12 @@ import React from "react";
 
 // Import images
 import expertImage from "@/assets/images/founder/maria.webp";
-import boostedEnergyIcon from "../../assets/images/mgab3yo1-et10ume.svg";
-import deepSleepIcon from "../../assets/images/mgab3yo1-t3wgby7.svg";
-import elevatedMoodIcon from "../../assets/images/mgab3yo1-bhs50s8.svg";
-import hormonalBalanceIcon from "../../assets/images/mgab3yo1-p1wy7ek.svg";
-import increasedFocusIcon from "../../assets/images/mgab3yo1-z5s2tn8.svg";
-import deeperSleepIcon from "../../assets/images/mgab3yo1-5fjxq36.svg";
+import foodFree from "@/assets/images/icons/vantages/food-freedom.svg";
+import consistentEnergy from "@/assets/images/icons/vantages/energy.svg";
+import guiltFreeLiving from "@/assets/images/icons/vantages/guilt-free.svg";
+import effortlessControl from "@/assets/images/icons/vantages/effortless-control.svg";
+import hormonalHarmony from "@/assets/images/icons/vantages/harmony.svg";
+import weightLoss from "@/assets/images/icons/vantages/weight-loss.svg";
 
 interface BenefitCardProps {
   icon: string;
@@ -36,12 +36,12 @@ const BenefitCard: React.FC<BenefitCardProps> = ({
 
 const HydrationBenefitsSection: React.FC = () => {
   const benefits = [
-    { icon: boostedEnergyIcon, title: "Food Freedom" },
-    { icon: elevatedMoodIcon, title: "Consistent Energy" },
-    { icon: increasedFocusIcon, title: "Guilt-Free Living" },
-    { icon: deepSleepIcon, title: "Effortless Control" },
-    { icon: hormonalBalanceIcon, title: "Hormonal Harmony" },
-    { icon: deeperSleepIcon, title: "Easier Weight Loss" },
+    { icon: foodFree, title: "Food Freedom" },
+    { icon: consistentEnergy, title: "Consistent Energy" },
+    { icon: guiltFreeLiving, title: "Guilt-Free Living" },
+    { icon: effortlessControl, title: "Effortless Control" },
+    { icon: hormonalHarmony, title: "Hormonal Harmony" },
+    { icon: weightLoss, title: "Easier Weight Loss" },
   ];
 
   return (
