@@ -45,11 +45,13 @@ export const HighlightSection = () => {
                 </div>
 
                 <div className="animate-fade-in [--animation-delay:1200ms] w-full">
-                  <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
-                    <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
-                      Yes! Subscribe NOW And Get 30% Off
-                    </span>
-                  </Button>
+                  <a href="#buy">
+                    <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
+                      <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
+                        Yes! Subscribe NOW And Get 30% Off
+                      </span>
+                    </Button>
+                  </a>
                 </div>
 
                 <div className="animate-fade-in [--animation-delay:1400ms] text-center w-full">

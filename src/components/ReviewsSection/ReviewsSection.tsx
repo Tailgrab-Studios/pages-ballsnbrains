@@ -1,9 +1,9 @@
 import React from "react";
 import { Star } from "lucide-react";
-import verifiedIcon from "../../assets/images/mgacizhw-r26y5lh.svg";
-import thumbsUpIcon from "../../assets/images/mgacizhw-sn5h896.svg";
-import thumbsDownIcon from "../../assets/images/mgacizhw-gvqjhim.svg";
-import recommendIcon1 from "../../assets/images/mgacizhw-by6l4e0.svg";
+import verifiedIcon from "@/assets/images/icons/verify-blue.svg";
+import thumbsUpIcon from "@/assets/images/icons/arrow-up.svg";
+import thumbsDownIcon from "@/assets/images/icons/arrow-down.svg";
+import recommendIcon1 from "@/assets/images/icons/hearth-comments.svg";
 
 interface ReviewCardProps {
   avatar: string;

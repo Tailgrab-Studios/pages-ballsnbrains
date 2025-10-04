@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
-// Import images
-import starFilled from "../../assets/images/mgabfpsi-ks9ma3r.svg";
-import starEmpty from "../../assets/images/mgabfpsi-llmasir.svg";
-import verifiedIcon from "../../assets/images/mgabfpsi-p4ncgny.svg";
-import customerImage1 from "../../assets/images/mgabfpsn-p3ymxuf.png";
-import customerImage2 from "../../assets/images/mgabfpsn-65tgkem.png";
-import customerImage3 from "../../assets/images/mgabfpsn-qdtghhh.png";
-import customerImage4 from "../../assets/images/mgabfpsn-wtbqjxa.png";
+import LazyVideo from "../LazyVideo/LazyVideo";
+import { Star } from "lucide-react";
+// Import assets
+import verifiedIcon from "@/assets/images/icons/verify-green.svg";
+import reviewVideo1 from "../../assets/videos/reviews/Review01.webm";
+import reviewVideo2 from "../../assets/videos/reviews/Review02.webm";
+import reviewVideo3 from "../../assets/videos/reviews/Review03.webm";
 
 interface Testimonial {
   id: string;
@@ -15,7 +15,6 @@ interface Testimonial {
   rating: number;
   title: string;
   content: string;
-  image: string;
   category: string;
 }
 
@@ -25,8 +24,102 @@ interface TabButton {
   active: boolean;
 }
 
+interface CustomerReviewVideo {
+  id: string;
+  src: string;
+  label: string;
+  indicatorColor?: string;
+}
+
+const customerReviewVideos: CustomerReviewVideo[] = [
+  {
+    id: "review-1",
+    src: reviewVideo1,
+    label: "Customer Review 1",
+  },
+  {
+    id: "review-2",
+    src: reviewVideo2,
+    label: "Customer Review 2",
+    indicatorColor: "#0d3063",
+  },
+  {
+    id: "review-3",
+    src: reviewVideo3,
+    label: "Customer Review 3",
+    indicatorColor: "#d9d9d9",
+  },
+];
+
+interface VideoReviewModalProps {
+  video: CustomerReviewVideo;
+  onClose: () => void;
+}
+
+const VideoReviewModal: React.FC<VideoReviewModalProps> = ({
+  video,
+  onClose,
+}) => {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  return createPortal(
+    <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/85 px-4">
+      <button
+        type="button"
+        className="absolute top-6 right-6 text-white text-2xl font-bold"
+        aria-label="Fechar vídeo"
+        onClick={onClose}
+      >
+        ×
+      </button>
+
+      <div className="w-full max-w-[420px] md:max-w-[560px]">
+        <video
+          src={video.src}
+          controls
+          autoPlay
+          className="w-full h-auto rounded-xl bg-black"
+        >
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>,
+    document.body
+  );
+};
+
 const TestimonialsSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState("taste");
+  const [activeVideo, setActiveVideo] = useState<CustomerReviewVideo | null>(
+    null
+  );
+
+  const openVideoModal = (video: CustomerReviewVideo) => {
+    setActiveVideo(video);
+  };
+
+  const closeVideoModal = () => {
+    setActiveVideo(null);
+  };
 
   const tabs: TabButton[] = [
     { id: "taste", label: "Taste", active: activeTab === "taste" },
@@ -45,6 +138,16 @@ const TestimonialsSection: React.FC = () => {
     },
   ];
 
+  const handleVideoKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    video: CustomerReviewVideo
+  ) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openVideoModal(video);
+    }
+  };
+
   const testimonials: Testimonial[] = [
     // TASTE
     {
@@ -54,7 +157,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Tastes Like A Tropical Vacation",
       content:
         "The flavor is incredible - like a mini getaway every morning. And it actually works! I'm not constantly thinking about food anymore.",
-      image: customerImage1,
       category: "taste",
     },
     {
@@ -64,7 +166,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Refreshing Flavor That Beats Any Smoothie",
       content:
         "Light, tropical taste that isn't too sweet or artificial. Makes my morning routine something I look forward to every day.",
-      image: customerImage2,
       category: "taste",
     },
     {
@@ -74,7 +175,6 @@ const TestimonialsSection: React.FC = () => {
       title: "SO Much Better Than Diet Shakes",
       content:
         "No chalky aftertaste, just a smooth tropical flavor that keeps me satisfied. The best craving-control drink I've tried.",
-      image: customerImage3,
       category: "taste",
     },
     // VALUE
@@ -85,7 +185,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Premium Results Without the Premium Price",
       content:
         "Bom Dia GLP-1 feels like a luxury product but costs a fraction of GLP-1 injections.",
-      image: customerImage4,
       category: "value",
     },
     {
@@ -95,7 +194,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Way Cheaper Than Ozempic and No Side Effects",
       content:
         "I get the same feeling of appetite control without the $1000/month price tag or nausea.",
-      image: customerImage1,
       category: "value",
     },
     {
@@ -105,7 +203,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Under $2 a day and feel the difference",
       content:
         "Bom Dia GLP-1 saves me money on groceries because I'm not constantly snacking.",
-      image: customerImage2,
       category: "value",
     },
     // VS. OTHERS
@@ -116,7 +213,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Better Than Every Diet Product I Tried",
       content:
         "Unlike the stimulant-loaded pills or artificial shakes, Bom Dia GLP-1 actually addresses the root cause.",
-      image: customerImage3,
       category: "vs-others",
     },
     {
@@ -126,7 +222,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Better Than Expensive Injections",
       content:
         "Bom Dia GLP-1 gives me natural appetite control without the scary side effects of synthetic hormones.",
-      image: customerImage4,
       category: "vs-others",
     },
     {
@@ -136,7 +231,6 @@ const TestimonialsSection: React.FC = () => {
       title: "The Only One With Real Brazilian Superfoods",
       content:
         "Why do all other weight loss products use artificial ingredients when nature has the answer?",
-      image: customerImage1,
       category: "vs-others",
     },
     // BENEFITS
@@ -147,7 +241,6 @@ const TestimonialsSection: React.FC = () => {
       title: "More Control and Energy Throughout My Day",
       content:
         "I feel in charge of my food choices instead of controlled by cravings.",
-      image: customerImage2,
       category: "benefits",
     },
     {
@@ -157,7 +250,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Best Way to Start My Morning Routine",
       content:
         "Bom Dia GLP-1 is the first thing I drink each day. Sets me up for success.",
-      image: customerImage3,
       category: "benefits",
     },
     {
@@ -167,7 +259,6 @@ const TestimonialsSection: React.FC = () => {
       title: "My Go-To for Hormonal Craving Control",
       content:
         "A serving of Bom Dia GLP-1 during PMS keeps me from emotional eating.",
-      image: customerImage4,
       category: "benefits",
     },
     // INGREDIENTS
@@ -178,7 +269,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Clean Formula Without All the Artificial Junk",
       content:
         "Real Brazilian superfoods, zero sugar, and no stimulants that make you jittery.",
-      image: customerImage1,
       category: "ingredients",
     },
     {
@@ -188,7 +278,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Way Healthier Than Synthetic Alternatives",
       content:
         "Didn't realize how many chemicals are in most weight loss products until I found this.",
-      image: customerImage2,
       category: "ingredients",
     },
     {
@@ -198,7 +287,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Natural GLP-1 Boost Without Side Effects",
       content:
         "Most appetite suppressants are loaded with stimulants. Bom Dia GLP-1 works naturally.",
-      image: customerImage3,
       category: "ingredients",
     },
     // CONVENIENCE
@@ -209,7 +297,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Easy to Mix, Perfect for Busy Mornings",
       content:
         "One scoop in water and I'm set for the day. Fits perfectly into my routine.",
-      image: customerImage4,
       category: "convenience",
     },
     {
@@ -219,7 +306,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Perfect for Travel, Work, and Busy Days",
       content:
         "I always keep a container at my office. Whether I'm stressed or tempted, it helps.",
-      image: customerImage1,
       category: "convenience",
     },
     {
@@ -229,7 +315,6 @@ const TestimonialsSection: React.FC = () => {
       title: "Always Have One Ready for Craving Emergencies",
       content:
         "I keep Bom Dia GLP-1 handy so I never have to rely on willpower alone.",
-      image: customerImage2,
       category: "convenience",
     },
   ];
@@ -237,12 +322,15 @@ const TestimonialsSection: React.FC = () => {
   const renderStars = (rating: number) => {
     const stars = [];
     for (let i = 0; i < 5; i++) {
+      const isFilled = i < rating;
       stars.push(
-        <img
+        <Star
           key={i}
-          src={i < rating ? starFilled : starEmpty}
-          alt="star"
+          aria-hidden="true"
           className="w-[15px] h-[14px]"
+          stroke={isFilled ? "#F89500" : "#cccccc"}
+          fill={isFilled ? "#F89500" : "none"}
+          strokeWidth={isFilled ? 1.2 : 1.6}
         />
       );
     }
@@ -293,7 +381,11 @@ const TestimonialsSection: React.FC = () => {
                   <span className="text-[#444444] font-poppins text-[15px] font-medium truncate">
                     {testimonial.name}
                   </span>
-                  <div className="flex items-center gap-1">
+                  <div
+                    className="flex items-center gap-1"
+                    aria-label={`${testimonial.rating} de 5 estrelas`}
+                    role="img"
+                  >
                     {renderStars(testimonial.rating)}
                   </div>
                 </div>
@@ -325,46 +417,61 @@ const TestimonialsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Customer Images */}
-        {/* <div className="flex items-start justify-center gap-3 lg:gap-4 overflow-x-auto">
-          <div className="flex-shrink-0">
-            <img
-              src={customerImage1}
-              alt="Customer 1"
-              className="w-[265px] h-[397px] object-cover rounded-[10px]"
-            />
-          </div>
-
-          <div className="flex flex-col gap-5 flex-shrink-0">
-            <img
-              src={customerImage2}
-              alt="Customer 2"
-              className="w-[265px] h-[397px] object-cover rounded-[10px]"
-            />
-            <div className="flex justify-center">
-              <div className="w-2 h-2 bg-[#0d3063] rounded-[4px]"></div>
+        {/* Customer Video Reviews */}
+        <div className="flex items-start justify-start lg:justify-center gap-3 lg:gap-4 overflow-x-auto pb-2">
+          {customerReviewVideos.map((video) => (
+            <div
+              key={video.id}
+              className={`flex-shrink-0 ${
+                video.indicatorColor ? "flex flex-col gap-5" : ""
+              }`}
+            >
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => openVideoModal(video)}
+                onKeyDown={(event) => handleVideoKeyDown(event, video)}
+                aria-label={`Assistir ${video.label}`}
+                className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1da372]"
+              >
+                <LazyVideo
+                  src={video.src}
+                  playsInline
+                  muted
+                  loop
+                  autoPlay
+                  preloadStrategy="metadata"
+                  className="w-[220px] h-[340px] sm:w-[240px] sm:h-[360px] lg:w-[265px] lg:h-[397px] rounded-[10px] object-cover bg-black"
+                  title={video.label}
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/60 transition hover:bg-black/75">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-6 w-6 text-white ml-1"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              {video.indicatorColor && (
+                <div className="flex justify-center">
+                  <div
+                    className="w-2 h-2 rounded-[4px]"
+                    style={{ backgroundColor: video.indicatorColor }}
+                  ></div>
+                </div>
+              )}
             </div>
-          </div>
+          ))}
+        </div>
 
-          <div className="flex flex-col gap-5 flex-shrink-0">
-            <img
-              src={customerImage3}
-              alt="Customer 3"
-              className="w-[265px] h-[397px] object-cover rounded-[10px]"
-            />
-            <div className="flex justify-center">
-              <div className="w-2 h-2 bg-[#d9d9d9] rounded-[4px]"></div>
-            </div>
-          </div>
-
-          <div className="flex-shrink-0">
-            <img
-              src={customerImage4}
-              alt="Customer 4"
-              className="w-[265px] h-[397px] object-cover rounded-[10px]"
-            />
-          </div>
-        </div> */}
+        {activeVideo && (
+          <VideoReviewModal video={activeVideo} onClose={closeVideoModal} />
+        )}
       </div>
     </section>
   );

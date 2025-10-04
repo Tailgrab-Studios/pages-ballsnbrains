@@ -1,20 +1,20 @@
 import React from "react";
-
-// Import images
-import starFilled from "../../assets/images/mgabfp0q-toj5o4h.svg";
-import starEmpty from "../../assets/images/mgabfp0r-yxv45wg.svg";
+import { Star } from "lucide-react";
 import NutritionFacts from "../NutritionFacts/NutritionFacts";
 
 const ComparisonTableSection: React.FC = () => {
   const renderStars = (count: number) => {
     const stars = [];
     for (let i = 0; i < 5; i++) {
+      const isFilled = i < count;
       stars.push(
-        <img
+        <Star
           key={i}
-          src={i < count ? starFilled : starEmpty}
-          alt="star"
+          aria-hidden="true"
           className="w-4 h-4"
+          stroke={isFilled ? "#F89500" : "#cccccc"}
+          fill={isFilled ? "#F89500" : "none"}
+          strokeWidth={isFilled ? 1.2 : 1.6}
         />
       );
     }
@@ -28,7 +28,13 @@ const ComparisonTableSection: React.FC = () => {
         <div className="flex flex-col f items-center lg:items-start w-full lg:w-auto">
           {/* Badge */}
           <div className="flex flex-col sm:flex-row items-center bg-[#F89500]/5 border-2 border-[#F89500] rounded-2xl px-3 py-2 mb-4">
-            <div className="flex items-center gap-1 mr-2">{renderStars(5)}</div>
+            <div
+              className="flex items-center gap-1 mr-2"
+              aria-label="5 out of 5 stars"
+              role="img"
+            >
+              {renderStars(5)}
+            </div>
             <span className="text-[#F89500] font-semibold text-sm font-poppins">
               Over 3 Million Servings Sold
             </span>

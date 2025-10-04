@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Badge } from "../ui/badge";
+import sun from "@/assets/images/icons/sun.svg";
 
 type TimeLeft = {
   hours: string;
@@ -107,11 +108,7 @@ const Header = () => {
     <header className="w-full min-h-10 relative bg-[#639D3D] animate-fade-in [--animation-delay:0ms] items-center">
       <div className="flex flex-col md:flex-row items-center justify-center h-full gap-2 px-4 py-2 sm:py-1">
         <div className="flex flex-row items-center gap-2">
-          <img
-            className="w-[21px] h-5"
-            alt="Svg"
-            src="https://c.animaapp.com/mga0efwkZzgix1/img/svg.svg"
-          />
+          <img className="w-[21px] h-5" alt="Svg" src={sun} />
 
           <span className="font-bold text-white text-[14px] items-center">
             Summer Sale

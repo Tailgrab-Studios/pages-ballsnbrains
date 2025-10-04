@@ -1,4 +1,4 @@
-import { Check, CircleCheck, Package, Star } from "lucide-react";
+import { Check, CircleCheck, Star } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import LazyImage from "./LazyImage/LazyImage";
 import LazyBackground from "./LazyBackground/LazyBackground";
@@ -160,7 +160,7 @@ const BuyBoxesSection: React.FC = () => {
     {}
   );
   const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
-  const [randomSales, setRandomSales] = useState<string>("");
+  /* const [randomSales, setRandomSales] = useState<string>(""); */
   const [shippingDate, setShippingDate] = useState<string>("");
   const [remainingTime, setRemainingTime] = useState<string>("");
   const [touchStart, setTouchStart] = useState<{ [key: string]: number }>({});
@@ -225,10 +225,10 @@ const BuyBoxesSection: React.FC = () => {
   }, []);
 
   // Generate random sales number
-  useEffect(() => {
+  /* useEffect(() => {
     const randomNum = Math.floor(Math.random() * (4200 - 3800 + 1)) + 3800;
     setRandomSales(randomNum.toLocaleString());
-  }, []);
+  }, []); */
 
   // Set shipping date
   useEffect(() => {

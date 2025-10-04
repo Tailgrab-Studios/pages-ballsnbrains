@@ -11,6 +11,7 @@ import image07 from "@/assets/images/advertorial/benefit-seven.png?fit=inside&w=
 import image08 from "@/assets/images/advertorial/benefit-eight.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image09 from "@/assets/images/advertorial/benefit-nine.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image10 from "@/assets/images/advertorial/benefit-ten.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import author from "@/assets/images/advertorial/author.png";
 
 export const InformationSection = () => {
   const sections = [
@@ -161,7 +162,7 @@ export const InformationSection = () => {
           <div className="flex items-center gap-3 text-[#125642]">
             <span className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden flex-shrink-0 border border-[#f0c9a6]">
               <img
-                src="https://c.animaapp.com/mga0efwkZzgix1/img/link---mask-group-4-png.png"
+                src={author}
                 alt="Portrait of Katie B."
                 className="w-full h-full object-cover"
                 loading="lazy"
