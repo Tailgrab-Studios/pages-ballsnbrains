@@ -41,7 +41,7 @@ const HydrationBenefitsSection: React.FC = () => {
     { icon: guiltFreeLiving, title: "Guilt-Free Living" },
     { icon: effortlessControl, title: "Effortless Control" },
     { icon: hormonalHarmony, title: "Hormonal Harmony" },
-    { icon: weightLoss, title: "Easier Weight Loss" },
+    { icon: weightLoss, title: "Guarantee Fat Loss" },
   ];
 
   return (
@@ -57,9 +57,10 @@ const HydrationBenefitsSection: React.FC = () => {
             <p className="text-[#125642] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 text-center sm:text-start">
               Most women walk around feeling like they're constantly at war with
               their own appetite, without realizing it's a battle they can
-              actually win. If you're dealing with constant food noise,
+              absolutely win. If you're dealing with constant food noise,
               afternoon energy slumps, or feeling out of control around food -
-              here's what will change when you finally quiet the cravings:
+              here's what will change when you finally quiet the cravings
+              forever and shred body fat:
             </p>
 
             {/* Expert Testimonial */}
@@ -78,11 +79,13 @@ const HydrationBenefitsSection: React.FC = () => {
                 <p className="text-[#125642] text-sm sm:text-base font-medium leading-relaxed mb-2">
                   "I've seen countless women struggle with cravings they think
                   are a personal failure. Bom Dia GLP-1 is the first natural
-                  formula that addresses the biological root cause, which is why
-                  it's so effective."
+                  formula that completely addresses the biological root cause,
+                  which is why it's so incredibly effective. This changes
+                  everything."
                 </p>
                 <p className="text-[#125642] text-xs sm:text-sm">
-                  Maria F., Brazilian nutritionist
+                  Dr. Maria Fernanda., World-Renowned Brazilian Nutrition
+                  Scientist & Pioneer of Craving Annihilation.
                 </p>
               </div>
             </div>

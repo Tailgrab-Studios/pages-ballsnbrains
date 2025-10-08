@@ -3,6 +3,7 @@ import { LazyVideo } from "../LazyVideo";
 import gif1 from "../../assets/videos/Gif-1.webm";
 import gif2 from "../../assets/videos/Gif-2.webm";
 import gif3 from "../../assets/videos/Gif-3.webm";
+import { Button } from "../ui/button";
 
 interface VideoStepProps {
   stepNumber: number;
@@ -96,6 +97,16 @@ const DailyRitualSection: React.FC = () => {
               title={step.title}
             />
           ))}
+        </div>
+
+        <div className="animate-fade-in [--animation-delay:1200ms] w-full max-w-[400px] mx-auto mt-12">
+          <a href="#buy">
+            <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
+              <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
+                I WANT TO TRY BOM DIA GLP-1 TODAY
+              </span>
+            </Button>
+          </a>
         </div>
       </div>
     </section>

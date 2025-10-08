@@ -1,6 +1,7 @@
 import React from "react";
 import freeShippingIcon from "@/assets/images/icons/global-shipping.svg";
 import guaranteeIcon1 from "@/assets/images/icons/365garantee.svg";
+import { Button } from "../ui/button";
 
 const TryUsRiskFreeSection: React.FC = () => {
   return (
@@ -32,9 +33,19 @@ const TryUsRiskFreeSection: React.FC = () => {
             className="h-[72px] mb-[14px]"
           />
           <p className="text-[#125642] font-bold text-[20px] text-center">
-            90 Day Guarantee
+            365 Day Guarantee
           </p>
         </div>
+      </div>
+
+      <div className="animate-fade-in [--animation-delay:1200ms] w-full max-w-[400px] mx-auto mt-12">
+        <a href="#buy">
+          <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
+            <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
+              I WANT TO TRY BOM DIA GLP-1 TODAY
+            </span>
+          </Button>
+        </a>
       </div>
     </section>
   );

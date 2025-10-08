@@ -11,13 +11,13 @@ Disclaimer
 Report Spam
 Return Policy */}
       {/* No caso, não vamos abrir uma página e sim um modal */}
-      <a href="#">Contact</a>
-      <a href="#">Terms</a>
-      <a href="#">Privacy</a>
-      <a href="#">Shipping</a>
-      <a href="#">Disclaimer</a>
-      <a href="#">Report Spam</a>
-      <a href="#">Return Policy</a>
+      <a href="https://helloipanema.com/contact/">Contact</a>
+      <a href="https://helloipanema.com/terms/">Terms</a>
+      <a href="https://helloipanema.com/privacy/">Privacy</a>
+      <a href="https://helloipanema.com/shipping/">Shipping</a>
+      <a href="https://helloipanema.com/disclaimer/">Disclaimer</a>
+      <a href="https://helloipanema.com/report-spam/">Report Spam</a>
+      <a href="https://helloipanema.com/return-policy/">Return Policy</a>
       {/* <a href="#">Sitemap</a> */}
     </div>
   );

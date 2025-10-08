@@ -6,7 +6,6 @@ import Header from "./components/Header/Header";
 import { HighlightSection } from "./components/HightLightSession/HightLightSession";
 import DailyRitualSection from "./components/DailyRitualSection";
 import ScienceFormulaSection from "./components/ScienceFormulaSection";
-import ComparisonTableSection from "./components/ComparisonTableSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 import TryUsRiskFreeSection from "./components/TryUsRiskFreeSection";
 import HydrationBenefitsSection from "./components/HydrationBenefitsSection";
@@ -39,9 +38,8 @@ function App() {
       <NewBuyBox />
       <HydrationBenefitsSection />
       <ScienceFormulaSection />
-      <DailyRitualSection />
-      <ComparisonTableSection />
       <TestimonialsSection />
+      <DailyRitualSection />
       <FaqSection />
       <ReviewsShowcaseSection />
       <ReviewsSection />

@@ -2,13 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 // Import ingredient images
-import acai from "@/assets/images/ingredients/v2/acai.png";
-import banana from "@/assets/images/ingredients/v2/banana.png";
-import guarana from "@/assets/images/ingredients/v2/guarana.png";
-import cupu from "@/assets/images/ingredients/v2/cupu.png";
-import fiber from "@/assets/images/ingredients/v2/fiber.png";
-import yerba from "@/assets/images/ingredients/v2/yerba.png";
+import acai from "@/assets/images/ingredients/v2/acai.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import banana from "@/assets/images/ingredients/v2/banana.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import guarana from "@/assets/images/ingredients/v2/guarana.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import cupu from "@/assets/images/ingredients/v2/cupu.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import fiber from "@/assets/images/ingredients/v2/fiber.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import yerba from "@/assets/images/ingredients/v2/yerba.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import Eriomin from "@/assets/images/ingredients/v2/Eriomin.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import Inulin from "@/assets/images/ingredients/v2/Inulin.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+
 import { NutritionFacts } from "@/components/NutritionFacts/NutritionFacts";
+import { Button } from "../ui/button";
 
 interface IngredientCardProps {
   title: string;
@@ -204,6 +208,20 @@ const ScienceFormulaSection: React.FC = () => {
       image: cupu,
       imageAlt: "Cupuaçu",
     },
+    {
+      title: "Eriomin",
+      description:
+        "Eriomin, a patented citrus flavonoid blend, is a powerhouse for silencing cravings and promoting weight loss. It works by significantly supporting your body's natural GLP-1 production, the critical hormone for appetite control. By stabilizing blood sugar and boosting GLP-1, Eriomin powerfully shuts down hunger signals and enhances fat burning.",
+      image: Eriomin,
+      imageAlt: "Eriomin",
+    },
+    {
+      title: "Inulin ",
+      description:
+        "Inulin, a potent prebiotic fiber, tackles cravings and aids weight loss by creating a profound sense of fullness and nourishing beneficial gut bacteria. This dual action dramatically reduces food desires and optimizes metabolism, driving sustainable fat loss.",
+      image: Inulin,
+      imageAlt: "Inulin ",
+    },
   ];
 
   return (
@@ -239,6 +257,12 @@ const ScienceFormulaSection: React.FC = () => {
             <IngredientCard {...ingredients[4]} />
             <IngredientCard {...ingredients[5]} />
           </div>
+
+          {/* Fourth Row - 2 cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            <IngredientCard {...ingredients[6]} />
+            <IngredientCard {...ingredients[7]} />
+          </div>
         </div>
 
         {/* CTA Button */}
@@ -248,12 +272,22 @@ const ScienceFormulaSection: React.FC = () => {
             onClick={() => setIsModalOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={isModalOpen}
-            className="bg-[#639D3D] hover:bg-[#639d3dd8] hover:cursor-pointer border-2 border-[#639D3D] rounded-full px-6 sm:px-8 py-3 sm:py-4 transition-colors duration-200"
+            className="bg-transparent hover:cursor-pointer border-none underline rounded-full px-6 sm:px-8 py-3 sm:py-4 transition-colors duration-200 decoration-[#639D3D]"
           >
-            <span className="text-white text-sm sm:text-base font-bold leading-tight">
+            <span className="text-[#639D3D] text-sm sm:text-base font-bold leading-tight">
               See Ingredients &amp; Nutrition Facts
             </span>
           </button>
+        </div>
+
+        <div className="animate-fade-in [--animation-delay:1200ms] w-full max-w-[400px] mx-auto mt-12">
+          <a href="#buy">
+            <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
+              <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
+                I WANT TO TRY BOM DIA GLP-1 TODAY
+              </span>
+            </Button>
+          </a>
         </div>
       </div>
       {modalMarkup}
