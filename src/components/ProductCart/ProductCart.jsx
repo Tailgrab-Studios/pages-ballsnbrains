@@ -6,7 +6,7 @@ const ProductCart = () => {
   return (
     <section
       id="comprar"
-      className="p-4 md:p-8 bg-[#585858]/5"
+      className="p-4 md:p-8 bg-[#585858]/5 py-12 lg:py-18"
       aria-labelledby="product-title"
     >
       <div className="max-w-6xl mx-auto">
