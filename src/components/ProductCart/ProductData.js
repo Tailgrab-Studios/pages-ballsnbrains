@@ -1,6 +1,6 @@
-import OneBottle from "../../assets/images/bottle/1-unidade.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import TwoBottles from "../../assets/images/bottle/1-unidade.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import ThreeBottles from "../../assets/images/bottle/1-unidade.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import OneBottle from "../../assets/images/bottle/1bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import TwoBottles from "../../assets/images/bottle/2bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import ThreeBottles from "../../assets/images/bottle/4bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
 
 /**
  * @typedef {Object} Product

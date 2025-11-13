@@ -1,16 +1,11 @@
 import React from "react";
+import { Zap, Flame, Brain, Dumbbell, Heart, Trophy } from "lucide-react";
 
 // Import images
-import expertImage from "@/assets/images/founder/maria.webp";
-import foodFree from "@/assets/images/icons/vantages/food-freedom.svg";
-import consistentEnergy from "@/assets/images/icons/vantages/energy.svg";
-import guiltFreeLiving from "@/assets/images/icons/vantages/guilt-free.svg";
-import effortlessControl from "@/assets/images/icons/vantages/effortless-control.svg";
-import hormonalHarmony from "@/assets/images/icons/vantages/harmony.svg";
-import weightLoss from "@/assets/images/icons/vantages/weight-loss.svg";
+import expertImage from "@/assets/images/james.webp";
 
 interface BenefitCardProps {
-  icon: string;
+  icon: React.ReactNode;
   title: string | React.ReactNode;
   className?: string;
 }
@@ -26,11 +21,9 @@ const BenefitCard: React.FC<BenefitCardProps> = ({
     <div
       className={`flex flex-col items-center justify-center bg-white border-2 border-[#C49A43] rounded-md p-4 sm:p-4 ${className}`}
     >
-      <img
-        src={icon}
-        alt={typeof title === "string" ? title : "benefit"}
-        className="w-8 h-8 sm:w-10 sm:h-10 mb-3 sm:mb-4"
-      />
+      <div className="w-8 h-8 sm:w-10 sm:h-10 mb-3 sm:mb-4 text-[#C49A43]">
+        {icon}
+      </div>
       <p className="text-gray-700 text-sm sm:text-base font-medium text-center leading-tight">
         {isHtml ? (
           <span
@@ -48,31 +41,31 @@ const BenefitCard: React.FC<BenefitCardProps> = ({
 const HydrationBenefitsSection: React.FC = () => {
   const benefits = [
     {
-      icon: foodFree,
+      icon: <Zap className="w-full h-full" />,
       title:
         "<strong>Natural Energy Returns</strong> — 6-8 hours sustained focus",
     },
     {
-      icon: consistentEnergy,
+      icon: <Flame className="w-full h-full" />,
       title:
         "<strong>Testosterone Rescued</strong> — 15-46% increase in 8-12 weeks",
     },
     {
-      icon: guiltFreeLiving,
+      icon: <Brain className="w-full h-full" />,
       title: "<strong>Mental Sharpness Restored</strong> — Brain fog lifts",
     },
     {
-      icon: effortlessControl,
+      icon: <Dumbbell className="w-full h-full" />,
       title:
         "<strong>Body Responds Again</strong> — Muscle builds, fat drops, recovery overnight",
     },
     {
-      icon: hormonalHarmony,
+      icon: <Heart className="w-full h-full" />,
       title:
         "<strong>Libido Like Your 20s</strong> — Morning wood, sex drive, performance",
     },
     {
-      icon: weightLoss,
+      icon: <Trophy className="w-full h-full" />,
       title: "<strong>Confidence & Drive</strong> — You feel like a MAN again",
     },
   ];

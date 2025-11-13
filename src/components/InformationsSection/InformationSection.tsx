@@ -1,16 +1,16 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
-import image01 from "@/assets/images/advertorial/benefit-one.webp";
-import image02 from "@/assets/images/advertorial/benefit-two.jpeg?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image03 from "@/assets/images/advertorial/benefit-three.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image04 from "@/assets/images/advertorial/benefit-four.jpg?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image05 from "@/assets/images/advertorial/benefit-five.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image06 from "@/assets/images/advertorial/benefit-six.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image07 from "@/assets/images/advertorial/benefit-seven.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
-import image08 from "@/assets/images/advertorial/benefit-eight.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image09 from "@/assets/images/advertorial/benefit-nine.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import image10 from "@/assets/images/advertorial/benefit-ten.png?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import image01 from "@/assets/images/advertorial/adv-1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image02 from "@/assets/images/advertorial/adv-2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image03 from "@/assets/images/advertorial/adv-3.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image04 from "@/assets/images/advertorial/adv-4.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image05 from "@/assets/images/advertorial/adv-5.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image06 from "@/assets/images/advertorial/adv-6.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image07 from "@/assets/images/advertorial/adv-7.webp?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
+import image08 from "@/assets/images/advertorial/adv-8.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image09 from "@/assets/images/advertorial/adv-9.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import image10 from "@/assets/images/advertorial/adv-10.webp?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
 import author from "@/assets/images/advertorial/author.png";
 
 export const InformationSection = () => {
@@ -118,7 +118,7 @@ export const InformationSection = () => {
     {
       id: 7,
       image: image07,
-      objectFit: "contain" as const,
+      objectFit: "cover" as const,
       objectPosition: "center" as const,
       title: "7. Over 10,000 Men Chose This TRT Alternative—87% Never Go Back",
       descriptionHtml: `
@@ -176,7 +176,7 @@ export const InformationSection = () => {
     {
       id: 10,
       image: image10,
-      objectFit: "contain" as const,
+      objectFit: "cover" as const,
       objectPosition: "center" as const,
       title:
         "10. You Have Three Choices — The Third One Saves You From Pharmaceutical Dependency",
