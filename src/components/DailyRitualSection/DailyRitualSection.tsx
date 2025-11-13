@@ -1,58 +1,43 @@
 import React from "react";
-import { LazyVideo } from "../LazyVideo";
-import gif1 from "../../assets/videos/Gif-1.webm";
-import gif2 from "../../assets/videos/Gif-2.webm";
-import gif3 from "../../assets/videos/Gif-3.webm";
 import { Button } from "../ui/button";
+import { FaCoffee, FaClock, FaChartLine } from "react-icons/fa";
 
-interface VideoStepProps {
-  stepNumber: number;
-  videoSrc: string;
-  title: string;
-  subtitle?: string;
+interface TimelineMilestone {
+  period: string;
+  detail: string;
 }
 
-const VideoStep: React.FC<VideoStepProps> = ({
-  stepNumber,
-  videoSrc,
+const StepCard: React.FC<{ number: number; title: string }> = ({
+  number,
   title,
-  subtitle,
 }) => {
+  const icons = [FaCoffee, FaClock, FaChartLine];
+  const IconComponent = icons[number - 1];
+
   return (
-    <article className="relative w-full text-center flex flex-col gap-4 sm:gap-6 justify-center items-center mr-0 sm:mr-2.5 max-sm:mt-[30px]">
-      <div
-        className="mb-[20px] max-sm:absolute max-sm:-top-[20px] relative z-10 w-[50px] h-[50px] sm:w-[60px] sm:h-[60px] md:w-[70px] md:h-[70px] text-[24px] sm:text-[30px] border-[5px] sm:border-[8px] md:border-[10px] text-white font-bold flex items-center justify-center rounded-full"
-        style={{
-          backgroundColor: "#50723a",
-          borderColor: "#639d3d",
-        }}
-        aria-label={`Step ${stepNumber}`}
-      >
-        {stepNumber}
-      </div>
-
-      <LazyVideo
-        className="w-full border-4 md:border-[5px] rounded-3xl shadow-lg max-w-[305px] sm:max-w-[350px] object-cover sm:h-[484px]"
-        style={{ borderColor: "#639d3d" }}
-        src={videoSrc}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preloadStrategy="metadata"
-        aria-label={`Step ${stepNumber}: ${title}`}
-      />
-
-      <div className="text-[20px] font-extrabold mt-4 md:max-w-[350px]">
-        <p className="text-[#125642]">{title}</p>
-      </div>
-
-      {subtitle && (
-        <div className="leading-[24px] text-[16px] md:leading-[26px] md:text-[17px] font-normal">
-          <p>{subtitle}</p>
+    <div className="group">
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center bg-gray-50 rounded-lg px-4 sm:px-6 py-5 sm:py-6 hover:bg-gray-100 transition-all duration-300 hover:shadow-md">
+        {/* Step Number with Icon */}
+        <div className="relative flex-shrink-0">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-3 border-[#C49A43] bg-gradient-to-br from-[#C49A43] to-[#e9aa2d] flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+            <span className="text-white font-bold text-xl sm:text-2xl">
+              {number}
+            </span>
+          </div>
+          {/* Icon overlay */}
+          <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-1.5 shadow-md border border-gray-200">
+            <IconComponent className="text-[#C49A43] text-sm" />
+          </div>
         </div>
-      )}
-    </article>
+
+        {/* Title */}
+        <div className="flex-1 min-w-0">
+          <p className="text-gray-800 font-bold text-base sm:text-lg leading-snug group-hover:text-[#C49A43] transition-colors duration-300">
+            {title}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -60,50 +45,139 @@ const DailyRitualSection: React.FC = () => {
   const steps = [
     {
       stepNumber: 1,
-      videoSrc: gif1,
-      title:
-        "Add 1 Scoop Of The Tropical Powder Into A Glass Of Water – Your Daily Taste Of Ipanema Mornings.",
+      title: "Add 1 scoop to hot water (30 seconds)",
     },
     {
       stepNumber: 2,
-      videoSrc: gif2,
-      title:
-        "Mix It Well Until Fully Dissolved - Smooth, Refreshing, And Ready To Go.",
+      title: "Drink 20-30 minutes after waking",
     },
     {
       stepNumber: 3,
-      videoSrc: gif3,
-      title: "Drink It Down And Let Your Natural Glp-1 Do The Work.",
+      title: "Watch testosterone rescue itself over 8-12 weeks",
     },
   ];
 
+  const timelineMilestones: TimelineMilestone[] = [
+    { period: "Week 1", detail: "Energy without jitters" },
+    { period: "Week 3-4", detail: "Morning erections return" },
+    { period: "Week 6", detail: "Body composition changing" },
+    { period: "Week 8", detail: "Retest labs—expect 15-46% increase" },
+    { period: "Week 12", detail: "Full optimization" },
+  ];
+
+  const TimelineMobile: React.FC = () => (
+    <div className="relative lg:hidden">
+      <div
+        className="absolute left-6 top-10 bottom-0 w-0.5 bg-gradient-to-b from-[#C49A43] via-[#C49A43]/50 to-transparent"
+        aria-hidden="true"
+      />
+      <div className="space-y-8">
+        {timelineMilestones.map((milestone) => (
+          <div key={milestone.period} className="relative pl-16">
+            <div className="absolute left-0 top-1 w-12 h-12 rounded-full border-2 border-[#C49A43] bg-white shadow-md flex items-center justify-center z-10">
+              <div className="w-2 h-2 rounded-full bg-[#C49A43]" />
+            </div>
+            <div className="bg-white rounded-lg border border-gray-200 px-5 py-5 shadow-sm hover:shadow-md transition-shadow">
+              <p className="text-[#C49A43] text-xs font-semibold uppercase tracking-wider mb-1.5">
+                {milestone.period}
+              </p>
+              <p className="text-gray-700 text-sm font-medium leading-relaxed">
+                {milestone.detail}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const TimelineDesktop: React.FC = () => (
+    <div className="hidden lg:block">
+      <div className="px-3">
+        {/* Timeline container with line on top */}
+        <div className="relative pb-6">
+          {/* Horizontal line */}
+          <div className="absolute top-3 left-0 right-0 h-1 bg-gradient-to-r from-[#C49A43]/20 via-[#C49A43] to-[#C49A43]/20" />
+
+          {/* Circles container */}
+          <div className="relative flex justify-between">
+            {timelineMilestones.map(() => (
+              <div key={Math.random()} className="flex flex-col items-center">
+                <div className="w-6 h-6 rounded-full border-3 border-[#C49A43] bg-white shadow-md" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Cards below the line */}
+        <div className="flex justify-between gap-4">
+          {timelineMilestones.map((milestone) => (
+            <div key={milestone.period} className="flex-1">
+              {/* Period label */}
+              <p className="text-[#C49A43] text-xs font-bold uppercase tracking-wider text-center mb-3">
+                {milestone.period}
+              </p>
+
+              {/* Content card */}
+              <div className="bg-white rounded-lg border border-gray-300 px-5 py-6 shadow-sm hover:shadow-md hover:border-[#C49A43] transition-all min-h-[140px] flex flex-col items-center justify-center relative">
+                {/* Decorative dots */}
+                <div className="absolute top-3 left-4 flex gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A43]/30" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A43]/50" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A43]/30" />
+                </div>
+
+                <p className="text-gray-700 text-sm font-medium text-center leading-relaxed">
+                  {milestone.detail}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <section className="bg-white py-8 sm:py-12 lg:py-[53px] px-4 sm:px-6 lg:px-8">
+    <section className="bg-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-6 sm:mb-8 lg:mb-[14px]">
-          <h2 className="text-[#639D3D] text-2xl sm:text-3xl lg:text-[33px] font-bold leading-tight max-w-[592px] mx-auto">
-            Simple. Delicious. Part <br />
-            of Your New Morning Ritual.
+        <div className="text-center mb-10 sm:mb-12 lg:mb-16">
+          <h2 className="text-[#C49A43] text-2xl sm:text-3xl lg:text-[33px] font-bold leading-tight max-w-[592px] mx-auto">
+            Simple Morning Ritual <br></br>(Replaces Coffee)
           </h2>
         </div>
 
-        <div className="relative mt-10 flex flex-wrap sm:flex-nowrap justify-between items-start max-sm:before:hidden before:absolute before:content-[''] before:top-[30px] before:md:top-[35px] before:left-[15%] before:w-[70%] before:h-[3px] before:border-dotted before:border-t-[4px] before:border-[#2f0147]">
-          {steps.map((step, index) => (
-            <VideoStep
-              key={index}
-              stepNumber={step.stepNumber}
-              videoSrc={step.videoSrc}
-              title={step.title}
-            />
-          ))}
+        {/* Steps Section */}
+        <div className="mt-12 max-w-2xl mx-auto px-4">
+          <div className="space-y-3 sm:space-y-4">
+            {steps.map((step) => (
+              <StepCard
+                key={step.stepNumber}
+                number={step.stepNumber}
+                title={step.title}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className="animate-fade-in [--animation-delay:1200ms] w-full max-w-[400px] mx-auto mt-12">
+        {/* Timeline Section */}
+        <div className="mt-16 sm:mt-20 lg:mt-24">
+          <div className="text-center mb-8 sm:mb-10 lg:mb-12">
+            <h3 className="text-gray-800 text-lg sm:text-xl font-bold uppercase">
+              Timeline:
+            </h3>
+          </div>
+          <TimelineMobile />
+          <TimelineDesktop />
+        </div>
+
+        {/* CTA Button */}
+        <div className="animate-fade-in [--animation-delay:1200ms] w-full max-w-[400px] mx-auto mt-16 sm:mt-20">
           <a href="#buy">
-            <Button className="w-full hover:cursor-pointer bg-[#21a600] hover:bg-[#1e9500] rounded-[46px] border-2 border-solid border-[#037c2b] px-8 py-6 transition-colors">
+            <Button className="w-full hover:cursor-pointer bg-gradient-to-r from-[#C49A43] to-[#e9aa2d] hover:from-[#b8862e] hover:to-[#d99d28] rounded-[46px] border-2 border-solid border-[#C49A43] px-8 py-6 transition-all shadow-lg hover:shadow-xl">
               <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
-                I WANT TO TRY BOM DIA GLP-1 TODAY
+                START RESCUE NOW →
               </span>
             </Button>
           </a>

@@ -20,10 +20,15 @@ export const InformationSection = () => {
       image: image01,
       objectFit: "cover" as const,
       objectPosition: "center" as const,
-      title:
-        "1. It Completely Silences The Constant “Food Noise” In Your Head.",
+      title: `1. Your Doctor Betrayed You: 380 ng/dL Is Bottom 10%—NOT "Normal"`,
       descriptionHtml: `
-        <p>That little voice that’s always thinking about the next meal? The one that makes you drive past a bakery and mentally wrestle with yourself? That’s “food noise”, and it’s absolutely exhausting. <strong>Bom Dia GLP-1</strong> is formulated with Brazilian superfoods that is clinically proven to double your body’s natural appetite signals, dramatically turning down the volume on that noise so you can finally melt that stubborn belly fat.</p>
+        <p>You knew something was wrong. Exhausted, foggy, gaining weight despite working out. Zero sex drive.</p>
+        <p>Your testosterone came back at 380 ng/dL. "That's within normal range," she said. "You're just getting older."</p>
+        <p><strong>The problem: Testosterone levels have been DROPPING for 40 years.</strong>So "normal" compares you to a population that's already hormonally broken.</p>
+        <p><strong>At 300-400 ng/dL (Doctor Says: "Normal"): </strong>Chronic fatigue, brain fog, stubborn belly fat, low libido, erectile dysfunction. You feel 60 when you're 38.</p>
+        <p><strong>At 600-900 ng/dL (Actually Optimal):</strong>All-day energy, sharp mental clarity, builds muscle easily, strong sex drive. You feel 25.</p>
+        <p>The difference between 380 and 680 isn't "a little better. <strong>It's a completely different quality of life.</strong></p>
+        <p><strong>Within 8-12 weeks: testosterone rises 15-46% naturally. No needles. No dependency.</strong></p>
       `,
     },
     {
@@ -31,9 +36,16 @@ export const InformationSection = () => {
       image: image02,
       objectFit: "cover" as const,
       objectPosition: "center" as const,
-      title: "2. Instantly Stop the Afternoon Sugar Ambush",
+      title: "2. TRT Shuts Down Natural Production Forever—This Rescues It",
       descriptionHtml: `
-        <p>That 3PM crash where candy bars or office snacks suddenly feel impossible to resist? That’s not a lack of willpower — it’s your appetite signals completely misfiring. <strong>Bom Dia GLP-1</strong> immediately stabilizes those signals so cravings don’t hijack your day, letting you power through without ever falling into sugar traps.  You'll blast through your afternoon with laser focus, <strong>burning fat instead of craving sugar.</strong></p>
+        <p>When you inject synthetic testosterone, your body says: "We're getting this externally" and <strong>shuts down natural production permanently.</strong></p>
+        <p>Testes atrophy. Fertility tanks. You're dependent for life. <strong>TRT is a one-way door.</strong></p>
+        <p>Balls and Brains works differently: <strong>We rescue your HPG axis, not replace it.</strong></p>
+        <p><strong>Tongkat Ali LJ100® (300mg)</strong> amplifies the brain-to-testes signal</p>
+        <p><strong>Ashwagandha KSM-66® (300mg)</strong> removes the cortisol brake (27.9% reduction)</p>
+        <p><strong>Fadogia Agrestis (600mg)</strong> makes testes MORE sensitive to LH</p>
+        <p><strong>Your body does the work. We remove the blocks.</strong></p>
+        <p><strong>Week 8:</strong> Testosterone increased 15-46%, naturally and sustainably</p>
       `,
     },
     {
@@ -41,9 +53,14 @@ export const InformationSection = () => {
       image: image03,
       objectFit: "cover" as const,
       objectPosition: "top" as const,
-      title: "3. Break Free From the Nighttime Binge Cycle",
+      title:
+        "3. Your Coffee Habit Is Destroying Your Testosterone—Nobody Warned You",
       descriptionHtml: `
-        <p>It’s not the kale salads at lunch that ruin progress — it’s the late-night pantry raids when discipline runs out. By naturally doubling GLP-1 levels, Bom Dia GLP-1 makes you feel satisfied earlier, so evenings aren’t spent in “snack blackout mode” with empty chip bags and <strong>gut-wrenching regret over wasted weight loss potential.</strong> Say goodbye to those shameful midnight kitchen visits forever.</p>`,
+        <p>Every cup spikes cortisol 20-30%. <strong>Cortisol and testosterone are on a biological seesaw</strong> —when one goes up, the other MUST come down.</p>
+        <p>3-4 cups daily? <strong>You're suppressing testosterone 90% every morning.</strong></p>
+        <p><strong>The HPG Axis Connection:</strong> High cortisol → HPG axis blocked → Brain can't signal testes → No testosterone production</p>
+        <p>Balls and Brains delivers clean energy (100mg caffeine + L-Theanine + MCT Oil)—<strong>6-8 hours focus WITHOUT cortisol spike.</strong></p>
+        `,
     },
     {
       id: 4,
@@ -51,9 +68,15 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "center" as const,
       title:
-        "4. Uncontrolled Cravings Are The #1 Reason Diets Fail — And Why You Keep Gaining Weight Back.",
+        "4. It Stops Testosterone-To-Estrogen Conversion (Why You Have Man Boobs)",
       descriptionHtml: `
-        <p>It’s a brutal fact: you can have the perfect diet and exercise plan, but if you can’t control your cravings, you’re destined to fail and keep gaining weight. The constant battle wears you down until you eventually give in — and the weight comes back with a vengeance. By targeting the root cause of cravings, <strong>Bom Dia GLP-1</strong> isn't just a helper; it's your <strong>GUARANTEE to finally break free</strong> from this vicious cycle, <strong>LOCKING IN consistent fat loss and FORGING a permanently leaner you.</strong></p>
+        <p>At 380 ng/dL, your remaining testosterone is being converted to <strong>ESTROGEN</strong> by the aromatase enzyme.</p>
+        <p>This causes: Man boobs, belly fat, soft physique, mood swings, further T-suppression.</p>
+        <p><strong>You're in a feminization spiral.</strong></p>
+        <p>Balls and Brains contains <strong>DIM and Chaga—aromatase inhibitors</strong> that block conversion.</p>
+        <p><strong>You don't just raise testosterone. You KEEP it as testosterone.</strong></p>
+        <p><strong>Week 6-8:</strong> Man boobs flatten, love handles shrink</p>
+        <p><strong>Week 8-12:</strong> Muscle definition returns</p>
       `,
     },
     {
@@ -62,9 +85,16 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "center" as const,
       title:
-        "5. It Naturally Doubles Your Body's Own GLP-1 in One Use Without Dangerous Injections",
+        "5. Your Libido Returns To Age-25 Levels (First Sign T Is Rescued)",
       descriptionHtml: `
-        <p>Tired of hearing about $1,000/month GLP-1 shots with nasty side horrific effects? <strong>Bom Dia GLP-1</strong> uses Brazilian superfoods to naturally double your own GLP-1 production — so you get the benefits without the nausea, the ‘Ozempic face’, or the outrageous price tag. No needles, no nausea, no bankruptcy.</p>
+        <p><strong>Week 3-4:</strong> Morning erections return. You haven't had consistent morning wood in YEARS.</p>
+        <p><strong>Week 6-8:</strong></p>
+        <ul>
+        <li>- Sex drive fully restored</li>
+        <li>- Performance improved</li>
+        <li>- Confidence returned</li>
+        </ul>
+        <p><strong>This isn't just about sex. It's about DRIVE—in life, work, gym, everywhere.</strong></p>
       `,
     },
     {
@@ -73,9 +103,16 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "left" as const,
       title:
-        "6. Over 100,000+ Women Are SHREDDING FAT With This – And You Can Too",
+        "6. Boost Free Testosterone Up To 46%—The Form Your Body Actually Uses",
       descriptionHtml: `
-        <p>Since launching, <strong>Bom Dia GLP-1</strong> has become the go-to secret weapon for thousands of women who were absolutely tired of the endless cycle of cravings and guilt. From busy moms to high-powered executives, they’ve all made it a non-negotiable part of their daily routine. If that isn’t enough to convince you, take it from the 82% of women that keep coming back for more — because it actually works.</p>
+        <p>Your doctor measured "total testosterone." But much of that is bound to SHBG—<strong>your body can't use it.</strong></p>
+        <p><strong>Free testosterone</strong> is what's available for muscle, fat burning, cognition, and libido.</p>
+        <p>Tongkat Ali LJ100® does two things:</p>
+        <ul>
+        <li>1. <strong>Increases total testosterone 15-37%</strong></li>
+        <li>2. <strong>Reduces SHBG 20%</strong>—MORE free testosterone</li>
+        </ul>
+        <p><strong>Clinical studies: up to 46% increase in FREE testosterone in 12 weeks.</strong></p>
       `,
     },
     {
@@ -83,10 +120,17 @@ export const InformationSection = () => {
       image: image07,
       objectFit: "contain" as const,
       objectPosition: "center" as const,
-      title:
-        "7. It’s Made With Real Brazilian Superfoods, Not Mystery “Proprietary Blends” Full of Cheap Fillers.",
+      title: "7. Over 10,000 Men Chose This TRT Alternative—87% Never Go Back",
       descriptionHtml: `
-        <p>Ever wonder what’s actually in those “proprietary blends” you see on other products? It can be anything from cheap fillers to artificial junk that could be harming your body. We do things differently. Bom Dia GLP-1 is made with a powerful blend of over 20 real-food prebiotics, vitamins, minerals and probiotics from Brazilian superfoods like Açaí Berry, Cupuaçu, and Guaraná. <strong>NO SECRETS</strong>. Just <strong>PURE, PROVEN, POWERFUL</strong> ingredients for <strong>MAXIMIZING</strong> fat loss.</p>
+        <p>Men told they're "too young for TRT" or "not low enough"—but feel terrible at 380 ng/dL.</p>
+        <p><strong>The journey:</strong></p>
+        <ul>
+        <li>Week 1-2: Energy improves, stress manageable</li>
+        <li>Week 3-4: Morning erections return</li>
+        <li>Week 6-8: Libido restored, workouts improving</li>
+        <li>Week 8-12: Labs confirm 15-46% increase</li>
+        </ul>
+        <p><strong>87% stay subscribed.</strong> Once you experience optimal testosterone,<strong>going back feels like defeat.</strong></p>
       `,
     },
     {
@@ -94,9 +138,22 @@ export const InformationSection = () => {
       image: image08,
       objectFit: "cover" as const,
       objectPosition: "center" as const,
-      title: "8. It Is Scientifically Formulated and Doctor-Approved.",
+      title: "8. Clinical Doses—Not Underdosed Garbage You've Been Buying",
       descriptionHtml: `
-        <p>This isn’t just a random mix of ingredients thrown together by some marketing team. <strong>Bom Dia GLP-1</strong> was developed by <strong>a formidable team of leading doctors and nutritionists</strong> to <strong>FORCE your body to double its OWN GLP-1 production in one use</strong>. This hormone is crucial for regulating appetite, satiety and burning fat. Instead of injecting a synthetic version with harsh side effects, you’re unleashing your body’s own power to dominate cravings, leading to effortless, fast and sustained fat loss. This is clinically proven science, designed for your victory.</p>
+        <p>Most supplements are severely underdosed. <strong>We use EXACT clinical doses:</strong></p>
+        <p><strong>The journey:</strong></p>
+        <ul>
+        <li><strong>Tongkat Ali LJ100® (300mg)</strong> — 15-46% T-increase</li>
+        <li><strong>Fadogia Agrestis (600mg)</strong> — Enhanced testicular sensitivity</li>
+        <li><strong>Ashwagandha KSM-66® (300mg)</strong> — 27.9% cortisol reduction</li>
+        <li><strong>Lion's Mane (1,000mg)</strong> — NGF stimulation for cognition</li>
+        <li><strong>Cordyceps (1,000mg)</strong> — ATP boost, VO2 max increase</li>
+        <li><strong>Reishi (500mg)</strong> — HPA axis regulation</li>
+        <li><strong>Chaga (500mg)</strong> — Aromatase inhibition</li>
+        <li><strong>MCT Oil (2,000mg) + L-Theanine (100mg)</strong> — Sustained energy</li>
+        <li><strong>Zinc (15mg) + D3 (2,000 IU) + Shilajit (250mg)</strong> — T-synthesis cofactors</li>
+        </ul>
+        <p><strong>TOTAL: 7,590mg active ingredients. Most "T-boosters": 500-1,000mg.</strong></p>
       `,
     },
     {
@@ -104,9 +161,16 @@ export const InformationSection = () => {
       image: image09,
       objectFit: "cover" as const,
       objectPosition: "center" as const,
-      title: "9. You Can Stay On Track Year Round.",
+      title: "9. Third-Party Tested To Pharmaceutical Standards",
       descriptionHtml: `
-        <p>It’s easy to be “good” on a Tuesday morning. But what about when the weekend comes, or you’re at a holiday party, or your hormones are raging? Those are the moments that destroy your progress. Because Bom Dia GLP-1 helps keep you feeling balanced and satisfied every single day, you’ll have the strength to navigate those tricky situations without falling off track. Holiday parties, PMS, stress eating — none of it will derail you anymore.</p>
+        <ul>
+        <li>✅ ISO 17025 accredited lab testing</li>
+        <li>✅ Informed-Sport Certified</li>
+        <li>✅ FDA-registered, cGMP facilities</li>
+        <li>✅ Heavy metals tested</li>
+        <li>✅ QR code to Certificate of Analysis</li>
+        </ul>
+        <p><strong>Pharmaceutical-grade quality without pharmaceutical dependency.</strong></p>
       `,
     },
     {
@@ -115,154 +179,193 @@ export const InformationSection = () => {
       objectFit: "contain" as const,
       objectPosition: "center" as const,
       title:
-        "10. If You Made It This Far, You're Ready to Change Your Life With Bom Dia GLP-1.",
+        "10. You Have Three Choices — The Third One Saves You From Pharmaceutical Dependency",
       descriptionHtml: `
-        <p>It’s hard to admit that you need help, but the fact that you’re still reading means you’re absolutely ready for a life-changing solution. You’re tired of the struggle with food cravings, and you know you deserve better. You're done with the endless cycle of failure and frustration. We’re so confident that <strong>Bom Dia GLP-1</strong> is the answer you’ve been looking for that we’re giving you up to 30% off on your subscription. After your first sip, you won’t look back. This is your moment — don't let it slip away.</p>
+        <p><strong>If you accept "normal":</strong></p>
+        <ul>
+        <li>Next month: Testosterone slightly lower. Energy worse.</li>
+        <li>Next year: T down 1-2%. More caffeine needed.</li>
+        <li>5 years: T down 5-10%. Doctor suggesting TRT.</li>
+        </ul>
+
+        <p><strong>If you start TRT now:</strong> Permanent dependency. $300-500/month for life.</p>
+        <ul>
+        <li>Week 4: Cortisol down, stress improving</li>
+        <li>Week 8: Testosterone up 15-46%, body visibly changing</li>
+        <li>Week 12: You feel like you did at 25</li>
+        </ul>
+        <p>60 days risk-free. Drink the entire container. If you don't transform — full refund. The only way you lose is if you do nothing.</p>
       `,
     },
   ];
 
   const comparisonRows = [
     {
-      brand: "Bom Dia GLP-1",
-      sodium: "Natural GLP-1 Boost & Guaranteed Fat Loss",
-      sugar: "No!",
+      brand: "Balls and Brains",
+      sodium: "Natural T-Optimization",
+      sugar: "RAISES 15-46% in 8 weeks",
       calories: "None",
-      cost: "$1.80 per serving",
-      flavor: "Delicious & Tropical",
+      cost: "$49.99",
+      flavor: "Sustainable",
       isHighlight: true,
     },
     {
-      brand: "Synthetic GLP-1 Injections",
-      sodium: "Lab-Made Hormones",
-      sugar: "YES. Synthetic Chemicals.",
-      calories: 'Nausea, "Ozempic Face", etc.',
-      cost: "$1000+ per month",
-      flavor: "N/A",
+      brand: "TRT (Injections/Gels)",
+      sodium: "Hormone Replacement",
+      sugar: "Shuts down natural production",
+      calories: "Dependency, Infertility, Acne",
+      cost: "$300-500",
+      flavor: "Pharmaceutical prison",
     },
     {
-      brand: "Appetite Suppressant Pills",
-      sodium: "Harsh Stimulants",
-      sugar: "YES. Junk.",
-      calories: "Jitters, Anxiety & Crashes",
-      cost: "$2+",
-      flavor: "Unpleasant & Unsustainable",
+      brand: "Regular Coffee",
+      sodium: "Energy Boost",
+      sugar: "SUPPRESSES 30% per cu",
+      calories: "Cortisol Spike, Anxiety",
+      cost: "$40-100",
+      flavor: "Destroying T daily",
+    },
+    {
+      brand: "Generic T-Supplements",
+      sodium: "Raise T",
+      sugar: "Minimal (underdosed)",
+      calories: "None but ineffective",
+      cost: "$100-150",
+      flavor: "Wasting money",
+    },
+    {
+      brand: "Just Live With It",
+      sodium: "Doctor's Advice",
+      sugar: "Declines 1-2% per year",
+      calories: "You suffer forever",
+      cost: "$0",
+      flavor: "Accepting defeat at 38",
     },
   ];
 
   return (
     <article className="w-full bg-white py-8 md:py-12 px-4">
-      <div className="max-w-[760px] mx-auto">
+      <div className="max-w-[1100px] mx-auto">
         {/* Main Headline */}
         <header className="text-start mb-6 md:mb-8 animate-fade-in">
-          <h1 className="[font-family:'Inter',Helvetica] font-bold text-[#639D3D] text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 md:mb-6">
-            10 Reasons Why This Brazilian Superfood Blend Is Becoming America's
-            New Secret Weapon Against Cravings (Finally, The Ultimate Way To
-            Stop Sabotaging Your Weight Loss For Good)
+          <h1 className="[font-family:'Inter',Helvetica] font-bold text-[#C49A43] text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 md:mb-6">
+            Your Doctor Says 380 Is "Normal" — But You Feel Like Absolute Shit.
+            Here's Why They're Wrong (And How 10,000+ Men Escaped The TRT Trap
+            By Optimizing Naturally In 8 Weeks)
           </h1>
         </header>
 
         {/* Author Badge */}
         <div className="flex justify-start mb-4 md:mb-6 animate-fade-in [--animation-delay:200ms]">
-          <div className="flex items-center gap-3 text-[#125642]">
+          <div className="flex items-center gap-3 text-[#C49A43]">
             <span className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden flex-shrink-0 border border-[#f0c9a6]">
               <img
                 src={author}
-                alt="Portrait of Isabella R."
+                alt="Portrait of Marcus Chen"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
             </span>
 
-            <span className="[font-family:'Inter',Helvetica] font-normal text-[#125642] text-xs md:text-sm leading-tight text-left">
-              By <span className="font-bold">Isabella R.</span>
+            <span className="[font-family:'Inter',Helvetica] font-normal text-[#585858] text-xs md:text-sm leading-tight text-left">
+              By <span className="font-bold">Marcus Chen</span>
               <br />
-              Last Updated Sep 30, 2025
+              Last Updated Nov 11, 2025
             </span>
           </div>
         </div>
 
-        <div className="text-start text-[#125642] text-sm md:text-base leading-relaxed">
-          <p className="text-start text-[#125642] mt-4">
-            <span className="font-bold">Summary: </span> Forget diets that feel
-            like punishment and shots that wreck your body. Created with
-            Brazilian nutrition science, Bom Dia GLP-1 is the ONLY daily
-            craving-control blend that naturally DOUBLES GLP-1 levels in one
-            use. Keep reading to see why over 100,000 women now call it their
-            “secret weapon” to permanently break free from cravings and burn up
-            to 20 pounds.
+        <div className="text-start text-[#1A1A1A] text-sm md:text-base leading-relaxed">
+          <p className="text-start text-[#1A1A1A] mt-4">
+            <span className="font-bold">Summary: </span> Your testosterone at
+            380 ng/dL isn't "normal"—it's failing you. Doctors won't help until
+            you hit 300. TRT costs $300-500/month and creates lifelong
+            dependency. Balls and Brains is the ONLY natural system that
+            addresses the root cause: cortisol suppression of your HPG axis. In
+            8 weeks: boost testosterone 15-46% naturally.” to permanently break
+            free from cravings and burn up to 20 pounds.{" "}
+            <span className="font-bold">
+              Stop accepting decline. Rescue your testosterone.
+            </span>
           </p>
         </div>
 
         {/* Summary Section */}
         <section className="mt-4 mb-6 md:mb-8 animate-fade-in [--animation-delay:400ms]">
-          <div className="overflow-x-auto border border-[#EF9F29] bg-white shadow-sm mb-4">
+          <div className="overflow-x-auto shadow-lg rounded-lg mb-4">
             <table className="min-w-[520px] w-full border-collapse text-[11px] md:text-sm">
               <thead>
-                <tr className="bg-[#EF9F29] text-white uppercase text-[10px] md:text-xs tracking-wide">
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Brand
+                <tr className="bg-black text-white uppercase text-[10px] md:text-xs tracking-wider font-bold">
+                  <th className="py-4 px-4 text-center align-middle">
+                    Product
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Key Feature
+                  <th className="py-4 px-4 text-center align-middle">
+                    What It Does
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Artificial Ingredients
+                  <th className="py-4 px-4 text-center align-middle">
+                    Testosterone Impact
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Side Effects
+                  <th className="py-4 px-4 text-center align-middle">
+                    The Catch
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Cost Per Serving
+                  <th className="py-4 px-4 text-center align-middle">
+                    Cost Per Month
                   </th>
-                  <th className="py-3 px-3 font-semibold text-center align-middle border border-[#EF9F29]">
-                    Taste
+                  <th className="py-4 px-4 text-center align-middle">
+                    Reality
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {comparisonRows.map((row, index) => {
                   const rowClasses = `${
-                    row.isHighlight ? "bg-[#EF9F29]/15" : "bg-white"
+                    row.isHighlight
+                      ? "bg-[#C49A43]/10 hover:bg-[#C49A43]/15 border-l-4 border-l-[#C49A43]"
+                      : "bg-white hover:bg-gray-50"
                   } ${
                     index !== comparisonRows.length - 1
-                      ? "border-b border-[#EF9F29]"
+                      ? "border-b border-gray-200"
                       : ""
-                  }`;
+                  } transition-colors duration-200`;
+                  const brandClasses = row.isHighlight
+                    ? "font-bold text-[#C49A43]"
+                    : "font-semibold text-gray-800";
                   const valueClasses = row.isHighlight
-                    ? "text-[#125642]"
-                    : "text-[#125642]";
+                    ? "text-[#C49A43] font-semibold"
+                    : "text-gray-700 font-normal";
 
                   return (
                     <tr
                       key={row.brand}
                       className={`${rowClasses} text-center align-middle`}
                     >
-                      <td className="py-3 px-3 font-semibold text-[#125642] text-center align-middle">
+                      <td
+                        className={`py-4 px-4 text-center align-middle ${brandClasses}`}
+                      >
                         {row.brand}
                       </td>
                       <td
-                        className={`py-3 px-3 font-semibold ${valueClasses} text-center align-middle`}
+                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
                       >
                         {row.sodium}
                       </td>
                       <td
-                        className={`py-3 px-3 font-semibold ${valueClasses} text-center align-middle`}
+                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
                       >
                         {row.sugar}
                       </td>
                       <td
-                        className={`py-3 px-3 font-semibold ${valueClasses} text-center align-middle`}
+                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
                       >
                         {row.calories}
                       </td>
                       <td
-                        className={`py-3 px-3 font-semibold ${valueClasses} text-center align-middle`}
+                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
                       >
                         {row.cost}
                       </td>
                       <td
-                        className={`py-3 px-3 font-semibold ${valueClasses} text-center align-middle`}
+                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
                       >
                         {row.flavor}
                       </td>
@@ -276,49 +379,61 @@ export const InformationSection = () => {
 
         {/* Main Content Sections */}
         <div className="">
-          {sections.map((section, index) => (
-            <Card
-              key={section.id}
-              className="border-none shadow-none bg-transparent animate-fade-in"
-              style={
-                {
-                  "--animation-delay": `${600 + index * 200}ms`,
-                } as React.CSSProperties
-              }
-            >
-              <CardContent className="p-0">
-                <div className="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-8 items-center">
-                  {/* Image */}
-                  <div className="w-full order-1">
-                    <div
-                      className="w-full h-64 md:min-h-80 rounded-xl bg-cover bg-center"
-                      style={{
-                        backgroundImage: `url(${section.image})`,
-                        backgroundSize:
-                          section.objectFit === "contain" ? "contain" : "cover",
-                        backgroundRepeat: "no-repeat",
-                        backgroundPosition: section.objectPosition,
-                      }}
-                    />
-                  </div>
+          {sections.map((section, index) => {
+            const isEven = index % 2 === 0;
+            const imageOrderClass = isEven ? "md:order-1" : "md:order-2";
+            const contentOrderClass = isEven ? "md:order-2" : "md:order-1";
 
-                  {/* Content */}
-                  <div className="w-full order-2 space-y-3 md:space-y-4 px-4 md:px-0">
-                    <h2 className="[font-family:'Inter',Helvetica] font-bold text-[#639D3D] text-xl md:text-2xl lg:text-3xl leading-tight">
-                      {section.title}
-                    </h2>
+            return (
+              <Card
+                key={section.id}
+                className="border-none shadow-none bg-transparent animate-fade-in"
+                style={
+                  {
+                    "--animation-delay": `${600 + index * 200}ms`,
+                  } as React.CSSProperties
+                }
+              >
+                <CardContent className="p-0">
+                  <div className="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-8 items-center">
+                    {/* Image */}
+                    <div className={`w-full order-1 ${imageOrderClass}`}>
+                      <img
+                        src={section.image}
+                        alt={section.title}
+                        loading="lazy"
+                        className={`w-full h-64 md:min-h-80 lg:h-[500px] rounded-xl ${
+                          section.objectFit === "contain"
+                            ? "object-contain"
+                            : "object-cover"
+                        }`}
+                        style={{
+                          objectFit: section.objectFit,
+                          objectPosition: section.objectPosition,
+                        }}
+                      />
+                    </div>
 
+                    {/* Content */}
                     <div
-                      className="[font-family:'Inter',Helvetica] text-[#125642] text-sm md:text-base leading-relaxed space-y-3 md:space-y-4 [&_strong]:font-bold"
-                      dangerouslySetInnerHTML={{
-                        __html: section.descriptionHtml,
-                      }}
-                    />
+                      className={`w-full order-2 space-y-3 md:space-y-4 px-4 md:px-0 ${contentOrderClass}`}
+                    >
+                      <h2 className="font-bold text-[#C49A43] text-xl md:text-2xl lg:text-3xl leading-tight">
+                        {section.title}
+                      </h2>
+
+                      <div
+                        className="text-[#272727] text-sm md:text-base leading-relaxed space-y-3 md:space-y-4 [&_strong]:font-bold"
+                        dangerouslySetInnerHTML={{
+                          __html: section.descriptionHtml,
+                        }}
+                      />
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </article>

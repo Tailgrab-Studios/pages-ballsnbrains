@@ -55,9 +55,9 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
         <div className="flex flex-col lg:pr-[36px] lg:pb-[25px] mb-4 lg:mb-0 sm:min-w-[220px] sm:max-w-[220px]">
           <div className="flex items-start lg:justify-start mb-3 gap-3">
             {/* Avatar */}
-            <div className="flex items-center border border-[#00000014] rounded-[23px] p-[3px]">
-              <div className="flex items-center justify-center bg-[#125642]/20 rounded-[19px] w-[38px] h-[38px]">
-                <span className="text-black font-arial text-[14px] font-bold">
+            <div className="flex items-center border border-gray-300 rounded-[23px] p-[3px]">
+              <div className="flex items-center justify-center bg-[#C49A43]/20 rounded-[19px] w-[38px] h-[38px]">
+                <span className="text-gray-800 font-arial text-[14px] font-bold">
                   {avatar}
                 </span>
               </div>
@@ -66,7 +66,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
             {/* Name and Verified */}
             <div className="relative">
               <div className="mb-1">
-                <span className="text-[#125642] font-inter text-[15px] leading-[19px] font-bold">
+                <span className="text-gray-800 font-inter text-[15px] leading-[19px] font-bold">
                   {name}
                 </span>
               </div>
@@ -76,8 +76,8 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
                   alt="verified"
                   className="w-[14px] h-[14px] mr-1"
                 />
-                <span className="text-[#125642] font-inter text-[13px] leading-[14px]">
-                  Verified buyer
+                <span className="text-gray-600 font-inter text-[13px] leading-[14px]">
+                  {timeAgo}
                 </span>
               </div>
             </div>
@@ -85,19 +85,19 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
 
           {/* User Details */}
           {gender && (
-            <p className="text-[#125642] font-inter text-[13px] leading-[21px] mb-[11px]">
+            <p className="text-gray-700 font-inter text-[13px] leading-[21px] mb-[11px]">
               <span className="font-bold">Gender:</span>
               <span>&nbsp;{gender}</span>
             </p>
           )}
           {ageRange && (
-            <p className="text-[#125642] font-inter text-[13px] leading-[21px] mb-[11px]">
+            <p className="text-gray-700 font-inter text-[13px] leading-[21px] mb-[11px]">
               <span className="font-bold">Age Range:</span>
               <span>&nbsp;{ageRange}</span>
             </p>
           )}
           {benefitStandouts && (
-            <p className="text-[#125642] font-inter text-[13px] leading-[21px] mb-[15px]">
+            <p className="text-gray-700 font-inter text-[13px] leading-[21px] mb-[15px]">
               <span className="font-bold">Benefit Standouts:</span>
               <span>&nbsp;{benefitStandouts}</span>
             </p>
@@ -111,23 +111,23 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
             <div className="flex items-center gap-1 mb-2 lg:mb-0">
               {renderStars(rating)}
             </div>
-            <span className="text-[#125642] font-inter text-[13px] leading-[21px] opacity-80 lg:ml-4">
+            <span className="text-gray-600 font-inter text-[13px] leading-[21px] opacity-80 lg:ml-4">
               {timeAgo}
             </span>
           </div>
 
           {/* Review Title */}
-          <h3 className="text-[#125642] font-inter text-[18px] font-bold leading-[27px] mb-3">
+          <h3 className="text-gray-800 font-inter text-[18px] font-bold leading-[27px] mb-3">
             {title}
           </h3>
 
           {/* Review Text */}
-          <p className="text-[#125642] font-inter text-[15px] leading-[24px] mb-6">
+          <p className="text-gray-700 font-inter text-[15px] leading-[24px] mb-6">
             {review}
           </p>
 
           {productReview && (
-            <p className="text-[#125642] font-inter text-[13px] leading-[21px] mb-7">
+            <p className="text-gray-600 font-inter text-[13px] leading-[21px] mb-7">
               {productReview}
             </p>
           )}
@@ -145,7 +145,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
                     />
                   </div>
                 )}
-                <span className="text-[#125642] font-inter text-[13px] leading-[14px]">
+                <span className="text-gray-700 font-inter text-[13px] leading-[14px] font-semibold">
                   Would recommend
                 </span>
               </div>
@@ -153,19 +153,19 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
 
             {/* Helpful Actions */}
             <div className="flex items-center">
-              <span className="text-[#125642] font-inter text-[13px] leading-[14px] mr-2 hidden sm:flex">
+              <span className="text-gray-600 font-inter text-[13px] leading-[14px] mr-2 hidden sm:flex">
                 Helpful
               </span>
               <img
                 src={thumbsUpIcon}
                 alt="thumbs up"
-                className="w-[14px] h-[14px] mr-2"
+                className="w-[14px] h-[14px] mr-2 opacity-50"
               />
-              <div className="w-[1px] h-[14px] bg-[#00000014] mr-2"></div>
+              <div className="w-[1px] h-[14px] bg-gray-300 mr-2"></div>
               <img
                 src={thumbsDownIcon}
                 alt="thumbs down"
-                className="w-[14px] h-[14px]"
+                className="w-[14px] h-[14px] opacity-50"
               />
             </div>
           </div>
@@ -178,47 +178,64 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
 const ReviewsSection: React.FC = () => {
   const reviews: ReviewCardProps[] = [
     {
-      avatar: "SM",
-      name: "Sarah M",
-      gender: "Female",
-      ageRange: "55+",
+      avatar: "MR",
+      name: "Mike R., 42",
       rating: 5,
-      title: "The flavor is amazing...",
+      title: "380 → 625 in 8 weeks",
       review:
-        "The flavor is amazing and I feel so much more in control around food!",
-      timeAgo: "13 hours ago",
+        "Doctor said 380 was 'normal.' After 8 weeks: 625 ng/dL. She asked if I started TRT. I said no, optimized naturally. Energy back, lifts up, sex life restored.",
+      timeAgo: "Verified buyer",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
     {
-      avatar: "JK",
-      name: "Jennifer K",
-      gender: "Female",
-      ageRange: "45+",
+      avatar: "DK",
+      name: "David K., 38",
       rating: 5,
-      title: "Finally works!",
+      title: "420 → 710. Avoided TRT.",
       review:
-        "Finally something that actually works for my cravings. Down 12 lbs!",
-      timeAgo: "17 hours ago",
+        "Had TRT prescription ready. Tried this for 12 weeks. Testosterone: 420 to 710. Feel like I'm 25. Saved $400/month, kept natural production.",
+      timeAgo: "Verified buyer",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
     {
-      avatar: "ML",
-      name: "Maria L",
-      gender: "Female",
-      ageRange: "50+",
+      avatar: "JM",
+      name: "Jason M., 45",
       rating: 5,
-      title: "Life-changing energy",
-      review: "No more afternoon crashes. Steady energy all day long!",
-      timeAgo: "24 hours ago",
+      title: "365 → 580 in 8 weeks",
+      review:
+        "Told I'm 'borderline low' but didn't qualify for TRT. After 8 weeks: 365 to 580. I FEEL the difference. Better in gym, bed, work.",
+      timeAgo: "Verified buyer",
+      wouldRecommend: true,
+      recommendIcon: recommendIcon1,
+    },
+    {
+      avatar: "CL",
+      name: "Chris L., 38",
+      rating: 5,
+      title: "Morning wood Week 3",
+      review:
+        "Sex life destroyed. After 3 weeks, morning wood returned. By Week 6, wife couldn't believe it. Feel like I'm in my twenties. Saved my marriage.",
+      timeAgo: "Verified buyer",
+      wouldRecommend: true,
+      recommendIcon: recommendIcon1,
+    },
+    {
+      avatar: "BM",
+      name: "Brandon M., 43",
+      rating: 5,
+      title: "410 → 680. PRs at 43.",
+      review:
+        "Labs don't lie: 410 to 680 in 10 weeks. Setting gym PRs at 43. Deadlift 385 to 425.",
+      timeAgo: "Verified buyer",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
   ];
 
   return (
-    <section className="bg-[#FFBF19]/5 flex items-center py-8 lg:py-0 w-full">
+    <section className="bg-white py-8 lg:py-12 w-full">
       <div className="max-w-[1100px] mx-auto flex flex-col flex-grow items-center px-[20px] w-full">
         {reviews.map((review, index) => (
           <React.Fragment key={index}>
@@ -226,7 +243,7 @@ const ReviewsSection: React.FC = () => {
               <ReviewCard {...review} />
             </div>
             {index < reviews.length - 1 && (
-              <div className="w-full max-w-[1100px] h-[1px] bg-[#00000014] my-8"></div>
+              <div className="w-full max-w-[1100px] h-[1px] bg-gray-200 my-4"></div>
             )}
           </React.Fragment>
         ))}
