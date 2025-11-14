@@ -1,7 +1,29 @@
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import { useState, useEffect, useRef } from "react";
 import { FaStar, FaCheckCircle, FaShoppingCart, FaLock } from "react-icons/fa";
 import ProductCountdownTimer from "./ProductCountdownTimer";
+
+interface ProductCardProps {
+  tagText: string;
+  title: string;
+  supply: string;
+  pricePerBottle: string;
+  subscriptionPricePerBottle?: string;
+  subscriptionDiscount?: string;
+  oldTotal: string;
+  newTotal: string;
+  subscriptionTotal?: string;
+  shippingInfo: string;
+  shippingInfoSubscribe?: string;
+  imageUrl: string;
+  checkoutUrl: string;
+  subscriptionCheckoutUrl?: string;
+  isFeatured: boolean;
+  buttonText: string;
+  priceTopSymbol?: string;
+  valueProps?: string[];
+  subscriptionValueProps?: string[];
+  bundlesAvailable?: number;
+}
 
 const ProductCard = ({
   tagText,
@@ -20,15 +42,15 @@ const ProductCard = ({
   subscriptionCheckoutUrl,
   isFeatured,
   buttonText,
-  priceTopSymbol,
-  valueProps,
-  subscriptionValueProps,
+  priceTopSymbol = "$",
+  valueProps = [],
+  subscriptionValueProps = [],
   bundlesAvailable,
-}) => {
+}: ProductCardProps) => {
   // Estado para controlar se a assinatura está selecionada (pré-selecionada por padrão)
   const [isSubscription, setIsSubscription] = useState(true);
   const [displayBundles, setDisplayBundles] = useState(bundlesAvailable);
-  const cardRef = useRef(null);
+  const cardRef = useRef<HTMLAnchorElement>(null);
   const hasAnimatedRef = useRef(false);
 
   // Effect para reduzir bundlesAvailable para 7 quando o elemento entra na viewport
@@ -48,7 +70,9 @@ const ProductCard = ({
             setDisplayBundles(7);
           }, 2000);
 
-          observer.unobserve(currentCard);
+          if (currentCard) {
+            observer.unobserve(currentCard);
+          }
         }
       },
       { threshold: 0.5 }
@@ -76,7 +100,7 @@ const ProductCard = ({
 
   const dynamicCheckoutUrl = paramsString
     ? `${activeCheckoutUrl}${
-        activeCheckoutUrl.includes("?") ? "&" : "?"
+        activeCheckoutUrl?.includes("?") ? "&" : "?"
       }${paramsString}`
     : activeCheckoutUrl;
 
@@ -98,6 +122,7 @@ const ProductCard = ({
         href={dynamicCheckoutUrl}
         target="_blank"
         rel="noopener noreferrer"
+        id="buy"
       >
         <div className="p-1 bg-white rounded-xl text-ink-700">
           {/* Badge */}
@@ -396,41 +421,6 @@ const ProductCard = ({
       </div>
     </a>
   );
-};
-
-ProductCard.propTypes = {
-  tagText: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  supply: PropTypes.string.isRequired,
-  pricePerBottle: PropTypes.string.isRequired,
-  subscriptionPricePerBottle: PropTypes.string,
-  subscriptionDiscount: PropTypes.string,
-  oldTotal: PropTypes.string.isRequired,
-  newTotal: PropTypes.string.isRequired,
-  subscriptionTotal: PropTypes.string,
-  shippingInfo: PropTypes.string.isRequired,
-  shippingInfoSubscribe: PropTypes.string,
-  imageUrl: PropTypes.string.isRequired,
-  checkoutUrl: PropTypes.string.isRequired,
-  subscriptionCheckoutUrl: PropTypes.string,
-  isFeatured: PropTypes.bool.isRequired,
-  buttonText: PropTypes.string.isRequired,
-  priceTopSymbol: PropTypes.string,
-  valueProps: PropTypes.arrayOf(PropTypes.string),
-  subscriptionValueProps: PropTypes.arrayOf(PropTypes.string),
-  bundlesAvailable: PropTypes.number,
-};
-
-ProductCard.defaultProps = {
-  priceTopSymbol: "$",
-  valueProps: [],
-  subscriptionValueProps: [],
-  subscriptionPricePerBottle: null,
-  subscriptionDiscount: null,
-  subscriptionTotal: null,
-  subscriptionCheckoutUrl: null,
-  shippingInfoSubscribe: null,
-  bundlesAvailable: null,
 };
 
 export default ProductCard;

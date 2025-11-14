@@ -1,5 +1,10 @@
 import React from "react";
-import PropTypes from "prop-types";
+
+interface ProductCountdownTimerProps {
+  durationSeconds?: number;
+  cardId?: string;
+  onComplete?: () => void;
+}
 
 /**
  * ProductCountdownTimer - Countdown exclusivo para ProductCard
@@ -20,7 +25,7 @@ const ProductCountdownTimer = ({
   durationSeconds = 15 * 60,
   cardId = "default",
   onComplete,
-}) => {
+}: ProductCountdownTimerProps) => {
   const [timeLeft, setTimeLeft] = React.useState(0);
   const storageKey = `product_countdown_${cardId}`;
 
@@ -93,25 +98,13 @@ const ProductCountdownTimer = ({
   const minutes = Math.floor((timeLeft % 3600) / 60);
   const seconds = timeLeft % 60;
 
-  const pad = (num) => String(num).padStart(2, "0");
+  const pad = (num: number): string => String(num).padStart(2, "0");
 
   return (
     <span className="font-mono font-black tracking-tight">
       {pad(hours)}:{pad(minutes)}:{pad(seconds)}
     </span>
   );
-};
-
-ProductCountdownTimer.propTypes = {
-  durationSeconds: PropTypes.number,
-  cardId: PropTypes.string,
-  onComplete: PropTypes.func,
-};
-
-ProductCountdownTimer.defaultProps = {
-  durationSeconds: 15 * 60,
-  cardId: "default",
-  onComplete: null,
 };
 
 export default ProductCountdownTimer;

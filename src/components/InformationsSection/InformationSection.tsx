@@ -402,11 +402,12 @@ export const InformationSection = () => {
                         src={section.image}
                         alt={section.title}
                         loading="lazy"
-                        className={`w-full h-64 md:min-h-80 lg:h-[500px] rounded-xl ${
+                        /* className={`w-full h-64 md:min-h-80 lg:h-[500px] rounded-xl ${
                           section.objectFit === "contain"
                             ? "object-contain"
                             : "object-cover"
-                        }`}
+                        }`} */
+                        className={`w-full h-64 md:min-h-80 lg:h-[500px] rounded-xl`}
                         style={{
                           objectFit: section.objectFit,
                           objectPosition: section.objectPosition,
