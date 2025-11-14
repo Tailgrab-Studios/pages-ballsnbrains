@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import poteImage from "@/assets/images/bottle/balls-bottle.webp";
+import poteImage from "@/assets/images/bottle/1bottle-balls.png";
 
 export const HighlightSection = () => {
   return (
@@ -21,34 +21,31 @@ export const HighlightSection = () => {
               <div className="w-full flex flex-col items-center text-center animate-fade-in [--animation-delay:400ms]">
                 <div className="animate-fade-in [--animation-delay:200ms]">
                   <p className="font-bold text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px] mb-2">
-                    Special Gifts With Your Subscription
+                    Special Offer with Your Subscription
                   </p>
                 </div>
 
                 <div className="animate-fade-in [--animation-delay:800ms] text-center">
                   <h2 className="text-xl md:text-2xl lg:text-3xl tracking-[0] leading-tight mb-4">
-                    <span className="font-bold text-[#C49A43]">
-                      SPECIAL OFFER
-                      <br />
-                    </span>
+                    <span className="font-bold text-[#C49A43]"></span>
                     <span className="font-black text-[#C49A43]">
-                      🔥 38% OFF + EXCLUSIVE BONUSES 🔥
+                      20% OFF + EXCLUSIVE BONUSES
                     </span>
                   </h2>
                 </div>
 
-                {/* <div className="animate-fade-in [--animation-delay:1000ms] text-center">
-                  <p className="font-normal text-[#125642] text-sm md:text-base tracking-[0] leading-[19.2px] mb-6">
-                    This limited-time deal is in high demand and stock keeps
-                    selling out.
+                <div className="animate-fade-in [--animation-delay:1000ms] text-center">
+                  <p className="font-normal text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px] mb-6">
+                    <strong>⚠️ WARNING:</strong> This offer is for a limited
+                    time. Premium ingredient supply is critically low.
                   </p>
-                </div> */}
+                </div>
 
                 <div className="animate-fade-in [--animation-delay:1200ms] w-full">
                   <a href="#buy">
                     <Button className="w-full hover:cursor-pointer bg-[#C49A43] hover:bg-[#b8862e] rounded-[46px] border-2 border-solid border-[#C49A43] px-8 py-6 transition-colors">
                       <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
-                        YES! RESCUE MY TESTOSTERONE NOW
+                        YES! Subscribe NOW and Get 20% OFF
                       </span>
                     </Button>
                   </a>
@@ -57,10 +54,10 @@ export const HighlightSection = () => {
                 <div className="animate-fade-in [--animation-delay:1400ms] text-center w-full">
                   <p className="font-normal text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px] mt-4">
                     <span className="font-bold text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px]">
-                      Sell Out Risk:{" "}
+                      ⚠️ Risk of Sellout:{" "}
                     </span>
                     <span className="font-normal text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px]">
-                      FREE Shipping
+                      EXTREMELY HIGH | FREE SHIPPING (with Subscription)
                     </span>
                   </p>
                 </div>

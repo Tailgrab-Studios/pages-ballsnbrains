@@ -32,12 +32,12 @@ export const productsData = [
     tagText: "BEST VALUE – Limited Offer!",
     title: "BUY 3 GET 1 BOTTLE",
     supply: "120 DAY SUPPLY",
-    pricePerBottle: "49",
-    subscriptionPricePerBottle: "37", // 20% discount
+    pricePerBottle: "59",
+    subscriptionPricePerBottle: "47", // 20% discount
     subscriptionDiscount: "20%",
-    oldTotal: "$396",
-    newTotal: "$196",
-    subscriptionTotal: "$148",
+    oldTotal: "$237",
+    newTotal: "$177",
+    subscriptionTotal: "$141",
     shippingInfo: "+ FREE SHIPPING",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: ThreeBottles,
@@ -49,7 +49,7 @@ export const productsData = [
     savings: "$150",
     valueProps: [
       "60-Days Money Back Guarantee",
-      "You Save $150!",
+      "You Save $60",
       "Free Shipping",
     ],
     subscriptionValueProps: [
@@ -65,11 +65,11 @@ export const productsData = [
     title: "1 BOTTLE",
     supply: "30 DAY SUPPLY",
     pricePerBottle: "79",
-    subscriptionPricePerBottle: "60", // 15% discount
+    subscriptionPricePerBottle: "63", // 15% discount
     subscriptionDiscount: "20%",
-    oldTotal: "$99",
+    oldTotal: "$79",
     newTotal: "$79",
-    subscriptionTotal: "$60",
+    subscriptionTotal: "$63",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: OneBottle,
@@ -81,6 +81,7 @@ export const productsData = [
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
       "Auto-Delivery Every 30 Days",
+      "Free Shipping",
       "365-Days Money Back Guarantee",
       "Cancel Anytime",
     ],
@@ -90,12 +91,12 @@ export const productsData = [
     tagText: "Most Popular",
     title: "2 BOTTLES",
     supply: "60 DAY SUPPLY",
-    pricePerBottle: "59",
-    subscriptionPricePerBottle: "59", // 17% discount
+    pricePerBottle: "69",
+    subscriptionPricePerBottle: "55", // 17% discount
     subscriptionDiscount: "20%",
-    oldTotal: "$198",
-    newTotal: "$118",
-    subscriptionTotal: "$118",
+    oldTotal: "$158",
+    newTotal: "$138",
+    subscriptionTotal: "$110",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: TwoBottles,
@@ -107,6 +108,7 @@ export const productsData = [
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
       "Auto-Delivery Every 60 days",
+      "Free Shipping",
       "365-Days Money Back Guarantee",
       "Cancel Anytime",
     ],
