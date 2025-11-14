@@ -144,7 +144,7 @@ const DailyRitualSection: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-10 sm:mb-12 lg:mb-16">
           <h2 className="text-[#C49A43] text-2xl sm:text-3xl lg:text-[33px] font-bold leading-tight max-w-[592px] mx-auto">
-            Simple Morning Ritual <br></br>(Replaces Coffee)
+            Simple Morning Drink <br></br>(Replaces Coffee)
           </h2>
         </div>
 

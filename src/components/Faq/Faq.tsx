@@ -56,7 +56,7 @@ const faqData: FaqItem[] = [
     question:
       "What's the difference between Bom Dia GLP-1 and other appetite control supplements on the market?",
     answer:
-      "Bom Dia GLP-1 was formulated to fill a gap that synthetic appetite suppressants and generic fiber supplements could not address. We focus 100% on activating your body's natural GLP-1 production using authentic Brazilian superfoods. This morning ritual includes exactly what your gut good bacteria need to produce natural satiety hormones without any synthetic stimulants, fillers, or artificial ingredients.",
+      "Bom Dia GLP-1 was formulated to fill a gap that synthetic appetite suppressants and generic fiber supplements could not address. We focus 100% on activating your body's natural GLP-1 production using authentic Brazilian superfoods. This morning drink includes exactly what your gut good bacteria need to produce natural satiety hormones without any synthetic stimulants, fillers, or artificial ingredients.",
   },
   {
     id: "faq-9",

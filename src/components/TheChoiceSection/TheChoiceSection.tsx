@@ -39,11 +39,11 @@ const pathCards: PathCard[] = [
     pathLabel: "PATH 2",
     headline: "Natural Optimization",
     tagline: "Natural Rescue",
-    priceLabel: "$49.99/month",
+    priceLabel: "$47/month",
     bullets: [
       "One morning scoop",
       "Supports natural function",
-      "60-day guarantee",
+      "365-day guarantee",
       "Try BEFORE pharmaceutical intervention",
     ],
     icon: CheckCircle,
