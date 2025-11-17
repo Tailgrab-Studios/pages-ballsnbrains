@@ -249,11 +249,7 @@ const ProductCard = ({
           </div>
           {!isSubscription ? (
             <div className="mt-4 text-center text-sm text-ink-600">
-              Total:{" "}
-              <span className="line-through decoration-primary-600/60">
-                {oldTotal}
-              </span>{" "}
-              <b className="text-[#C49A43]">{displayTotal}</b>
+              Total: <b className="text-[#C49A43]">{displayTotal}</b>
             </div>
           ) : (
             <div className="mt-4 text-center text-sm text-ink-600">
@@ -395,11 +391,7 @@ const ProductCard = ({
 
       {!isSubscription ? (
         <div className="mt-3 text-center text-xs text-gray-600">
-          Total:{" "}
-          <span className="line-through decoration-gray-400/60">
-            {oldTotal}
-          </span>{" "}
-          <b className="text-gray-800">{displayTotal}</b>
+          Total: <b className="text-gray-800">{displayTotal}</b>
         </div>
       ) : (
         <div className="mt-3 text-center text-xs text-gray-600">

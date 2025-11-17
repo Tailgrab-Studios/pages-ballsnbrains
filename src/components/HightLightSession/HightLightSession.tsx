@@ -21,7 +21,7 @@ export const HighlightSection = () => {
               <div className="w-full flex flex-col items-center text-center animate-fade-in [--animation-delay:400ms]">
                 <div className="animate-fade-in [--animation-delay:200ms]">
                   <p className="font-bold text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px] mb-2">
-                    Special Offer with Your Subscription
+                    Special BLACK FRIDAY Offer With Your First Order
                   </p>
                 </div>
 
@@ -29,7 +29,7 @@ export const HighlightSection = () => {
                   <h2 className="text-xl md:text-2xl lg:text-3xl tracking-[0] leading-tight mb-4">
                     <span className="font-bold text-[#C49A43]"></span>
                     <span className="font-black text-[#C49A43]">
-                      20% OFF + EXCLUSIVE BONUSES
+                      UP TO 34% OFF
                     </span>
                   </h2>
                 </div>
@@ -45,7 +45,7 @@ export const HighlightSection = () => {
                   <a href="#buy">
                     <Button className="w-full hover:cursor-pointer bg-[#C49A43] hover:bg-[#b8862e] rounded-[46px] border-2 border-solid border-[#C49A43] px-8 py-6 transition-colors">
                       <span className="font-bold text-white text-sm md:text-base text-center tracking-[0] whitespace-nowrap">
-                        YES! Subscribe NOW and Get 20% OFF
+                        YES! Subscribe NOW and Get UP TO 34% OFF
                       </span>
                     </Button>
                   </a>

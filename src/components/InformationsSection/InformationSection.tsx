@@ -282,8 +282,7 @@ export const InformationSection = () => {
             you hit 300. TRT costs $300-500/month and creates lifelong
             dependency. Balls and Brains is the ONLY natural system that
             addresses the root cause: cortisol suppression of your HPG axis. In
-            8 weeks: boost testosterone 15-46% naturally.” to permanently break
-            free from cravings and burn up to 20 pounds.{" "}
+            8 weeks: boost testosterone 15-46% naturally.”{" "}
             <span className="font-bold">
               Stop accepting decline. Rescue your testosterone.
             </span>

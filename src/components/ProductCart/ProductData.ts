@@ -1,6 +1,6 @@
 import OneBottle from "../../assets/images/bottle/1bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
 import TwoBottles from "../../assets/images/bottle/2bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import ThreeBottles from "../../assets/images/bottle/4bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import ThreeBottles from "../../assets/images/bottle/3bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
 
 /**
  * @typedef {Object} Product
@@ -30,14 +30,14 @@ export const productsData = [
   // 3 BOTTLES (FEATURED)
   {
     tagText: "BEST VALUE – Limited Offer!",
-    title: "BUY 3 GET 1 BOTTLE",
-    supply: "120 DAY SUPPLY",
+    title: "3 BOTTLES",
+    supply: "90 DAY SUPPLY",
     pricePerBottle: "59",
-    subscriptionPricePerBottle: "47", // 20% discount
-    subscriptionDiscount: "20%",
-    oldTotal: "$237",
-    newTotal: "$177",
-    subscriptionTotal: "$141",
+    subscriptionPricePerBottle: "39", // 20% discount
+    subscriptionDiscount: "34%",
+    oldTotal: "$59",
+    newTotal: "$59",
+    subscriptionTotal: "$39",
     shippingInfo: "+ FREE SHIPPING",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: ThreeBottles,
@@ -47,11 +47,7 @@ export const productsData = [
     buttonText: "ORDER NOW",
     priceTopSymbol: "$",
     savings: "$150",
-    valueProps: [
-      "60-Days Money Back Guarantee",
-      "You Save $60",
-      "Free Shipping",
-    ],
+    valueProps: ["60-Days Money Back Guarantee", "Free Shipping"],
     subscriptionValueProps: [
       "Auto-Delivery Every 90 Days",
       "Free Shipping",
@@ -64,12 +60,12 @@ export const productsData = [
     tagText: "Basic",
     title: "1 BOTTLE",
     supply: "30 DAY SUPPLY",
-    pricePerBottle: "79",
-    subscriptionPricePerBottle: "63", // 15% discount
-    subscriptionDiscount: "20%",
-    oldTotal: "$79",
-    newTotal: "$79",
-    subscriptionTotal: "$63",
+    pricePerBottle: "69",
+    subscriptionPricePerBottle: "49", // 15% discount
+    subscriptionDiscount: "29%",
+    oldTotal: "$69",
+    newTotal: "$69",
+    subscriptionTotal: "$49",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: OneBottle,
@@ -91,12 +87,12 @@ export const productsData = [
     tagText: "Most Popular",
     title: "2 BOTTLES",
     supply: "60 DAY SUPPLY",
-    pricePerBottle: "69",
-    subscriptionPricePerBottle: "55", // 17% discount
-    subscriptionDiscount: "20%",
-    oldTotal: "$158",
-    newTotal: "$138",
-    subscriptionTotal: "$110",
+    pricePerBottle: "64",
+    subscriptionPricePerBottle: "44", // 17% discount
+    subscriptionDiscount: "31%",
+    oldTotal: "$64",
+    newTotal: "$64",
+    subscriptionTotal: "$44",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: TwoBottles,
