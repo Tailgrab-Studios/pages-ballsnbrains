@@ -11,7 +11,7 @@ import image07 from "@/assets/images/advertorial/adv-7.webp?fit=inside&w=1080&h=
 import image08 from "@/assets/images/advertorial/adv-8.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image09 from "@/assets/images/advertorial/adv-9.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image10 from "@/assets/images/advertorial/adv-10.webp?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
-import author from "@/assets/images/advertorial/author.png";
+import author from "@/assets/images/advertorial/author.webp";
 
 export const InformationSection = () => {
   const sections = [
