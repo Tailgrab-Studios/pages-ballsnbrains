@@ -186,9 +186,9 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       avatar: "MR",
       name: "Mike R., 42",
       rating: 5,
-      title: "380 → 625 in 8 weeks",
+      title: "380 → 625 in 2 weeks",
       review:
-        "Doctor said 380 was 'normal.' After 8 weeks: 625 ng/dL. She asked if I started TRT. I said no, optimized naturally. Energy back, lifts up, sex life restored.",
+        "Doctor said 380 was 'normal.' After 2 weeks: 625 ng/dL. She asked if I started TRT. I said no, optimized naturally. Energy back, lifts up, sex life restored.",
       timeAgo: "2 weeks ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
@@ -199,7 +199,7 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       rating: 5,
       title: "420 → 710. Avoided TRT.",
       review:
-        "Had TRT prescription ready. Tried this for 12 weeks. Testosterone: 420 to 710. Feel like I'm 25. Saved $400/month, kept natural production.",
+        "Had TRT prescription ready. Tried this for 4 weeks. Testosterone: 420 to 710. Feel like I'm 25. Saved $400/month, kept natural production.",
       timeAgo: "3 weeks ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
@@ -208,7 +208,7 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       avatar: "JM",
       name: "Jason M., 45",
       rating: 5,
-      title: "365 → 580 in 8 weeks",
+      title: "365 → 580 in 3 weeks",
       review:
         "Told I'm 'borderline low' but didn't qualify for TRT. After 8 weeks: 365 to 580. I FEEL the difference. Better in gym, bed, work.",
       timeAgo: "1 month ago",
@@ -219,9 +219,9 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       avatar: "CL",
       name: "Chris L., 38",
       rating: 5,
-      title: "Morning wood Week 3",
+      title: "Morning wood Week 1",
       review:
-        "Sex life destroyed. After 3 weeks, morning wood returned. By Week 6, wife couldn't believe it. Feel like I'm in my twenties. Saved my marriage.",
+        "Sex life destroyed. After 1 weeks, morning wood returned. By Week 6, wife couldn't believe it. Feel like I'm in my twenties. Saved my marriage.",
       timeAgo: "1 month ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
@@ -232,7 +232,7 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
       rating: 5,
       title: "410 → 680. PRs at 43.",
       review:
-        "Labs don't lie: 410 to 680 in 10 weeks. Setting gym PRs at 43. Deadlift 385 to 425.",
+        "Labs don't lie: 410 to 680 in 3 weeks. Setting gym PRs at 43. Deadlift 385 to 425.",
       timeAgo: "2 months ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,

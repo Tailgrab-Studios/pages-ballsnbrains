@@ -202,7 +202,7 @@ export const InformationSection = () => {
       sodium: "Natural T-Optimization",
       sugar: "RAISES 15-46% in 8 weeks",
       calories: "None",
-      cost: "$49.99",
+      cost: "$39",
       flavor: "Sustainable",
       isHighlight: true,
     },
