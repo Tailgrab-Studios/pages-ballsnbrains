@@ -31,8 +31,8 @@ const LimitedInventoryAlert: React.FC = () => {
                 </p>
               </div>
               <h2 className="text-3xl font-bold leading-tight text-[#C49A43] sm:text-[34px]">
-                Premium ingredients are difficult to source. Quantities are
-                limited every month.
+                Premium ingredients difficult to source. Limited quantities
+                monthly.
               </h2>
               <p className="text-base leading-relaxed text-[#C5C5C5] sm:text-lg">
                 Sold out{" "}

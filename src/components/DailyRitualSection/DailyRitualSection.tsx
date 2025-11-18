@@ -53,16 +53,16 @@ const DailyRitualSection: React.FC = () => {
     },
     {
       stepNumber: 3,
-      title: "Watch testosterone rescue itself over 8-12 weeks",
+      title: "Watch testosterone rescue itself over 1-4 weeks",
     },
   ];
 
   const timelineMilestones: TimelineMilestone[] = [
-    { period: "Week 1", detail: "Energy without jitters" },
-    { period: "Week 3-4", detail: "Morning erections return" },
-    { period: "Week 6", detail: "Body composition changing" },
-    { period: "Week 8", detail: "Retest labs—expect 15-46% increase" },
-    { period: "Week 12", detail: "Full optimization" },
+    { period: "Day 1", detail: "Energy without jitters" },
+    { period: "Day 3-4", detail: "Morning erections return" },
+    { period: "Day 6", detail: "Body composition changing" },
+    { period: "Day 8", detail: "Retest labs—expect 15-46% increase" },
+    { period: "Day 12", detail: "Full optimization" },
   ];
 
   const TimelineMobile: React.FC = () => (

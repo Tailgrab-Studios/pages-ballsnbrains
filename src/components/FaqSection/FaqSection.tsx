@@ -67,7 +67,7 @@ const FaqSection: React.FC = () => {
     {
       question: "How fast will testosterone increase?",
       answer:
-        "<ul><li>Week 3-4: Early signs (morning erections)</li><li>Week 8: Measurable increase (15-46% higher)</li><li>Week 12: Full optimization sustained</li></ul>",
+        "<ul><li>Day 3-4: Early signs (morning erections)</li><li>Day 8: Measurable increase (15-46% higher)</li><li>Day 12: Full optimization sustained</li></ul>",
     },
     {
       question: "Should I try this before TRT?",
@@ -77,7 +77,7 @@ const FaqSection: React.FC = () => {
     {
       question: "What's your guarantee?",
       answer:
-        "60-day, 100% money-back. Get baseline labs. Try 8 weeks. Retest. If testosterone doesn't increase - full refund. Drink entire container.",
+        "365-day, 100% money-back. Get baseline labs. Try 4 weeks. Retest. If testosterone doesn't increase - full refund. Drink entire container.",
     },
   ];
 

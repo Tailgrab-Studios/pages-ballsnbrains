@@ -80,13 +80,13 @@ const HydrationBenefitsSection: React.FC = () => {
               Experience What Optimal Testosterone Feels Like
             </h2>
 
-            <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 text-center sm:text-start">
+            {/* <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 text-center sm:text-start">
               Most men walk around feeling like they're constantly at war with
               their own body, without realizing it's a battle they can
               absolutely win. If you're dealing with constant fatigue, afternoon
               energy slumps, or feeling out of control— here's what will change
               when you finally optimize testosterone:
-            </p>
+            </p> */}
 
             {/* Expert Testimonial */}
             <div className="bg-gray-50 border-2 border-[#C49A43] rounded-xl p-4 sm:p-6 flex items-center gap-4 flex-col sm:flex-row">

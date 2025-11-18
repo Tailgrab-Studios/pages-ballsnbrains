@@ -40,17 +40,17 @@ const levels: LevelDetails[] = [
 ];
 
 const timelineMilestones: TimelineMilestone[] = [
-  { period: "Week 1-2", detail: "⚡ Cortisol stabilizing" },
+  { period: "Day 1-2", detail: "⚡ Cortisol stabilizing" },
   {
-    period: "Week 3-4",
+    period: "Day 3-4",
     detail: "🌅 Morning erections returning",
   },
   {
-    period: "Week 6-8",
+    period: "Day 6-8",
     detail: "📈 Testosterone measurably increased",
   },
   {
-    period: "Week 8-12",
+    period: "Day 7-14",
     detail: "🚀 Full optimization",
   },
 ];

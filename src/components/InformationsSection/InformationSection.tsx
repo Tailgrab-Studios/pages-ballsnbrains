@@ -24,11 +24,11 @@ export const InformationSection = () => {
       descriptionHtml: `
         <p>You knew something was wrong. Exhausted, foggy, gaining weight despite working out. Zero sex drive.</p>
         <p>Your testosterone came back at 380 ng/dL. "That's within normal range," she said. "You're just getting older."</p>
-        <p><strong>The problem: Testosterone levels have been DROPPING for 40 years.</strong>So "normal" compares you to a population that's already hormonally broken.</p>
-        <p><strong>At 300-400 ng/dL (Doctor Says: "Normal"): </strong>Chronic fatigue, brain fog, stubborn belly fat, low libido, erectile dysfunction. You feel 60 when you're 38.</p>
-        <p><strong>At 600-900 ng/dL (Actually Optimal):</strong>All-day energy, sharp mental clarity, builds muscle easily, strong sex drive. You feel 25.</p>
-        <p>The difference between 380 and 680 isn't "a little better. <strong>It's a completely different quality of life.</strong></p>
-        <p><strong>Within 8-12 weeks: testosterone rises 15-46% naturally. No needles. No dependency.</strong></p>
+        <p><strong>The problem: Testosterone levels have been DROPPING for 40 years.</strong> So "normal" compares you to a population that's already hormonally broken.</p>
+        <p><strong>At 300-400 ng/dL (Doctor Says: "Normal"):</strong> Chronic fatigue, brain fog, stubborn belly fat, low libido, erectile dysfunction. You feel 60 when you're 38.</p>
+        <p><strong>At 600-900 ng/dL (Actually Optimal):</strong> All-day energy, sharp mental clarity, builds muscle easily, strong sex drive. You feel 25.</p>
+        <p>The difference between 380 and 680 isn't "a little better." <strong>It's a completely different quality of life.</strong></p>
+        <p><strong>Within 1-2 weeks: testosterone rises 15-46% naturally. No needles. No dependency.</strong></p>
       `,
     },
     {
@@ -40,12 +40,12 @@ export const InformationSection = () => {
       descriptionHtml: `
         <p>When you inject synthetic testosterone, your body says: "We're getting this externally" and <strong>shuts down natural production permanently.</strong></p>
         <p>Testes atrophy. Fertility tanks. You're dependent for life. <strong>TRT is a one-way door.</strong></p>
-        <p>Balls and Brains works differently: <strong>We rescue your HPG axis, not replace it.</strong></p>
-        <p><strong>Tongkat Ali LJ100® (300mg)</strong> amplifies the brain-to-testes signal</p>
-        <p><strong>Ashwagandha KSM-66® (300mg)</strong> removes the cortisol brake (27.9% reduction)</p>
-        <p><strong>Fadogia Agrestis (600mg)</strong> makes testes MORE sensitive to LH</p>
+        <p>Balls and Brains <a href="#" style="text-decoration:underline;">works</a> differently: <strong>We rescue your HPG axis, not replace it.</strong></p>
+        <p><strong>Tongkat Ali LJ100® (300mg)</strong> amplifies the brain-to-testes signal<br />
+        <strong>Ashwagandha KSM-66® (300mg)</strong> removes the cortisol brake (27.9% reduction)<br />
+        <strong>Fadogia Agrestis (600mg)</strong> makes testes MORE sensitive to LH</p>
         <p><strong>Your body does the work. We remove the blocks.</strong></p>
-        <p><strong>Week 8:</strong> Testosterone increased 15-46%, naturally and sustainably</p>
+        <p><strong>Week 1-2:</strong> Testosterone increased 15-46%, naturally and sustainably</p>
       `,
     },
     {
@@ -56,11 +56,11 @@ export const InformationSection = () => {
       title:
         "3. Your Coffee Habit Is Destroying Your Testosterone—Nobody Warned You",
       descriptionHtml: `
-        <p>Every cup spikes cortisol 20-30%. <strong>Cortisol and testosterone are on a biological seesaw</strong> —when one goes up, the other MUST come down.</p>
+        <p>Every cup spikes cortisol 20-30%. <strong>Cortisol and testosterone are on a biological seesaw</strong>—when one goes up, the other MUST come down.</p>
         <p>3-4 cups daily? <strong>You're suppressing testosterone 90% every morning.</strong></p>
-        <p><strong>The HPG Axis Connection:</strong> High cortisol → HPG axis blocked → Brain can't signal testes → No testosterone production</p>
-        <p>Balls and Brains delivers clean energy (100mg caffeine + L-Theanine + MCT Oil)—<strong>6-8 hours focus WITHOUT cortisol spike.</strong></p>
-        `,
+        <p><strong>The HPG Axis Connection:</strong><br />High cortisol → HPG axis blocked → Brain can't signal testes → No testosterone production</p>
+        <p>Balls and Brains delivers clean energy (100mg caffeine + L-Theanine + MCT Oil)—<strong>6–8 hours focus WITHOUT cortisol spike.</strong></p>
+      `,
     },
     {
       id: 4,
@@ -68,15 +68,15 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "center" as const,
       title:
-        "4. It Stops Testosterone-To-Estrogen Conversion (Why You Have Man Boobs)",
+        "4. Stops Testosterone-To-Estrogen Conversion (Why You Have Man Boobs)",
       descriptionHtml: `
         <p>At 380 ng/dL, your remaining testosterone is being converted to <strong>ESTROGEN</strong> by the aromatase enzyme.</p>
         <p>This causes: Man boobs, belly fat, soft physique, mood swings, further T-suppression.</p>
         <p><strong>You're in a feminization spiral.</strong></p>
         <p>Balls and Brains contains <strong>DIM and Chaga—aromatase inhibitors</strong> that block conversion.</p>
         <p><strong>You don't just raise testosterone. You KEEP it as testosterone.</strong></p>
-        <p><strong>Week 6-8:</strong> Man boobs flatten, love handles shrink</p>
-        <p><strong>Week 8-12:</strong> Muscle definition returns</p>
+        <p><strong>Week 2-3:</strong> Man boobs flatten, love handles shrink<br />
+        <strong>Week 3-4:</strong> Muscle definition returns</p>
       `,
     },
     {
@@ -87,12 +87,11 @@ export const InformationSection = () => {
       title:
         "5. Your Libido Returns To Age-25 Levels (First Sign T Is Rescued)",
       descriptionHtml: `
-        <p><strong>Week 3-4:</strong> Morning erections return. You haven't had consistent morning wood in YEARS.</p>
-        <p><strong>Week 6-8:</strong></p>
+        <p><strong>Week 1-2:</strong> Morning erections return. You haven't had consistent morning wood in YEARS:</p>
         <ul>
-        <li>- Sex drive fully restored</li>
-        <li>- Performance improved</li>
-        <li>- Confidence returned</li>
+        <li>Sex drive fully restored</li>
+        <li>Performance improved</li>
+        <li>Confidence returned</li>
         </ul>
         <p><strong>This isn't just about sex. It's about DRIVE—in life, work, gym, everywhere.</strong></p>
       `,
@@ -108,11 +107,11 @@ export const InformationSection = () => {
         <p>Your doctor measured "total testosterone." But much of that is bound to SHBG—<strong>your body can't use it.</strong></p>
         <p><strong>Free testosterone</strong> is what's available for muscle, fat burning, cognition, and libido.</p>
         <p>Tongkat Ali LJ100® does two things:</p>
-        <ul>
-        <li>1. <strong>Increases total testosterone 15-37%</strong></li>
-        <li>2. <strong>Reduces SHBG 20%</strong>—MORE free testosterone</li>
-        </ul>
-        <p><strong>Clinical studies: up to 46% increase in FREE testosterone in 12 weeks.</strong></p>
+        <ol>
+        <li><strong>Increases total testosterone 15-37%</strong></li>
+        <li><strong>Reduces SHBG 20%</strong>—MORE free testosterone</li>
+        </ol>
+        <p><strong>Clinical studies: up to 46% increase in FREE testosterone in 1-2 weeks.</strong></p>
       `,
     },
     {
@@ -125,12 +124,12 @@ export const InformationSection = () => {
         <p>Men told they're "too young for TRT" or "not low enough"—but feel terrible at 380 ng/dL.</p>
         <p><strong>The journey:</strong></p>
         <ul>
-        <li>Week 1-2: Energy improves, stress manageable</li>
-        <li>Week 3-4: Morning erections return</li>
-        <li>Week 6-8: Libido restored, workouts improving</li>
-        <li>Week 8-12: Labs confirm 15-46% increase</li>
+        <li>Day 1-2: Energy improves, stress manageable</li>
+        <li>Day 2-3: Morning erections return</li>
+        <li>Day 3-4: Libido restored, workouts improving</li>
+        <li>Day 7-14: Labs confirm 15-46% increase</li>
         </ul>
-        <p><strong>87% stay subscribed.</strong> Once you experience optimal testosterone,<strong>going back feels like defeat.</strong></p>
+        <p><strong>87% stay subscribed.</strong> Once you experience optimal testosterone, <strong>going back feels like defeat.</strong></p>
       `,
     },
     {
@@ -141,7 +140,6 @@ export const InformationSection = () => {
       title: "8. Clinical Doses—Not Underdosed Garbage You've Been Buying",
       descriptionHtml: `
         <p>Most supplements are severely underdosed. <strong>We use EXACT clinical doses:</strong></p>
-        <p><strong>The journey:</strong></p>
         <ul>
         <li><strong>Tongkat Ali LJ100® (300mg)</strong> — 15-46% T-increase</li>
         <li><strong>Fadogia Agrestis (600mg)</strong> — Enhanced testicular sensitivity</li>
@@ -181,20 +179,19 @@ export const InformationSection = () => {
       title:
         "10. You Have Three Choices — The Third One Saves You From Pharmaceutical Dependency",
       descriptionHtml: `
-        <p><strong>If you accept "normal":</strong></p>
-        <ul>
-        <li>Next month: Testosterone slightly lower. Energy worse.</li>
-        <li>Next year: T down 1-2%. More caffeine needed.</li>
-        <li>5 years: T down 5-10%. Doctor suggesting TRT.</li>
-        </ul>
+        <p><strong>If you accept "normal":</strong> Next month: Testosterone slightly lower. <a href="#" style="text-decoration:underline;">Energy worse</a>.<br />
+        Next year: T down 1-2%. More caffeine needed.<br />
+        5 years: T down 5-10%. Doctor suggesting TRT.</p>
 
         <p><strong>If you start TRT now:</strong> Permanent dependency. $300-500/month for life.</p>
-        <ul>
-        <li>Week 4: Cortisol down, stress improving</li>
-        <li>Week 8: Testosterone up 15-46%, body visibly changing</li>
-        <li>Week 12: You feel like you did at 25</li>
-        </ul>
-        <p>60 days risk-free. Drink the entire container. If you don't transform — full refund. The only way you lose is if you do nothing.</p>
+
+        <p><strong>Or make ONE swap:</strong><br />
+        Day 1-2: Energy without crashes<br />
+        Day 2-3: Cortisol down, stress improving<br />
+        Day 3-6: You feel like you did at 25<br />
+        Day 7-14: Testosterone up 15-46%, body visibly changing</p>
+
+        <p>365 days risk-free. Drink the entire container. If you don't transform — full refund. The only way you lose is if you do nothing.</p>
       `,
     },
   ];
@@ -251,7 +248,7 @@ export const InformationSection = () => {
           <h1 className="[font-family:'Inter',Helvetica] font-bold text-[#C49A43] text-2xl md:text-3xl lg:text-4xl leading-tight mb-4 md:mb-6">
             Your Doctor Says 380 Is "Normal" — But You Feel Like Absolute Shit.
             Here's Why They're Wrong (And How 10,000+ Men Escaped The TRT Trap
-            By Optimizing Naturally In 8 Weeks)
+            By Optimizing Naturally In 1-2 Weeks)
           </h1>
         </header>
 
@@ -282,7 +279,8 @@ export const InformationSection = () => {
             you hit 300. TRT costs $300-500/month and creates lifelong
             dependency. Balls and Brains is the ONLY natural system that
             addresses the root cause: cortisol suppression of your HPG axis. In
-            8 weeks: boost testosterone 15-46% naturally.”{" "}
+            less <span className="font-bold">than a month:</span> boost
+            testosterone 15-46% naturally.{" "}
             <span className="font-bold">
               Stop accepting decline. Rescue your testosterone.
             </span>

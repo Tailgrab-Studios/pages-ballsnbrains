@@ -10,10 +10,10 @@ const YourMoveSection: React.FC = () => {
           <div className="flex h-full flex-col gap-6 rounded-3xl p-8 text-start border border-[#C49A43] bg-[#C49A43]/5">
             <div className="flex flex-col gap-4">
               <h3 className="text-[28px] font-bold leading-tight text-[#C49A43] sm:text-[32px] lg:text-[34px]">
-                60-Day "Testosterone Rescue" Guarantee
+                365-Day "Testosterone Rescue" Guarantee
               </h3>
               <p className="text-base leading-relaxed text-[#272727] sm:text-lg">
-                Get baseline labs. Try 60 days. Retest. If testosterone doesn't
+                Get baseline labs. Try 30 days. Retest. If testosterone doesn't
                 increase measurably—full refund. No questions.
               </p>
             </div>
