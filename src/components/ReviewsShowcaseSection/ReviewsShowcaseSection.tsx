@@ -265,37 +265,45 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {[
                   {
-                    icon: "📊",
-                    text: "10,000+ men have transformed their hormones",
+                    percent: "10,000+",
+                    text: "men have transformed their hormones",
                   },
                   {
-                    icon: "🔬",
-                    text: "32% average testosterone increase in 3 weeks",
+                    percent: "32%",
+                    text: "average testosterone increase in 3 weeks",
                   },
                   {
-                    icon: "⚡",
-                    text: "94% report all-day energy without crashes",
+                    percent: "94%",
+                    text: "report all-day energy without crashes",
                   },
                   {
-                    icon: "❤️",
-                    text: "91% report improved relationship satisfaction",
+                    percent: "91%",
+                    text: "report improved relationship satisfaction",
                   },
                   {
-                    icon: "🔥",
-                    text: "89% say they'll NEVER return to regular coffee",
+                    percent: "89%",
+                    text: "say they'll NEVER return to regular coffee",
                   },
                   {
-                    icon: "💪",
-                    text: "87% report better gym performance and recovery",
+                    percent: "87%",
+                    text: "report better gym performance and recovery",
                   },
-                  { icon: "🧠", text: "92% report eliminated brain fog" },
-                  { icon: "😴", text: "85% report improved sleep quality" },
+                  {
+                    percent: "92%",
+                    text: "report eliminated brain fog",
+                  },
+                  {
+                    percent: "85%",
+                    text: "report improved sleep quality",
+                  },
                 ].map((stat, index) => (
                   <div
                     key={index}
                     className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 flex flex-col items-center text-center hover:bg-white/20 transition-all duration-300"
                   >
-                    <span className="text-3xl mb-3">{stat.icon}</span>
+                    <span className="text-3xl mb-3 font-bold text-[#C49A43]">
+                      {stat.percent}
+                    </span>
                     <p className="text-white text-sm font-medium leading-relaxed">
                       {stat.text}
                     </p>
