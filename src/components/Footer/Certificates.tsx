@@ -4,7 +4,7 @@
 
 const Certificates = () => {
   return (
-    <div className="flex justify-center gap-4 text-xs underline">
+    <div className="flex justify-center gap-4 text-xs underline text-gray-400">
       <a href="https://transparencyreport.google.com/safe-browsing/search?url=https:%2F%2Fhelloipanema.com%2F">
         🔒 Secure Checkout
       </a>

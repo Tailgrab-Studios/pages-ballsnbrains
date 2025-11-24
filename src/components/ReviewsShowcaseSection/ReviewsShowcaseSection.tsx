@@ -5,6 +5,8 @@ import thumbsUpIcon from "@/assets/images/icons/arrow-up.svg";
 import thumbsDownIcon from "@/assets/images/icons/arrow-down.svg";
 import recommendIcon1 from "@/assets/images/icons/hearth-comments.svg";
 
+import bgBalls from "@/assets/images/bg-balls.webp";
+
 interface StarRatingProps {
   rating: number;
   maxRating?: number;
@@ -183,57 +185,35 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
 }) => {
   const reviews: ReviewCardProps[] = [
     {
-      avatar: "MR",
-      name: "Mike R., 42",
+      avatar: "CB",
+      name: "Chris B., 39",
       rating: 5,
-      title: "380 → 625 in 2 weeks",
+      title: "Morning Wood Is Back—My Wife Is VERY Happy",
       review:
-        "Doctor said 380 was 'normal.' After 2 weeks: 625 ng/dL. She asked if I started TRT. I said no, optimized naturally. Energy back, lifts up, sex life restored.",
+        "I hadn't had morning wood in over a year. Thought it was just 'getting older.' Week 5 on Balls and Brains? Boom. Back. And my libido came roaring back with it. My wife noticed before I even said anything. This isn't just 'better energy.' This is full masculine restoration.",
       timeAgo: "2 weeks ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
     {
-      avatar: "DK",
-      name: "David K., 38",
+      avatar: "ML",
+      name: "Marcus L., 41",
       rating: 5,
-      title: "420 → 710. Avoided TRT.",
+      title: "I Stopped Making Excuses. My Marriage Is Saved.",
       review:
-        "Had TRT prescription ready. Tried this for 4 weeks. Testosterone: 420 to 710. Feel like I'm 25. Saved $400/month, kept natural production.",
+        "I was exhausted every night. Too tired for intimacy. Making excuses week after week. My wife was frustrated. I was guilty. This saved us. By Week 6, I had energy AND desire. We're connecting again. I can't believe a coffee swap fixed what I thought was permanent.",
       timeAgo: "3 weeks ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
     {
-      avatar: "JM",
-      name: "Jason M., 45",
+      avatar: "KH",
+      name: "Kevin H., 44",
       rating: 5,
-      title: "365 → 580 in 3 weeks",
+      title: "I'm Calm, Present, and My Wife Says I'm 'Back'",
       review:
-        "Told I'm 'borderline low' but didn't qualify for TRT. After 8 weeks: 365 to 580. I FEEL the difference. Better in gym, bed, work.",
+        "I was stressed, irritable, zero patience with my kids. This changed everything. I'm calmer. More focused. More present with my family. My wife said 'You're back—I missed you.' This is way more than libido. It's about being the man and father I'm supposed to be.",
       timeAgo: "1 month ago",
-      wouldRecommend: true,
-      recommendIcon: recommendIcon1,
-    },
-    {
-      avatar: "CL",
-      name: "Chris L., 38",
-      rating: 5,
-      title: "Morning wood Week 1",
-      review:
-        "Sex life destroyed. After 1 weeks, morning wood returned. By Week 6, wife couldn't believe it. Feel like I'm in my twenties. Saved my marriage.",
-      timeAgo: "1 month ago",
-      wouldRecommend: true,
-      recommendIcon: recommendIcon1,
-    },
-    {
-      avatar: "BM",
-      name: "Brandon M., 43",
-      rating: 5,
-      title: "410 → 680. PRs at 43.",
-      review:
-        "Labs don't lie: 410 to 680 in 3 weeks. Setting gym PRs at 43. Deadlift 385 to 425.",
-      timeAgo: "2 months ago",
       wouldRecommend: true,
       recommendIcon: recommendIcon1,
     },
@@ -241,21 +221,24 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
 
   return (
     <section
-      className={`py-12 md:py-16 lg:py-20 px-4 ${className}`}
+      className={`py-12 md:py-16 lg:py-20 px-4 ${className} bg-gradient-to-br from-[#C49A43]/8 via-transparent to-[#C49A43]/5`}
       style={{
-        background:
-          "linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 50%, #e8e8e8 100%)",
+        backgroundImage: `url(${bgBalls})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
       }}
     >
       <div className="max-w-6xl mx-auto">
         {/* Main Heading */}
         <div className="text-center mb-12">
-          <h2 className="text-[28px] md:text-3xl lg:text-4xl font-bold leading-tight mb-4 text-gray-800">
-            Real Men Who Avoided TRT
+          <h2 className="text-[28px] md:text-3xl lg:text-4xl font-bold leading-tight mb-8 text-white">
+            Real Men. Real Results. Real Testimonials.
           </h2>
 
           {/* Statistics Cards */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 max-w-3xl mx-auto">
+          {/* Statistics Cards */}
+          <div className="flex flex-col items-center justify-center gap-8 max-w-5xl mx-auto">
             {/* Rating Score */}
             <div className="flex items-center gap-4">
               <div className="bg-white border-2 border-[#C49A43] rounded-lg px-6 py-4 shadow-sm">
@@ -267,22 +250,58 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
                 <div className="flex gap-1 mb-1">
                   <StarRating rating={5} />
                 </div>
-                <p className="text-gray-700 text-sm font-semibold">
-                  10,327 reviews
+                <p className="text-white text-sm font-semibold">
+                  <strong>4.9 out of 5</strong> — Based on 10,000+ Verified
+                  Reviews
                 </p>
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="hidden md:block w-px h-12 bg-gray-400/30"></div>
-
-            {/* Recommendation Percentage */}
-            <div className="flex items-center gap-4">
-              <div className="bg-white border-2 border-green-600 rounded-lg px-6 py-4 shadow-sm">
-                <span className="text-green-600 text-3xl font-bold">94%</span>
+            {/* Community Statistics Grid */}
+            <div className="w-full mt-4">
+              <h3 className="text-white text-xl md:text-2xl font-bold text-center mb-8">
+                Community Statistics At A Glance
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                {[
+                  {
+                    icon: "📊",
+                    text: "10,000+ men have transformed their hormones",
+                  },
+                  {
+                    icon: "🔬",
+                    text: "32% average testosterone increase in 3 weeks",
+                  },
+                  {
+                    icon: "⚡",
+                    text: "94% report all-day energy without crashes",
+                  },
+                  {
+                    icon: "❤️",
+                    text: "91% report improved relationship satisfaction",
+                  },
+                  {
+                    icon: "🔥",
+                    text: "89% say they'll NEVER return to regular coffee",
+                  },
+                  {
+                    icon: "💪",
+                    text: "87% report better gym performance and recovery",
+                  },
+                  { icon: "🧠", text: "92% report eliminated brain fog" },
+                  { icon: "😴", text: "85% report improved sleep quality" },
+                ].map((stat, index) => (
+                  <div
+                    key={index}
+                    className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 flex flex-col items-center text-center hover:bg-white/20 transition-all duration-300"
+                  >
+                    <span className="text-3xl mb-3">{stat.icon}</span>
+                    <p className="text-white text-sm font-medium leading-relaxed">
+                      {stat.text}
+                    </p>
+                  </div>
+                ))}
               </div>
-
-              <p className="text-gray-700 text-sm font-semibold">Recommend</p>
             </div>
           </div>
         </div>

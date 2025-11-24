@@ -2,7 +2,7 @@
 
 const UsefulLinks = () => {
   return (
-    <div className="flex flex-col md:flex-row justify-center gap-4 text-xs underline">
+    <div className="flex flex-col md:flex-row justify-center gap-4 text-xs underline text-gray-400">
       {/* Contact
 Terms
 Privacy

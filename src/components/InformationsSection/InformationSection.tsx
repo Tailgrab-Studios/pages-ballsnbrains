@@ -12,6 +12,7 @@ import image08 from "@/assets/images/advertorial/adv-8.webp?fit=inside&format=we
 import image09 from "@/assets/images/advertorial/adv-9.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image10 from "@/assets/images/advertorial/adv-10.webp?fit=inside&w=1080&h=1080&format=webp&quality=50&withoutEnlargement&imagetools";
 import author from "@/assets/images/advertorial/author.webp";
+import logo from "@/assets/images/logo-balls-black.svg";
 
 export const InformationSection = () => {
   const sections = [
@@ -199,6 +200,7 @@ export const InformationSection = () => {
   const comparisonRows = [
     {
       brand: "Balls and Brains",
+      brandImage: logo,
       sodium: "Natural T-Optimization",
       sugar: "RAISES 15-46% in 8 weeks",
       calories: "None",
@@ -288,89 +290,162 @@ export const InformationSection = () => {
         </div>
 
         {/* Summary Section */}
-        <section className="mt-4 mb-6 md:mb-8 animate-fade-in [--animation-delay:400ms]">
-          <div className="overflow-x-auto shadow-lg rounded-lg mb-4">
-            <table className="min-w-[520px] w-full border-collapse text-[11px] md:text-sm">
-              <thead>
-                <tr className="bg-black text-white uppercase text-[10px] md:text-xs tracking-wider font-bold">
-                  <th className="py-4 px-4 text-center align-middle">
-                    Product
-                  </th>
-                  <th className="py-4 px-4 text-center align-middle">
-                    What It Does
-                  </th>
-                  <th className="py-4 px-4 text-center align-middle">
-                    Testosterone Impact
-                  </th>
-                  <th className="py-4 px-4 text-center align-middle">
-                    The Catch
-                  </th>
-                  <th className="py-4 px-4 text-center align-middle">
-                    Cost Per Month
-                  </th>
-                  <th className="py-4 px-4 text-center align-middle">
-                    Reality
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row, index) => {
-                  const rowClasses = `${
-                    row.isHighlight
-                      ? "bg-[#C49A43]/10 hover:bg-[#C49A43]/15 border-l-4 border-l-[#C49A43]"
-                      : "bg-white hover:bg-gray-50"
-                  } ${
-                    index !== comparisonRows.length - 1
-                      ? "border-b border-gray-200"
-                      : ""
-                  } transition-colors duration-200`;
-                  const brandClasses = row.isHighlight
-                    ? "font-bold text-[#C49A43]"
-                    : "font-semibold text-gray-800";
-                  const valueClasses = row.isHighlight
-                    ? "text-[#C49A43] font-semibold"
-                    : "text-gray-700 font-normal";
+        <section className="mt-8 mb-12 animate-fade-in [--animation-delay:400ms]">
+          {/* Mobile View (< 768px) */}
+          <div className="md:hidden flex w-full border border-gray-200 rounded-lg overflow-hidden shadow-lg bg-white">
+            {/* Sticky Hero Column (Balls and Brains) */}
+            <div className="w-1/2 min-w-[50%] z-20 flex flex-col shadow-[4px_0_12px_-2px_rgba(0,0,0,0.1)]">
+              {/* Header */}
+              <div className="bg-[#C49A43] text-white p-4 h-24 flex items-center justify-center text-center font-bold text-lg leading-tight">
+                <img className="w-full max-w-[162px]" src={logo} alt="" />
+              </div>
+              {/* Rows */}
+              <div className="flex-1 bg-black text-white flex flex-col">
+                {[
+                  { label: "What It Does", key: "sodium" },
+                  { label: "Testosterone Impact", key: "sugar" },
+                  { label: "The Catch", key: "calories" },
+                  { label: "Cost Per Month", key: "cost" },
+                  { label: "Reality", key: "flavor" },
+                ].map((attr, i) => (
+                  <div
+                    key={i}
+                    className={`flex-1 p-4 flex flex-col justify-center items-center text-center min-h-[100px] ${
+                      i !== 4 ? "border-b border-gray-800" : ""
+                    }`}
+                  >
+                    <span className="text-[10px] uppercase tracking-wider text-gray-400 mb-1 font-bold">
+                      {attr.label}
+                    </span>
+                    <span className="font-bold text-[#C49A43] text-sm">
+                      {/* @ts-expect-error - Dynamic key access */}
+                      {comparisonRows[0][attr.key]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-                  return (
-                    <tr
-                      key={row.brand}
-                      className={`${rowClasses} text-center align-middle`}
+            {/* Scrollable Competitors */}
+            <div className="w-1/2 min-w-[50%] overflow-x-auto snap-x snap-mandatory flex custom-scrollbar">
+              {comparisonRows.slice(1).map((row) => (
+                <div
+                  key={row.brand}
+                  className="min-w-full snap-start flex flex-col border-r border-gray-100 last:border-r-0"
+                >
+                  {/* Header */}
+                  <div className="bg-gray-100 text-gray-800 p-4 h-24 flex items-center justify-center text-center font-bold text-sm leading-tight border-b border-gray-200">
+                    {row.brand}
+                  </div>
+                  {/* Rows */}
+                  <div className="flex-1 bg-white flex flex-col">
+                    {[
+                      { label: "What It Does", key: "sodium" },
+                      { label: "Testosterone Impact", key: "sugar" },
+                      { label: "The Catch", key: "calories" },
+                      { label: "Cost Per Month", key: "cost" },
+                      { label: "Reality", key: "flavor" },
+                    ].map((attr, i) => (
+                      <div
+                        key={i}
+                        className={`flex-1 p-4 flex flex-col justify-center items-center text-center min-h-[100px] ${
+                          i !== 4 ? "border-b border-gray-100" : ""
+                        }`}
+                      >
+                        <span className="text-[10px] uppercase tracking-wider text-gray-400 mb-1 font-bold">
+                          {attr.label}
+                        </span>
+                        <span className="text-gray-700 text-xs font-medium">
+                          {/* @ts-expect-error - Dynamic key access */}
+                          {row[attr.key]}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop View (>= 768px) */}
+          <div className="hidden md:block mt-12">
+            <div className="grid grid-cols-6 relative">
+              {/* Column Headers (Left Legend) */}
+              <div className="col-span-1 flex flex-col">
+                <div className="h-24"></div> {/* Spacer for Brand Name row */}
+                {[
+                  "What It Does",
+                  "Testosterone Impact",
+                  "The Catch",
+                  "Cost Per Month",
+                  "Reality",
+                ].map((label, i) => (
+                  <div
+                    key={i}
+                    className="h-24 flex items-center px-2 font-bold text-gray-400 text-xs uppercase tracking-wider border-b border-gray-200 last:border-0"
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+
+              {/* Brand Columns */}
+              {comparisonRows.map((row, index) => {
+                const isHero = index === 0;
+                return (
+                  <div
+                    key={row.brand}
+                    className={`col-span-1 flex flex-col relative ${
+                      isHero ? "z-10" : "z-0"
+                    }`}
+                  >
+                    {/* Hero Background Wrapper */}
+                    {isHero && (
+                      <div className="absolute inset-0 -top-6 -bottom-6 bg-black rounded-xl shadow-2xl pointer-events-none">
+                        <div className="absolute top-0 left-0 right-0 h-32 bg-[#C49A43] rounded-t-xl"></div>
+                      </div>
+                    )}
+
+                    {/* Brand Header */}
+                    <div
+                      className={`h-24 flex items-center justify-center text-center px-2 font-bold text-sm lg:text-base leading-tight relative ${
+                        isHero
+                          ? "text-white items-center" // Push text down to align visually with others if needed, or just center it.
+                          : "bg-gray-50 text-gray-900 border-b border-gray-200"
+                      }`}
                     >
-                      <td
-                        className={`py-4 px-4 text-center align-middle ${brandClasses}`}
-                      >
-                        {row.brand}
-                      </td>
-                      <td
-                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
-                      >
-                        {row.sodium}
-                      </td>
-                      <td
-                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
-                      >
-                        {row.sugar}
-                      </td>
-                      <td
-                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
-                      >
-                        {row.calories}
-                      </td>
-                      <td
-                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
-                      >
-                        {row.cost}
-                      </td>
-                      <td
-                        className={`py-4 px-4 ${valueClasses} text-center align-middle`}
-                      >
-                        {row.flavor}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                      <span className={isHero ? "z-10" : ""}>
+                        <img src={row.brandImage} alt={row.brand} />
+                      </span>
+                    </div>
+
+                    {/* Values */}
+                    {["sodium", "sugar", "calories", "cost", "flavor"].map(
+                      (key, i) => (
+                        <div
+                          key={i}
+                          className={`h-24 flex items-center justify-center text-center px-4 text-sm font-bold relative ${
+                            isHero
+                              ? "text-[#C49A43] border-b border-gray-800 last:border-0"
+                              : "text-gray-600 border-b border-gray-100 last:border-0"
+                          }`}
+                        >
+                          {/* @ts-expect-error - Dynamic key access */}
+                          {row[key]}
+                        </div>
+                      )
+                    )}
+
+                    {/* Hero Bottom Label */}
+                    {isHero && (
+                      <div className="absolute -bottom-6 left-0 right-0 h-6 flex items-center justify-center">
+                        {/* Optional: Add something here if needed, or just let the black bg show */}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

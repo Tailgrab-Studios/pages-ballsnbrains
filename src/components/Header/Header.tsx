@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Badge } from "../ui/badge";
 import sun from "@/assets/images/icons/sun.svg";
+import Logo from "@/assets/images/logo-balls.svg";
 
 type TimeLeft = {
   hours: string;
@@ -105,7 +106,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full min-h-10 relative bg-[#141414] animate-fade-in [--animation-delay:0ms] items-center">
+    <header className="w-full min-h-10 relative bg-[#242424] animate-fade-in [--animation-delay:0ms] items-center">
       <div className="flex flex-col md:flex-row items-center justify-center h-full gap-2 px-4 py-2 sm:py-1">
         <div className="flex flex-row items-center gap-2">
           <img className="w-[21px] h-5" alt="Svg" src={sun} />
@@ -146,6 +147,17 @@ const Header = () => {
             </React.Fragment>
           ))}
         </div>
+      </div>
+      <div className="bg-[#141414]">
+        <nav
+          className={`flex items-center justify-center transition-all duration-300`}
+        >
+          <div
+            className={`flex items-center justify-center w-full max-w-[132px] py-4`}
+          >
+            <img src={Logo} alt="Logo" />
+          </div>
+        </nav>
       </div>
     </header>
   );
