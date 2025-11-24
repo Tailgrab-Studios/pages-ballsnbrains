@@ -13,7 +13,7 @@ const YourMoveSection: React.FC = () => {
                 365-Day "Testosterone Rescue" Guarantee
               </h3>
               <p className="text-base leading-relaxed text-[#272727] sm:text-lg">
-                Get baseline labs. Try 30 days. Retest. If testosterone doesn't
+                Get baseline labs. Try 365 days. Retest. If testosterone doesn't
                 increase measurably—full refund. No questions.
               </p>
             </div>
