@@ -1,5 +1,6 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { MoveRight } from "lucide-react";
 
 import image01 from "@/assets/images/advertorial/adv-1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import image02 from "@/assets/images/advertorial/adv-2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
@@ -292,6 +293,10 @@ export const InformationSection = () => {
         {/* Summary Section */}
         <section className="mt-8 mb-12 animate-fade-in [--animation-delay:400ms]">
           {/* Mobile View (< 768px) */}
+          <div className="md:hidden flex items-center justify-end gap-2 mb-2 text-gray-500 text-sm font-medium animate-pulse [--animation-duration:50ms] [--animation-delay:100ms]">
+            <span>Swipe</span>
+            <MoveRight className="w-4 h-4" />
+          </div>
           <div className="md:hidden flex w-full border border-gray-200 rounded-lg overflow-hidden shadow-lg bg-white">
             {/* Sticky Hero Column (Balls and Brains) */}
             <div className="w-1/2 min-w-[50%] z-20 flex flex-col shadow-[4px_0_12px_-2px_rgba(0,0,0,0.1)]">
@@ -414,9 +419,15 @@ export const InformationSection = () => {
                           : "bg-gray-50 text-gray-900 border-b border-gray-200"
                       }`}
                     >
-                      <span className={isHero ? "z-10" : ""}>
-                        <img src={row.brandImage} alt={row.brand} />
-                      </span>
+                      {isHero ? (
+                        <span className={isHero ? "z-10" : ""}>
+                          <img src={row.brandImage} alt={row.brand} />
+                        </span>
+                      ) : (
+                        <span className={isHero ? "z-10" : ""}>
+                          <span>{row.brand}</span>
+                        </span>
+                      )}
                     </div>
 
                     {/* Values */}
@@ -479,10 +490,14 @@ export const InformationSection = () => {
                             ? "object-contain"
                             : "object-cover"
                         }`} */
-                        className={`w-full h-64 md:min-h-80 lg:h-[500px] rounded-xl`}
+                        className={`w-full aspect-square max-w-[1080px] max-h-[1080px] md:w-[540px] md:h-[540px] lg:w-[1080px] lg:h-[1080px] rounded-xl`}
                         style={{
                           objectFit: section.objectFit,
                           objectPosition: section.objectPosition,
+                          width: "100%",
+                          height: "100%",
+                          maxWidth: "1080px",
+                          maxHeight: "1080px",
                         }}
                       />
                     </div>
