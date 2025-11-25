@@ -202,7 +202,7 @@ export const InformationSection = () => {
       brand: "Balls and Brains",
       brandImage: logo,
       sodium: "Natural T-Optimization",
-      sugar: "RAISES 15-46% in 8 weeks",
+      sugar: "RAISES 15-46% in 3 weeks",
       calories: "None",
       cost: "$39",
       flavor: "Sustainable",
