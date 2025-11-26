@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import poteImage from "@/assets/images/bottle/1bottle-balls.png";
+import poteImage from "@/assets/images/bottle/1bundle.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 
 export const HighlightSection = () => {
   return (

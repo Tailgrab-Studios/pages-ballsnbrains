@@ -273,7 +273,7 @@ const ProductCard = ({
   return (
     <a
       className={`bg-white block border border-gray-300 rounded-lg p-1 hover:shadow-md transition-shadow ${
-        title && title.includes("2 BOTTLES")
+        title && title.includes("2 BUNDLES")
           ? "order-2 md:order-1"
           : "order-3 md:order-3"
       }`}

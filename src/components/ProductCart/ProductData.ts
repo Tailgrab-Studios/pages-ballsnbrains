@@ -1,6 +1,6 @@
-import OneBottle from "../../assets/images/bottle/1bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import TwoBottles from "../../assets/images/bottle/2bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import ThreeBottles from "../../assets/images/bottle/3bottle-balls.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import OneBottle from "../../assets/images/bottle/1bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import TwoBottles from "../../assets/images/bottle/2bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import ThreeBottles from "../../assets/images/bottle/3bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
 
 /**
  * @typedef {Object} Product
@@ -30,7 +30,7 @@ export const productsData = [
   // 3 BOTTLES (FEATURED)
   {
     tagText: "BEST VALUE – Limited Offer!",
-    title: "3 BOTTLES",
+    title: "3 BUNDLES",
     supply: "90 DAY SUPPLY",
     pricePerBottle: "59",
     subscriptionPricePerBottle: "39", // 20% discount
@@ -58,7 +58,7 @@ export const productsData = [
   // 1 BOTTLE (BASIC)
   {
     tagText: "Basic",
-    title: "1 BOTTLE",
+    title: "1 BUNDLE",
     supply: "30 DAY SUPPLY",
     pricePerBottle: "69",
     subscriptionPricePerBottle: "49", // 15% discount
@@ -85,7 +85,7 @@ export const productsData = [
   // 2 BOTTLES (POPULAR)
   {
     tagText: "Most Popular",
-    title: "2 BOTTLES",
+    title: "2 BUNDLES",
     supply: "60 DAY SUPPLY",
     pricePerBottle: "64",
     subscriptionPricePerBottle: "44", // 17% discount
