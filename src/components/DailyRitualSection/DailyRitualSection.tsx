@@ -11,7 +11,7 @@ const StepCard: React.FC<{ number: number; title: string }> = ({
   number,
   title,
 }) => {
-  const icons = [FaCoffee, FaClock, FaChartLine];
+  const icons = [FaCoffee, FaClock, FaChartLine, FaClock];
   const IconComponent = icons[number - 1];
 
   return (
@@ -45,14 +45,18 @@ const DailyRitualSection: React.FC = () => {
   const steps = [
     {
       stepNumber: 1,
-      title: "Add 1 scoop to hot water (30 seconds)",
+      title: "Take 1 capsule of Ultimate Ball Fuel",
     },
     {
       stepNumber: 2,
-      title: "Drink 20-30 minutes after waking",
+      title: "Take 2 capsules of Ultimate Mind Pump",
     },
     {
       stepNumber: 3,
+      title: "Take with food and water in the morning",
+    },
+    {
+      stepNumber: 4,
       title: "Watch testosterone rescue itself over 1-4 weeks",
     },
   ];
@@ -144,7 +148,7 @@ const DailyRitualSection: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-10 sm:mb-12 lg:mb-16">
           <h2 className="text-[#C49A43] text-2xl sm:text-3xl lg:text-[33px] font-bold leading-tight max-w-[592px] mx-auto">
-            Simple Morning Drink <br></br>(Replaces Coffee)
+            Simple Daily System <br></br>(Takes 30 Seconds)
           </h2>
         </div>
 

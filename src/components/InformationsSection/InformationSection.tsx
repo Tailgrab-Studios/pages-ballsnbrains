@@ -56,12 +56,12 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "top" as const,
       title:
-        "3. Your Coffee Habit Is Destroying Your Testosterone—Nobody Warned You",
+        "3. Your Chronic Stress Is Destroying Your Testosterone—Nobody Warned You",
       descriptionHtml: `
-        <p>Every cup spikes cortisol 20-30%. <strong>Cortisol and testosterone are on a biological seesaw</strong>—when one goes up, the other MUST come down.</p>
-        <p>3-4 cups daily? <strong>You're suppressing testosterone 90% every morning.</strong></p>
-        <p><strong>The HPG Axis Connection:</strong><br />High cortisol → HPG axis blocked → Brain can't signal testes → No testosterone production</p>
-        <p>Balls and Brains delivers clean energy (100mg caffeine + L-Theanine + MCT Oil)—<strong>6–8 hours focus WITHOUT cortisol spike.</strong></p>
+        <p>Every stressful day spikes cortisol 20-30%. <strong>Cortisol and testosterone are on a biological seesaw</strong>—when one goes up, the other MUST come down.</p>
+        <p>Chronic work stress? Poor sleep? Financial pressure? You're suppressing testosterone constantly.</p>
+        <p>🚫 High cortisol → HPG axis blocked → Brain can't signal testes → No testosterone production</p>
+        <p><strong>Balls and Brains</strong> delivers comprehensive stress adaptation (10-mushroom complex) + sustained testosterone support—rebalancing the Hormonal Seesaw WITHOUT cortisol spike.</p>
       `,
     },
     {
@@ -70,15 +70,15 @@ export const InformationSection = () => {
       objectFit: "cover" as const,
       objectPosition: "center" as const,
       title:
-        "4. Stops Testosterone-To-Estrogen Conversion (Why You Have Man Boobs)",
+        "4. ✅ Stops Testosterone-To-Estrogen Conversion (Why You Have Man Boobs)",
       descriptionHtml: `
         <p>At 380 ng/dL, your remaining testosterone is being converted to <strong>ESTROGEN</strong> by the aromatase enzyme.</p>
-        <p>This causes: Man boobs, belly fat, soft physique, mood swings, further T-suppression.</p>
-        <p><strong>You're in a feminization spiral.</strong></p>
-        <p>Balls and Brains contains <strong>DIM and Chaga—aromatase inhibitors</strong> that block conversion.</p>
-        <p><strong>You don't just raise testosterone. You KEEP it as testosterone.</strong></p>
-        <p><strong>Week 2-3:</strong> Man boobs flatten, love handles shrink<br />
-        <strong>Week 3-4:</strong> Muscle definition returns</p>
+        <p><strong>This causes:</strong> Man boobs, belly fat, soft physique, mood swings, further T-suppression.</p>
+        <p>You're in a feminization spiral.</p>
+        <p><strong>Balls and Brains contains Zinc and Chaga<strong>—aromatase inhibitors that block conversion.</p>
+        <p>You don't just raise testosterone. You KEEP it as testosterone.</p>
+        <p><strong>⏱️ Week 2-3:</strong> Man boobs flatten, love handles shrink<br />
+        <strong>⏱️ Week 3-4:</strong> Muscle definition returns</p>
       `,
     },
     {
@@ -91,11 +91,11 @@ export const InformationSection = () => {
       descriptionHtml: `
         <p><strong>Week 1-2:</strong> Morning erections return. You haven't had consistent morning wood in YEARS:</p>
         <ul>
-        <li>Sex drive fully restored</li>
-        <li>Performance improved</li>
-        <li>Confidence returned</li>
+        <li>✅ Sex drive fully restored</li>
+        <li>✅ Performance improved</li>
+        <li>✅ Confidence returned</li>
         </ul>
-        <p><strong>This isn't just about sex. It's about DRIVE—in life, work, gym, everywhere.</strong></p>
+        <p>This isn't just about sex. It's about <strong>DRIVE</strong>—in life, work, gym, everywhere.</p>
       `,
     },
     {
@@ -106,14 +106,14 @@ export const InformationSection = () => {
       title:
         "6. Boost Free Testosterone Up To 46%—The Form Your Body Actually Uses",
       descriptionHtml: `
-        <p>Your doctor measured "total testosterone." But much of that is bound to SHBG—<strong>your body can't use it.</strong></p>
+        <p>Your doctor measured "total testosterone." But much of that is bound to SHBG—your body can't use it.</p>
         <p><strong>Free testosterone</strong> is what's available for muscle, fat burning, cognition, and libido.</p>
-        <p>Tongkat Ali LJ100® does two things:</p>
+        <p><strong>Tongkat Ali</strong> does two things:</p>
         <ol>
-        <li><strong>Increases total testosterone 15-37%</strong></li>
-        <li><strong>Reduces SHBG 20%</strong>—MORE free testosterone</li>
+        <li>Increases total testosterone 15-37%</li>
+        <li>Reduces SHBG 20%—MORE free testosterone</li>
         </ol>
-        <p><strong>Clinical studies: up to 46% increase in FREE testosterone in 1-2 weeks.</strong></p>
+        <p><strong>Clinical studies:</strong> up to 46% increase in FREE testosterone in 1-2 weeks.</p>
       `,
     },
     {
@@ -126,12 +126,12 @@ export const InformationSection = () => {
         <p>Men told they're "too young for TRT" or "not low enough"—but feel terrible at 380 ng/dL.</p>
         <p><strong>The journey:</strong></p>
         <ul>
-        <li>Day 1-2: Energy improves, stress manageable</li>
-        <li>Day 2-3: Morning erections return</li>
-        <li>Day 3-4: Libido restored, workouts improving</li>
-        <li>Day 7-14: Labs confirm 15-46% increase</li>
+        <li>📅Day 1-2: Energy improves, stress manageable</li>
+        <li>📅Day 2-3: Morning erections return</li>
+        <li>📅Day 3-4: Libido restored, workouts improving</li>
+        <li>📅Day 7-14: Labs confirm 15-46% increase</li>
         </ul>
-        <p><strong>87% stay subscribed.</strong> Once you experience optimal testosterone, <strong>going back feels like defeat.</strong></p>
+        <p><strong>87% stay subscribed.</strong> Once you experience optimal testosterone, going back feels like defeat.</p>
       `,
     },
     {
@@ -141,19 +141,41 @@ export const InformationSection = () => {
       objectPosition: "center" as const,
       title: "8. Clinical Doses—Not Underdosed Garbage You've Been Buying",
       descriptionHtml: `
-        <p>Most supplements are severely underdosed. <strong>We use EXACT clinical doses:</strong></p>
+        <p><strong>Why Two Bottles Instead of One?</strong></p>
         <ul>
-        <li><strong>Tongkat Ali LJ100® (300mg)</strong> — 15-46% T-increase</li>
-        <li><strong>Fadogia Agrestis (600mg)</strong> — Enhanced testicular sensitivity</li>
-        <li><strong>Ashwagandha KSM-66® (300mg)</strong> — 27.9% cortisol reduction</li>
-        <li><strong>Lion's Mane (1,000mg)</strong> — NGF stimulation for cognition</li>
-        <li><strong>Cordyceps (1,000mg)</strong> — ATP boost, VO2 max increase</li>
-        <li><strong>Reishi (500mg)</strong> — HPA axis regulation</li>
-        <li><strong>Chaga (500mg)</strong> — Aromatase inhibition</li>
-        <li><strong>MCT Oil (2,000mg) + L-Theanine (100mg)</strong> — Sustained energy</li>
-        <li><strong>Zinc (15mg) + D3 (2,000 IU) + Shilajit (250mg)</strong> — T-synthesis cofactors</li>
+        <li>Because competitors who sell “all-in-one” bottles cut corners. They underdose ingredients to cram everything into one formula—50mg of this, 25mg of that—just enough to list on the label but not enough to work. We use two specialized formulas with clinical doses because we’re not willing to compromise your results for their convenience. One bottle = underdosed garbage. Two bottles = real results.</li>
         </ul>
-        <p><strong>TOTAL: 7,590mg active ingredients. Most "T-boosters": 500-1,000mg.</strong></p>
+        <p>Every ingredient in <strong>Balls and Brains</strong> is dosed at clinical levels backed by human studies:</p>
+
+        <p><strong>ULTIMATE BALL FUEL - Testosterone Blend (1 capsule daily):</strong></p>
+        <ul>
+        <li>✅ <strong>Tongkat Ali</strong> (Eurycoma longifolia) Root Extract — 15-46% T-increase</li>
+        <li>✅ <strong>Tribulus Terrestris</strong> Fruit — Enhanced LH production</li>
+        <li>✅ <strong>Horny Goat Weed</strong> (Epimedium) — Natural vitality support</li>
+        <li>✅ <strong>Mucuna Pruriens</strong> (L-DOPA source) — Dopamine & motivation</li>
+        <li>✅ <strong>Korean Ginseng</strong> (Panax) — Adaptogenic testosterone support</li>
+        <li>✅ <strong>Muira Puama</strong> — Traditional potency support</li>
+        <li>✅ <strong>Ginkgo Biloba</strong> — Circulation & cognitive support</li>
+        <li>✅ <strong>Zinc Bisglycinate</strong> (11mg) — T-synthesis & aromatase inhibition</li>
+        <li>✅ <strong>Vitamin D3</strong> (2,000 IU) — Steroid hormone precursor</li>
+        <li>✅ <strong>Vitamin B3</strong> (Niacin, 12mg) — Energy metabolism</li>
+        <li>✅ <strong>DHEA</strong> — Hormone precursor</li>
+        <li>✅ <strong>Boron Citrate</strong> — SHBG reduction</li>
+        </ul>
+
+        <p><strong>ULTIMATE MIND PUMP - Mushroom Complex (2 capsules daily):</strong></p>
+        <ul>
+        <li>✅ <strong>Reishi</strong> (Ganoderma lucidum) — HPA axis regulation</li>
+        <li>✅ <strong>Lion's Mane</strong> (Hericium erinaceus) — NGF stimulation for cognition</li>
+        <li>✅ <strong>Cordyceps Militaris</strong> — ATP boost, cellular energy</li>
+        <li>✅ <strong>Chaga</strong> (Inonotus obliquus) — Aromatase inhibition, antioxidant</li>
+        <li>✅ <strong>Turkey Tail</strong> (Trametes versicolor) — Immune & gut health</li>
+        <li>✅ <strong>Maitake</strong> (Grifola frondosa) — Metabolic support</li>
+        <li>✅ <strong>Shiitake</strong> (Lentinula edodes) — Cardiovascular health</li>
+        <li>✅ <strong>Plus 3 additional medicinal mushroom species</strong> — Comprehensive support</li>
+        </ul>
+
+        <p><strong>TOTAL:</strong> Complete two-bottle system with clinically effective doses. Most "T-boosters": underdosed pixie dust.</p>
       `,
     },
     {
@@ -181,19 +203,20 @@ export const InformationSection = () => {
       title:
         "10. You Have Three Choices — The Third One Saves You From Pharmaceutical Dependency",
       descriptionHtml: `
-        <p><strong>If you accept "normal":</strong> Next month: Testosterone slightly lower. <a href="#" style="text-decoration:underline;">Energy worse</a>.<br />
-        Next year: T down 1-2%. More caffeine needed.<br />
-        5 years: T down 5-10%. Doctor suggesting TRT.</p>
+        <p><strong>If you accept "normal":</strong><br>
+        <strong>Next month:</strong> Testosterone slightly lower. <a href="#" style="text-decoration:underline;">Energy worse</a>.<br />
+        <strong>Next year:</strong> T down 1-2%. More caffeine needed.<br />
+        <strong>5 years:</strong> T down 5-10%. Doctor suggesting TRT.</p>
 
         <p><strong>If you start TRT now:</strong> Permanent dependency. $300-500/month for life.</p>
 
         <p><strong>Or make ONE swap:</strong><br />
-        Day 1-2: Energy without crashes<br />
-        Day 2-3: Cortisol down, stress improving<br />
-        Day 3-6: You feel like you did at 25<br />
-        Day 7-14: Testosterone up 15-46%, body visibly changing</p>
+        <strong>Day 1-2:</strong> Energy without crashes<br />
+        <strong>Day 2-3:</strong> Cortisol down, stress improving<br />
+        <strong>Day 3-6:</strong> You feel like you did at 25<br />
+        <strong>Day 7-14:</strong> Testosterone up 15-46%, body visibly changing</p>
 
-        <p>365 days risk-free. Drink the entire container. If you don't transform — full refund. The only way you lose is if you do nothing.</p>
+        <p><strong>365 days risk-free.</strong> Take the entire supply. If you don't transform — full refund. The only way you lose is if you do nothing.</p>
       `,
     },
   ];
@@ -216,14 +239,6 @@ export const InformationSection = () => {
       calories: "Dependency, Infertility, Acne",
       cost: "$300-500",
       flavor: "Pharmaceutical prison",
-    },
-    {
-      brand: "Regular Coffee",
-      sodium: "Energy Boost",
-      sugar: "SUPPRESSES 30% per cu",
-      calories: "Cortisol Spike, Anxiety",
-      cost: "$40-100",
-      flavor: "Destroying T daily",
     },
     {
       brand: "Generic T-Supplements",
@@ -281,8 +296,8 @@ export const InformationSection = () => {
             380 ng/dL isn't "normal"—it's failing you. Doctors won't help until
             you hit 300. TRT costs $300-500/month and creates lifelong
             dependency. Balls and Brains is the ONLY natural system that
-            addresses the root cause: cortisol suppression of your HPG axis. In
-            less <span className="font-bold">than a month:</span> boost
+            addresses the root cause: chronic stress suppression of your HPG
+            axis. In less <span className="font-bold">than a month:</span> boost
             testosterone 15-46% naturally.{" "}
             <span className="font-bold">
               Stop accepting decline. Rescue your testosterone.

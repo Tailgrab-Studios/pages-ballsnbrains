@@ -57,7 +57,7 @@ const FaqSection: React.FC = () => {
     {
       question: "How is this different from regular T-supplements?",
       answer:
-        "<ul><li>Addresses cortisol (blocks HPG axis)</li><li>Replaces coffee (eliminates daily cortisol spikes)</li><li>Clinical doses (not underdosed)</li><li>Complete system (HPG reactivation + cortisol reduction + aromatase inhibition)</li></ul>",
+        "<ul><li>✅ Addresses cortisol (blocks HPG axis)</li><li>✅ Two specialized formulas (testosterone + stress adaptation)</li><li>✅ Clinical doses (not underdosed)</li><li>✅ Complete system (HPG reactivation + cortisol reduction + aromatase inhibition)</li></ul>",
     },
     {
       question: "Will it shut down natural production like TRT?",

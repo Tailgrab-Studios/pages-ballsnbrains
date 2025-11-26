@@ -25,4 +25,5 @@ dist-ssr
 *.sw?
 #Tempory ignore
 /original
+/build
 

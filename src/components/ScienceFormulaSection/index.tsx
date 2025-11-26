@@ -20,22 +20,22 @@ const levels: LevelDetails[] = [
     label: "LEVEL 1",
     title: "Eliminate Cortisol Block",
     summary:
-      "MCT Oil + L-Theanine + Moderate Caffeine = Energy without HPG axis suppression",
+      "🍄 10-Mushroom Complex = Stress adaptation without HPG axis suppression",
   },
   {
     label: "LEVEL 2",
     title: "Reactivate HPG Axis",
     points: [
-      "Tongkat Ali = Amplifies LH signal",
-      "Fadogia = Increases testicular sensitivity",
-      "Ashwagandha = Removes cortisol brake",
+      "💪 Tongkat Ali = Amplifies LH signal",
+      "💪 Tribulus & Horny Goat Weed = Increases testicular sensitivity",
+      " 💪 Comprehensive Adaptogens = Removes cortisol brake",
       "Result: Testosterone increases 15-46%",
     ],
   },
   {
     label: "LEVEL 3",
     title: "Block T-to-Estrogen Conversion",
-    summary: "DIM + Chaga = Aromatase inhibition",
+    summary: "🛡️ Zinc + Chaga = Aromatase inhibition",
   },
 ];
 

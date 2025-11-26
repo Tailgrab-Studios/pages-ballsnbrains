@@ -43,12 +43,12 @@ const HydrationBenefitsSection: React.FC = () => {
     {
       icon: <Zap className="w-full h-full" />,
       title:
-        "<strong>Natural Energy Returns</strong> — 6-8 hours sustained focus",
+        "<strong>Natural Energy Returns</strong> — Sustained focus all day",
     },
     {
       icon: <Flame className="w-full h-full" />,
       title:
-        "<strong>Testosterone Rescued</strong> — 15-46% increase in 8-12 weeks",
+        "<strong>Testosterone Rescued</strong> — 15-46% increase in 1-2 weeks",
     },
     {
       icon: <Brain className="w-full h-full" />,
