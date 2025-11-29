@@ -32,8 +32,8 @@ export const productsData = [
     tagText: "BEST VALUE – Limited Offer!",
     title: "3 BUNDLES",
     supply: "90 DAY SUPPLY",
-    pricePerBottle: "59",
-    subscriptionPricePerBottle: "39", // 20% discount
+    pricePerBottle: "29.50",
+    subscriptionPricePerBottle: "19.50", // 20% discount
     subscriptionDiscount: "34%",
     oldTotal: "$177",
     newTotal: "$177",
@@ -60,8 +60,8 @@ export const productsData = [
     tagText: "Basic",
     title: "1 BUNDLE",
     supply: "30 DAY SUPPLY",
-    pricePerBottle: "69",
-    subscriptionPricePerBottle: "49", // 15% discount
+    pricePerBottle: "34.50",
+    subscriptionPricePerBottle: "24.50", // 15% discount
     subscriptionDiscount: "29%",
     oldTotal: "$69",
     newTotal: "$69",
@@ -87,8 +87,8 @@ export const productsData = [
     tagText: "Most Popular",
     title: "2 BUNDLES",
     supply: "60 DAY SUPPLY",
-    pricePerBottle: "64",
-    subscriptionPricePerBottle: "44", // 17% discount
+    pricePerBottle: "32",
+    subscriptionPricePerBottle: "22", // 17% discount
     subscriptionDiscount: "31%",
     oldTotal: "$128",
     newTotal: "$128",
