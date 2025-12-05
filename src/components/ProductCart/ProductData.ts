@@ -29,8 +29,8 @@ import ThreeBottles from "../../assets/images/bottle/3bundle.webp?fit=inside&for
 export const productsData = [
   // 3 BOTTLES (FEATURED)
   {
-    tagText: "BEST VALUE – Limited Offer!",
-    title: "3 BUNDLES",
+    tagText: "BALLS TO THE WALL",
+    title: "6 BOTTLES",
     supply: "90 DAY SUPPLY",
     pricePerBottle: "29.50",
     subscriptionPricePerBottle: "19.50", // 20% discount
@@ -57,8 +57,8 @@ export const productsData = [
   },
   // 1 BOTTLE (BASIC)
   {
-    tagText: "Basic",
-    title: "1 BUNDLE",
+    tagText: "JUST THE TIP",
+    title: "2 BOTTLES",
     supply: "30 DAY SUPPLY",
     pricePerBottle: "34.50",
     subscriptionPricePerBottle: "24.50", // 15% discount
@@ -67,7 +67,7 @@ export const productsData = [
     newTotal: "$69",
     subscriptionTotal: "$49",
     shippingInfo: "+ SHIPPING!",
-    shippingInfoSubscribe: "+ FREE SHIPPING",
+    shippingInfoSubscribe: "+ SHIPPING!",
     imageUrl: OneBottle,
     checkoutUrl: "https://track.ballsnbrains.com/click/1",
     subscriptionCheckoutUrl: "https://track.ballsnbrains.com/click/4",
@@ -84,8 +84,8 @@ export const productsData = [
   },
   // 2 BOTTLES (POPULAR)
   {
-    tagText: "Most Popular",
-    title: "2 BUNDLES",
+    tagText: "GOING DEEP",
+    title: "4 BOTTLES",
     supply: "60 DAY SUPPLY",
     pricePerBottle: "32",
     subscriptionPricePerBottle: "22", // 17% discount

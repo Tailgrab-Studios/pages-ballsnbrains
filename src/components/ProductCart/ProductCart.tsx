@@ -12,9 +12,9 @@ const ProductCart = () => {
         <div className="text-center mb-10">
           <h2
             id="product-title"
-            className="text-3xl md:text-4xl font-bold text-gray-900 mb-2"
+            className="text-3xl md:text-4xl font-bold text-gray-900 mb-2 uppercase"
           >
-            🔥 RESCUE YOUR TESTOSTERONE NOW 🔥
+            🔥 Make Your Balls Great Again 🔥
           </h2>
           {/* <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Select the package that best fits your needs and start experiencing

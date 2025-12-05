@@ -143,7 +143,7 @@ const ProductCard = ({
             {/* Bundles Available Indicator */}
             {displayBundles && displayBundles > 0 && (
               <p className=" text-surface-50 text-center font-semibold max-[374px]:text-[14px] text-[16px]">
-                <span className="">{displayBundles}</span> Bundle
+                <span className="">{displayBundles}</span> Bottle
                 {displayBundles !== 1 ? "s" : ""} left at this price
               </p>
             )}
@@ -273,7 +273,7 @@ const ProductCard = ({
   return (
     <a
       className={`bg-white block border border-gray-300 rounded-lg p-1 hover:shadow-md transition-shadow ${
-        title && title.includes("2 BUNDLES")
+        title && title.includes("4 BOTTLES")
           ? "order-2 md:order-1"
           : "order-3 md:order-3"
       }`}
