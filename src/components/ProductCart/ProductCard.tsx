@@ -23,6 +23,7 @@ interface ProductCardProps {
   valueProps?: string[];
   subscriptionValueProps?: string[];
   bundlesAvailable?: number;
+  onOneBottleClick?: (isSubscription: boolean) => void;
 }
 
 const ProductCard = ({
@@ -46,6 +47,7 @@ const ProductCard = ({
   valueProps = [],
   subscriptionValueProps = [],
   bundlesAvailable,
+  onOneBottleClick,
 }: ProductCardProps) => {
   // Estado para controlar se a assinatura está selecionada (pré-selecionada por padrão)
   const [isSubscription, setIsSubscription] = useState(true);
@@ -143,7 +145,7 @@ const ProductCard = ({
             {/* Bundles Available Indicator */}
             {displayBundles && displayBundles > 0 && (
               <p className=" text-surface-50 text-center font-semibold max-[374px]:text-[14px] text-[16px]">
-                <span className="">{displayBundles}</span> Bottle
+                <span className="">{displayBundles}</span> Bundle
                 {displayBundles !== 1 ? "s" : ""} left at this price
               </p>
             )}
@@ -269,6 +271,25 @@ const ProductCard = ({
     );
   }
 
+  // Check if this is the 1 Bottle card
+  const isOneBottle = title && title.includes("2 BOTTLE");
+
+  // Handle click for 1 bottle card to show upsell modal
+  // Only intercept clicks that are not on interactive elements (buttons)
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Check if the click originated from a button (toggle buttons)
+    const target = e.target as HTMLElement;
+    if (target.closest("button")) {
+      // Let the button handle its own click, don't trigger the upsell modal
+      return;
+    }
+
+    if (isOneBottle && onOneBottleClick) {
+      e.preventDefault();
+      onOneBottleClick(isSubscription);
+    }
+  };
+
   // Renderização dos Cards Normais
   return (
     <a
@@ -280,6 +301,7 @@ const ProductCard = ({
       href={dynamicCheckoutUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleCardClick}
     >
       <div className="bg-gray-100 rounded-t-lg text-center py-1 font-medium text-gray-700 text-sm">
         {tagText}
