@@ -118,7 +118,7 @@ const Header = () => {
           <Badge
             className="bg-[#e30000] hover:bg-[#e30000] text-white h-7 px-2 rounded-md hover:cursor-pointer"
             onClick={() => {
-              window.location.href = "/#buy";
+              window.location.href = "#buy";
             }}
           >
             <span className="font-bold text-[11.1px] tracking-[0] leading-[27px] whitespace-nowrap">
