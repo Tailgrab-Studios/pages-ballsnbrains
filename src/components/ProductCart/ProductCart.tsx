@@ -2,11 +2,14 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import ProductCard from "./ProductCard";
 import { productsData } from "./ProductData";
 import OneBottleUpsellModal from "./OneBottleUpsellModal";
+import SubscriptionUpsellModal from "./SubscriptionUpsellModal";
 
 const ProductCart = () => {
   const [isUpsellModalOpen, setIsUpsellModalOpen] = useState(false);
+  const [isSubscriptionUpsellModalOpen, setIsSubscriptionUpsellModalOpen] = useState(false);
   const [isUpsellEnabled, setIsUpsellEnabled] = useState(false);
   const hasSeenUpsellRef = useRef(false);
+  const hasSeenSubscriptionUpsellRef = useRef(false);
 
   // Check if upsell popup is enabled via meta tag
   useEffect(() => {
@@ -22,13 +25,21 @@ const ProductCart = () => {
   const searchParams = new URLSearchParams(queryString);
   const paramsString = searchParams.toString();
 
-  // URL for the Buy 2 Get 2 Free upsell offer
+  // URL for the Buy 2 Get 2 Free upsell offer (one-time)
   const upsellCheckoutUrl = "https://track.ballsnbrains.com/click/7";
   const dynamicUpsellUrl = paramsString
     ? `${upsellCheckoutUrl}${
         upsellCheckoutUrl.includes("?") ? "&" : "?"
       }${paramsString}`
     : upsellCheckoutUrl;
+
+  // URL for the subscription upsell offer
+  const subscriptionUpsellCheckoutUrl = "https://track.ballsnbrains.com/click/8";
+  const dynamicSubscriptionUpsellUrl = paramsString
+    ? `${subscriptionUpsellCheckoutUrl}${
+        subscriptionUpsellCheckoutUrl.includes("?") ? "&" : "?"
+      }${paramsString}`
+    : subscriptionUpsellCheckoutUrl;
 
   // Find the original 1 bottle checkout URL (one-time)
   const oneBottleProduct = productsData.find((p) =>
@@ -52,9 +63,23 @@ const ProductCart = () => {
 
   const handleOneBottleClick = useCallback(
     (isSubscription: boolean) => {
-      // If subscription is selected, go directly to subscription checkout (no upsell)
+      // If subscription is selected
       if (isSubscription) {
-        window.open(dynamicOneBottleSubscriptionUrl, "_blank");
+        // If upsell is disabled via meta tag, go directly to checkout
+        if (!isUpsellEnabled) {
+          window.open(dynamicOneBottleSubscriptionUrl, "_blank");
+          return;
+        }
+
+        // Check if subscription upsell has already been shown
+        if (hasSeenSubscriptionUpsellRef.current) {
+          // If already shown, go directly to checkout
+          window.open(dynamicOneBottleSubscriptionUrl, "_blank");
+          return;
+        }
+
+        // Show subscription upsell modal for the first time
+        setIsSubscriptionUpsellModalOpen(true);
         return;
       }
 
@@ -81,6 +106,12 @@ const ProductCart = () => {
     // Mark upsell as shown in memory only
     hasSeenUpsellRef.current = true;
     setIsUpsellModalOpen(false);
+  };
+
+  const handleCloseSubscriptionModal = () => {
+    // Mark subscription upsell as shown in memory only
+    hasSeenSubscriptionUpsellRef.current = true;
+    setIsSubscriptionUpsellModalOpen(false);
   };
 
   return (
@@ -140,6 +171,13 @@ const ProductCart = () => {
         onClose={handleCloseModal}
         acceptUrl={dynamicUpsellUrl}
         declineUrl={dynamicOneBottleUrl}
+      />
+
+      <SubscriptionUpsellModal
+        isOpen={isSubscriptionUpsellModalOpen}
+        onClose={handleCloseSubscriptionModal}
+        acceptUrl={dynamicSubscriptionUpsellUrl}
+        declineUrl={dynamicOneBottleSubscriptionUrl}
       />
     </>
   );

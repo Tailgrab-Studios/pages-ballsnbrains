@@ -121,7 +121,7 @@ export const InformationSection = () => {
       image: image07,
       objectFit: "cover" as const,
       objectPosition: "center" as const,
-      title: "7. Over 10,000 Men Chose This TRT Alternative—87% Never Go Back",
+      title: "7. Over 50,000 Men Chose This TRT Alternative—87% Never Go Back",
       descriptionHtml: `
         <p>Men told they're "too young for TRT" or "not low enough"—but feel terrible at 380 ng/dL.</p>
         <p><strong>The journey:</strong></p>
