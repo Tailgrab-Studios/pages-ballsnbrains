@@ -120,64 +120,76 @@ const ProductCard = ({
     return (
       <a
         ref={cardRef}
-        className="block border-4 border-[#C49A43] rounded-2xl hover:scale-105 order-1 md:order-2 text-surface-50 shadow-xl transition-transform duration-300"
+        className="relative block w-full order-1 md:order-2 z-10 transform transition-all duration-300 md:scale-105 hover:scale-[1.02]"
         href={dynamicCheckoutUrl}
         target="_blank"
         rel="noopener noreferrer"
         id="buy"
       >
-        <div className="p-1 bg-white rounded-xl text-ink-700">
-          {/* Badge */}
-          <div className="bg-gradient-to-r from-[#C49A43] to-[#e9aa2d] text-white text-lg font-extrabold text-center py-2 rounded-t-lg shadow-md">
-            <FaStar className="inline-block mr-2" aria-hidden="true" />{" "}
-            {tagText}
+        {/* Floating Badge - Cutting the border */}
+        <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 z-20">
+          <div className="bg-[#C49A43] text-white px-6 py-2 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap ring-4 ring-white">
+            <FaStar className="text-yellow-200 text-sm" />
+            <span className="text-sm font-bold uppercase tracking-wider">
+              {tagText}
+            </span>
           </div>
+        </div>
 
-          {/* Countdown Timer */}
-          {/* Countdown Timer */}
-          <div className="text-white bg-red-600 gap-2 py-3 md:py-3 text-surface-50 text-center flex flex-row md:flex-col lg:flex-row items-center justify-center p-2 md:p-0 md:gap-2">
-            <div className="text-[20px] font-black font-mono tracking-tight max-[374px]:text-[16px]">
-              <ProductCountdownTimer
-                durationSeconds={35 * 60}
-                cardId={`product_${title}`}
-              />
-            </div>
-            {/* Bundles Available Indicator */}
-            {displayBundles && displayBundles > 0 && (
-              <p className=" text-surface-50 text-center font-semibold max-[374px]:text-[14px] text-[16px]">
-                <span className="">{displayBundles}</span> Bundle
-                {displayBundles !== 1 ? "s" : ""} left at this price
-              </p>
-            )}
-          </div>
+        {/* Main Card Container */}
+        <div className="bg-gradient-to-b from-[#F9E4B7] via-[#FFF8E1] to-white rounded-3xl shadow-2xl overflow-hidden border-2 border-[#C49A43] flex flex-col h-full relative hover:shadow-3xl transition-shadow duration-500">
+          {/* Top Spacer for Badge */}
+          <div className="pt-10"></div>
 
           {/* Title & Supply */}
-          <div className="text-center mt-4 text-4xl font-semibold leading-none text-ink-800">
-            {title}
+          <div className="text-center px-4 pb-2">
+            <h3 className="text-4xl font-bold text-ink-900 leading-tight">
+              {title}
+            </h3>
+            <p className="text-ink-500 font-medium uppercase tracking-widest text-sm mt-1">
+              {supply}
+            </p>
           </div>
-          <div className="text-center text-lg uppercase tracking-wide font-medium text-ink-600">
-            {supply}
+
+          {/* Countdown - Integrated but urgent */}
+          <div className="mx-4 mt-3 mb-2">
+            <div className="bg-[#DC2626] text-white rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
+              <div className="font-mono font-black text-xl leading-none flex items-center gap-2">
+                <ProductCountdownTimer
+                  durationSeconds={35 * 60}
+                  cardId={`product_${title}`}
+                />
+              </div>
+              {displayBundles && displayBundles > 0 && (
+                <p className="text-white/90 text-xs font-bold mt-1">
+                  Only {displayBundles} Bundle{displayBundles !== 1 ? "s" : ""}{" "}
+                  left at this price
+                </p>
+              )}
+            </div>
           </div>
+
           {/* Product Image */}
-          <div className="mt-3">
+          <div className="px-2 py-4 flex justify-center w-full">
             <img
               src={imageUrl}
               alt={title + " EreTurbo"}
-              className="max-h-64 object-contain mx-auto drop-shadow-lg"
+              className="w-full h-auto max-h-80 object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
             />
           </div>
+
           {/* Subscription Toggle */}
-          <div className="flex justify-center mt-4 mb-2">
-            <div className="bg-[#585858]/10 rounded-full p-1 flex w-full max-w-xs backdrop-blur">
+          <div className="flex justify-center mt-4 mb-2 px-4 md:px-6 w-full">
+            <div className="bg-[#585858]/10 rounded-full p-1 flex w-full backdrop-blur border border-[#C49A43]/20">
               <button
                 onClick={(e) => {
                   e.preventDefault();
                   setIsSubscription(false);
                 }}
-                className={`w-1/2 py-2 text-sm font-medium rounded-full transition-colors ${
+                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${
                   !isSubscription
-                    ? "bg-white text-ink-800 shadow-sm"
-                    : "text-ink-400"
+                    ? "bg-[#C49A43] text-white shadow-md transform scale-105"
+                    : "text-ink-400 hover:text-ink-600"
                 }`}
               >
                 One-time
@@ -187,84 +199,82 @@ const ProductCard = ({
                   e.preventDefault();
                   setIsSubscription(true);
                 }}
-                className={`w-1/2 py-2 text-sm font-medium rounded-full transition-colors ${
+                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${
                   isSubscription
-                    ? "bg-white text-ink-800 shadow-sm"
-                    : "text-ink-400"
+                    ? "bg-[#C49A43] text-white shadow-md transform scale-105"
+                    : "text-ink-400 hover:text-ink-600"
                 }`}
               >
-                Subscribe & Save {subscriptionDiscount}
+                <span className="hidden sm:inline">Subscribe & Save {subscriptionDiscount}</span>
+                <span className="sm:hidden">Subscribe {subscriptionDiscount}</span>
               </button>
             </div>
           </div>
-          {/* Price */}
-          <div className="flex justify-center mt-3 text-[#C49A43]">
-            <div className="text-6xl font-black">
-              <span className="text-4xl align-top">{priceTopSymbol}</span>
-              {displayPrice}
-            </div>
-            <div className="leading-none my-auto ml-2 font-bold">
-              PER <br />
-              BOTTLE
-            </div>
-          </div>
-          {/* Value Stack */}
-          <div className="flex flex-col gap-2 my-4 px-4 py-3 bg-surface-50/70 rounded-xl backdrop-blur-md w-fit mx-auto text-ink-700">
-            {/* Mostrar benefícios de assinatura ou benefícios normais dependendo da opção selecionada */}
-            {isSubscription &&
-              subscriptionValueProps &&
-              subscriptionValueProps.map((prop, index) => (
-                <div key={index} className="text-sm md:text-lg font-bold">
-                  <FaCheckCircle
-                    className="inline-block text-[#C49A43] mr-2"
-                    aria-hidden="true"
-                  />
-                  {prop}
-                </div>
-              ))}
 
-            {!isSubscription &&
-              valueProps &&
-              valueProps.length > 0 &&
-              valueProps.map((prop, index) => (
-                <div key={index} className="text-sm md:text-lg font-bold">
-                  <FaCheckCircle
-                    className="inline-block text-[#C49A43] mr-2"
-                    aria-hidden="true"
-                  />
-                  {prop}
-                </div>
-              ))}
-          </div>
-          {/* CTA Button */}
-          <div className="px-4 mt-3">
-            <div className="relative w-full py-4 rounded-xl bg-gradient-to-r from-[#C49A43] to-[#e9aa2d] font-extrabold text-2xl tracking-tight transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
-              <span className="flex items-center justify-center gap-2 text-white">
-                <FaShoppingCart aria-hidden="true" />
-                <span>{buttonText}</span>
+          {/* Price Section */}
+          <div className="text-center mt-4">
+            <div className="flex items-center justify-center gap-1 text-[#C49A43] leading-none">
+              <span className="text-3xl font-bold align-top mt-2">
+                {priceTopSymbol}
               </span>
-              <span className="absolute inset-0 rounded-xl ring-2 ring-highlight-200/70 opacity-0 hover:opacity-100 transition"></span>
+              <span className="text-6xl font-black tracking-tighter drop-shadow-sm">
+                {displayPrice}
+              </span>
             </div>
-            <p className="text-center mt-2 text-xs flex items-center justify-center gap-1 text-ink-600">
-              <FaLock aria-hidden="true" /> Secure Checkout • 256-bit SSL
+            <p className="text-ink-400 text-xs font-bold uppercase tracking-wide mt-1">
+              Per Bottle
             </p>
           </div>
-          {!isSubscription ? (
-            <div className="mt-4 text-center text-sm text-ink-600">
-              Total: <b className="text-[#C49A43]">{displayTotal}</b>
+
+          {/* Value Props */}
+          <div className="px-8 my-4">
+            <div className="space-y-3">
+              {(isSubscription ? subscriptionValueProps : valueProps)?.map(
+                (prop, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-3 text-ink-700 text-sm font-medium"
+                  >
+                    <FaCheckCircle className="text-[#C49A43] text-lg shrink-0 mt-0.5 animate-pulse" />
+                    <span>{prop}</span>
+                  </div>
+                )
+              )}
             </div>
-          ) : (
-            <div className="mt-4 text-center text-sm text-ink-600">
-              Total:{" "}
-              <span className="line-through decoration-primary-600/60">
-                {oldTotal}
-              </span>{" "}
-              <b className="text-[#C49A43]">{displayTotal}</b>
+          </div>
+
+          {/* CTA Button */}
+          <div className="px-6 pb-2 mt-auto">
+            <div className="group relative w-full bg-gradient-to-r from-[#C49A43] to-[#e9aa2d] rounded-xl p-4 shadow-lg shadow-orange-200/50 transition-all duration-300 hover:shadow-orange-300/70 hover:-translate-y-1 hover:scale-105">
+              <div className="flex items-center justify-center gap-3 text-white font-extrabold text-xl md:text-2xl tracking-tight">
+                <FaShoppingCart className="text-white/90 group-hover:animate-bounce" />
+                <span>{buttonText}</span>
+              </div>
+              <div className="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
-          )}
-          {/* Free Shipping */}
-          <div className="text-center mt-2 text-lg font-bold text-[#C49A43]">
-            {currentShippingInfo}
+
+            <div className="flex items-center justify-center gap-2 mt-3 text-xs text-ink-400 font-medium">
+              <FaLock className="text-green-500" />
+              <span>Secure 256-bit SSL Encryption</span>
+            </div>
+          </div>
+
+          {/* Total & Shipping */}
+          <div className="bg-surface-50 p-4 text-center border-t border-surface-200 mt-2">
+            <div className="text-sm text-ink-600 mb-1">
+              Total:
+              {isSubscription && (
+                <span className="line-through text-ink-400 mx-1">
+                  {oldTotal}
+                </span>
+              )}
+              <span className="font-bold text-ink-900 text-lg">
+                {displayTotal}
+              </span>
+            </div>
+            <div className="text-[#C49A43] font-black text-sm uppercase tracking-wide">
+              {currentShippingInfo}
+            </div>
           </div>
         </div>
       </a>

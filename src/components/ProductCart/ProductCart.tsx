@@ -131,7 +131,7 @@ const ProductCart = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
             {productsData.map((product, index) => (
               <ProductCard
                 key={index}
