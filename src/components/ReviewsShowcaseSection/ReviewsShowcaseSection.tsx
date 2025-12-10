@@ -893,7 +893,7 @@ const ReviewsShowcaseSection: React.FC<ReviewsShowcaseSectionProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {[
                   {
-                    percent: "10,000+",
+                    percent: "50,000+",
                     text: "men have transformed their hormones",
                   },
                   {
