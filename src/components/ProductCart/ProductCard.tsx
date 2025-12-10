@@ -91,6 +91,14 @@ const ProductCard = ({
     };
   }, [bundlesAvailable]);
 
+  // Helper function to append query parameters to a URL
+  const appendQueryParams = (url: string | undefined, params: string): string => {
+    if (!url) return "";
+    if (!params) return url;
+    const separator = url.includes("?") ? "&" : "?";
+    return `${url}${separator}${params}`;
+  };
+
   const queryString = window.location.search;
   const searchParams = new URLSearchParams(queryString);
   const paramsString = searchParams.toString();
@@ -100,11 +108,7 @@ const ProductCard = ({
     ? subscriptionCheckoutUrl
     : checkoutUrl;
 
-  const dynamicCheckoutUrl = paramsString
-    ? `${activeCheckoutUrl}${
-        activeCheckoutUrl?.includes("?") ? "&" : "?"
-      }${paramsString}`
-    : activeCheckoutUrl;
+  const dynamicCheckoutUrl = appendQueryParams(activeCheckoutUrl, paramsString);
 
   // Determinar qual preço exibir com base na opção selecionada
   const displayPrice = isSubscription

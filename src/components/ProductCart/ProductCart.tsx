@@ -20,6 +20,13 @@ const ProductCart = () => {
     setIsUpsellEnabled(isEnabled);
   }, []);
 
+  // Helper function to append query parameters to a URL
+  const appendQueryParams = (url: string, params: string): string => {
+    if (!params) return url;
+    const separator = url.includes("?") ? "&" : "?";
+    return `${url}${separator}${params}`;
+  };
+
   // Build checkout URL with current query params
   const queryString = window.location.search;
   const searchParams = new URLSearchParams(queryString);
@@ -27,39 +34,23 @@ const ProductCart = () => {
 
   // URL for the Buy 2 Get 2 Free upsell offer (one-time)
   const upsellCheckoutUrl = "https://track.ballsnbrains.com/click/7";
-  const dynamicUpsellUrl = paramsString
-    ? `${upsellCheckoutUrl}${
-        upsellCheckoutUrl.includes("?") ? "&" : "?"
-      }${paramsString}`
-    : upsellCheckoutUrl;
+  const dynamicUpsellUrl = appendQueryParams(upsellCheckoutUrl, paramsString);
 
   // URL for the subscription upsell offer
   const subscriptionUpsellCheckoutUrl = "https://track.ballsnbrains.com/click/8";
-  const dynamicSubscriptionUpsellUrl = paramsString
-    ? `${subscriptionUpsellCheckoutUrl}${
-        subscriptionUpsellCheckoutUrl.includes("?") ? "&" : "?"
-      }${paramsString}`
-    : subscriptionUpsellCheckoutUrl;
+  const dynamicSubscriptionUpsellUrl = appendQueryParams(subscriptionUpsellCheckoutUrl, paramsString);
 
   // Find the original 1 bottle checkout URL (one-time)
   const oneBottleProduct = productsData.find((p) =>
     p.title.includes("2 BOTTLE")
   );
   const oneBottleCheckoutUrl = oneBottleProduct?.checkoutUrl || "";
-  const dynamicOneBottleUrl = paramsString
-    ? `${oneBottleCheckoutUrl}${
-        oneBottleCheckoutUrl.includes("?") ? "&" : "?"
-      }${paramsString}`
-    : oneBottleCheckoutUrl;
+  const dynamicOneBottleUrl = appendQueryParams(oneBottleCheckoutUrl, paramsString);
 
   // Find the original 1 bottle subscription checkout URL
   const oneBottleSubscriptionUrl =
     oneBottleProduct?.subscriptionCheckoutUrl || "";
-  const dynamicOneBottleSubscriptionUrl = paramsString
-    ? `${oneBottleSubscriptionUrl}${
-        oneBottleSubscriptionUrl.includes("?") ? "&" : "?"
-      }${paramsString}`
-    : oneBottleSubscriptionUrl;
+  const dynamicOneBottleSubscriptionUrl = appendQueryParams(oneBottleSubscriptionUrl, paramsString);
 
   const handleOneBottleClick = useCallback(
     (isSubscription: boolean) => {
