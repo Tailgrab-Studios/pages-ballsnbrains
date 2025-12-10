@@ -1,6 +1,6 @@
-import { InformationSection } from "./components/InformationsSection/InformationSection";
-import Header from "./components/Header/Header";
-import { HighlightSection } from "./components/HightLightSession/HightLightSession";
+// import { InformationSection } from "./components/InformationsSection/InformationSection";
+// import Header from "./components/Header/Header";
+// import { HighlightSection } from "./components/HightLightSession/HightLightSession";
 import DailyRitualSection from "./components/DailyRitualSection";
 import ScienceFormulaSection from "./components/ScienceFormulaSection";
 import HydrationBenefitsSection from "./components/HydrationBenefitsSection";
@@ -27,11 +27,11 @@ function App() {
 
   return (
     <>
-      <Header />
-      <InformationSection />
-      <div className="max-w-[1100px] mx-auto px-4 md:px-0">
+      {/* <Header /> */}
+      {/* <InformationSection /> */}
+      {/* <div className="max-w-[1100px] mx-auto px-4 md:px-0">
         <HighlightSection />
-      </div>
+      </div> */}
       <ProductCart />
       <HydrationBenefitsSection />
       <ScienceFormulaSection />
