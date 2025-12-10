@@ -21,7 +21,7 @@ export const HighlightSection = () => {
               <div className="w-full flex flex-col items-center text-center animate-fade-in [--animation-delay:400ms]">
                 <div className="animate-fade-in [--animation-delay:200ms]">
                   <p className="font-bold text-[#C49A43] text-sm md:text-base tracking-[0] leading-[19.2px] mb-2">
-                    Special BLACK FRIDAY Offer With Your First Order
+                    Special Holiday Offer With Your First Order
                   </p>
                 </div>
 
