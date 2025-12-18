@@ -132,6 +132,7 @@ const ProductCart = () => {
                 pricePerBottle={product.pricePerBottle}
                 subscriptionPricePerBottle={product.subscriptionPricePerBottle}
                 subscriptionDiscount={product.subscriptionDiscount}
+                emailDiscount={product.emailDiscount}
                 oldTotal={product.oldTotal}
                 newTotal={product.newTotal}
                 subscriptionTotal={product.subscriptionTotal}

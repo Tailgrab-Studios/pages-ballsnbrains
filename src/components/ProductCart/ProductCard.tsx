@@ -9,6 +9,7 @@ interface ProductCardProps {
   pricePerBottle: string;
   subscriptionPricePerBottle?: string;
   subscriptionDiscount?: string;
+  emailDiscount?: string;
   oldTotal: string;
   newTotal: string;
   subscriptionTotal?: string;
@@ -33,6 +34,7 @@ const ProductCard = ({
   pricePerBottle,
   subscriptionPricePerBottle,
   subscriptionDiscount,
+  emailDiscount,
   oldTotal,
   newTotal,
   subscriptionTotal,
@@ -99,6 +101,33 @@ const ProductCard = ({
     return `${url}${separator}${params}`;
   };
 
+  // Helper function to extract discount percentage from emailDiscount string (e.g., "20% OFF" => 20)
+  const getDiscountPercentage = (discount: string | undefined): number => {
+    if (!discount) return 0;
+    const match = discount.match(/(\d+)%/);
+    return match ? parseInt(match[1], 10) : 0;
+  };
+
+  // Helper function to apply discount to a price
+  const applyDiscount = (price: string | undefined, discountPercent: number): string => {
+    if (!price || discountPercent === 0) return price || "";
+    const numericPrice = parseFloat(price.replace(/[^0-9.]/g, ""));
+    if (isNaN(numericPrice)) return price;
+    const discountedPrice = numericPrice * (1 - discountPercent / 100);
+    return discountedPrice.toFixed(2);
+  };
+
+  // Helper function to apply discount to total (with $ sign)
+  const applyDiscountToTotal = (total: string | undefined, discountPercent: number): string => {
+    if (!total || discountPercent === 0) return total || "";
+    const numericTotal = parseFloat(total.replace(/[^0-9.]/g, ""));
+    if (isNaN(numericTotal)) return total;
+    const discountedTotal = numericTotal * (1 - discountPercent / 100);
+    return `$${discountedTotal.toFixed(0)}`;
+  };
+
+  const discountPercent = getDiscountPercentage(emailDiscount);
+
   const queryString = window.location.search;
   const searchParams = new URLSearchParams(queryString);
   const paramsString = searchParams.toString();
@@ -111,10 +140,38 @@ const ProductCard = ({
   const dynamicCheckoutUrl = appendQueryParams(activeCheckoutUrl, paramsString);
 
   // Determinar qual preço exibir com base na opção selecionada
-  const displayPrice = isSubscription
+  const basePrice = isSubscription
     ? subscriptionPricePerBottle
     : pricePerBottle;
-  const displayTotal = isSubscription ? subscriptionTotal : newTotal;
+  const baseTotal = isSubscription ? subscriptionTotal : newTotal;
+
+  // Apply email discount to prices
+  const displayPrice = discountPercent > 0 ? applyDiscount(basePrice, discountPercent) : basePrice;
+  const displayTotal = discountPercent > 0 ? applyDiscountToTotal(baseTotal, discountPercent) : baseTotal;
+  const originalPrice = basePrice; // Keep original for strikethrough
+  const originalTotal = baseTotal; // Keep original for strikethrough
+
+  // Calculate subscription discount percentage automatically
+  // Compare discounted one-time price vs discounted subscription price
+  const calculateSubscriptionDiscount = (): string => {
+    const oneTimePrice = parseFloat(pricePerBottle?.replace(/[^0-9.]/g, "") || "0");
+    const subPrice = parseFloat(subscriptionPricePerBottle?.replace(/[^0-9.]/g, "") || "0");
+
+    if (oneTimePrice === 0 || subPrice === 0 || subPrice >= oneTimePrice) {
+      return subscriptionDiscount || "";
+    }
+
+    // Apply email discount to both prices first
+    const discountedOneTime = oneTimePrice * (1 - discountPercent / 100);
+    const discountedSub = subPrice * (1 - discountPercent / 100);
+
+    // Calculate the % difference
+    const savings = Math.round(((discountedOneTime - discountedSub) / discountedOneTime) * 100);
+    return `${savings}%`;
+  };
+
+  const calculatedSubscriptionDiscount = calculateSubscriptionDiscount();
+
   // Determine which shipping info to show depending on subscription toggle
   const currentShippingInfo = isSubscription
     ? shippingInfoSubscribe || shippingInfo
@@ -173,8 +230,27 @@ const ProductCard = ({
             </div>
           </div>
 
-          {/* Product Image */}
-          <div className="px-2 py-4 flex justify-center w-full">
+          {/* Product Image with Email Discount Badge */}
+          <div className="px-2 py-4 flex justify-center w-full relative">
+            {/* Email Discount Ribbon Badge */}
+            {emailDiscount && (
+              <div className="absolute top-2 right-2 z-20">
+                <div className="relative">
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-red-500 blur-lg opacity-50 animate-pulse rounded-lg"></div>
+                  {/* Badge */}
+                  <div className="relative bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-4 py-2 rounded-lg shadow-xl transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                    <div className="flex flex-col items-center">
+                      <span className="text-xs font-bold uppercase tracking-wider opacity-90">Email Exclusive</span>
+                      <span className="text-2xl font-black leading-none drop-shadow-md">{emailDiscount}</span>
+                    </div>
+                    {/* Sparkle decorations */}
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-300 rounded-full animate-ping opacity-75"></div>
+                    <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+              </div>
+            )}
             <img
               src={imageUrl}
               alt={title + " EreTurbo"}
@@ -190,11 +266,10 @@ const ProductCard = ({
                   e.preventDefault();
                   setIsSubscription(false);
                 }}
-                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${
-                  !isSubscription
-                    ? "bg-[#C49A43] text-white shadow-md transform scale-105"
-                    : "text-ink-400 hover:text-ink-600"
-                }`}
+                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${!isSubscription
+                  ? "bg-[#C49A43] text-white shadow-md transform scale-105"
+                  : "text-ink-400 hover:text-ink-600"
+                  }`}
               >
                 One-time
               </button>
@@ -203,20 +278,25 @@ const ProductCard = ({
                   e.preventDefault();
                   setIsSubscription(true);
                 }}
-                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${
-                  isSubscription
-                    ? "bg-[#C49A43] text-white shadow-md transform scale-105"
-                    : "text-ink-400 hover:text-ink-600"
-                }`}
+                className={`w-1/2 py-2 px-2 text-xs md:text-sm font-medium rounded-full transition-all duration-300 ${isSubscription
+                  ? "bg-[#C49A43] text-white shadow-md transform scale-105"
+                  : "text-ink-400 hover:text-ink-600"
+                  }`}
               >
-                <span className="hidden sm:inline">Subscribe & Save {subscriptionDiscount}</span>
-                <span className="sm:hidden">Subscribe {subscriptionDiscount}</span>
+                <span className="hidden sm:inline">Subscribe & Save {calculatedSubscriptionDiscount}</span>
+                <span className="sm:hidden">Subscribe {calculatedSubscriptionDiscount}</span>
               </button>
             </div>
           </div>
 
           {/* Price Section */}
           <div className="text-center mt-4">
+            {/* Show original price crossed out if there's a discount */}
+            {discountPercent > 0 && (
+              <div className="text-ink-400 text-lg line-through mb-1">
+                {priceTopSymbol}{originalPrice}
+              </div>
+            )}
             <div className="flex items-center justify-center gap-1 text-[#C49A43] leading-none">
               <span className="text-3xl font-bold align-top mt-2">
                 {priceTopSymbol}
@@ -267,9 +347,10 @@ const ProductCard = ({
           <div className="bg-surface-50 p-4 text-center border-t border-surface-200 mt-2">
             <div className="text-sm text-ink-600 mb-1">
               Total:
-              {isSubscription && (
+              {/* Show original total crossed out if there's email discount or subscription */}
+              {(isSubscription || discountPercent > 0) && (
                 <span className="line-through text-ink-400 mx-1">
-                  {oldTotal}
+                  {discountPercent > 0 ? originalTotal : oldTotal}
                 </span>
               )}
               <span className="font-bold text-ink-900 text-lg">
@@ -307,11 +388,10 @@ const ProductCard = ({
   // Renderização dos Cards Normais
   return (
     <a
-      className={`bg-white block border border-gray-300 rounded-lg p-1 hover:shadow-md transition-shadow ${
-        title && title.includes("4 BOTTLES")
-          ? "order-2 md:order-1"
-          : "order-3 md:order-3"
-      }`}
+      className={`bg-white block border border-gray-300 rounded-lg p-1 hover:shadow-md transition-shadow ${title && title.includes("4 BOTTLES")
+        ? "order-2 md:order-1"
+        : "order-3 md:order-3"
+        }`}
       href={dynamicCheckoutUrl}
       target="_blank"
       rel="noopener noreferrer"
@@ -329,11 +409,33 @@ const ProductCard = ({
         {supply}
       </div>
 
-      <img
-        src={imageUrl}
-        alt={title + " EreTurbo"}
-        className="max-h-60 object-cover mx-auto mt-2"
-      />
+      {/* Product Image with Email Discount Badge */}
+      <div className="relative mx-auto mt-2">
+        {/* Email Discount Ribbon Badge */}
+        {emailDiscount && (
+          <div className="absolute top-0 right-0 z-20">
+            <div className="relative">
+              {/* Glow effect */}
+              <div className="absolute inset-0 bg-red-500 blur-md opacity-40 animate-pulse rounded-lg"></div>
+              {/* Badge */}
+              <div className="relative bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-3 py-1.5 rounded-lg shadow-lg transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                <div className="flex flex-col items-center">
+                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-90">Email Exclusive</span>
+                  <span className="text-lg font-black leading-none drop-shadow-md">{emailDiscount}</span>
+                </div>
+                {/* Sparkle decorations */}
+                <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-300 rounded-full animate-ping opacity-75"></div>
+                <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        )}
+        <img
+          src={imageUrl}
+          alt={title + " EreTurbo"}
+          className="max-h-60 object-cover mx-auto"
+        />
+      </div>
 
       {/* Subscription Toggle */}
       <div className="flex justify-center mt-3 mb-2">
@@ -343,11 +445,10 @@ const ProductCard = ({
               e.preventDefault();
               setIsSubscription(false);
             }}
-            className={`w-1/2 py-2 text-xs font-medium rounded-full transition-colors ${
-              !isSubscription
-                ? "bg-white text-gray-800 shadow-sm"
-                : "text-gray-500"
-            }`}
+            className={`w-1/2 py-2 text-xs font-medium rounded-full transition-colors ${!isSubscription
+              ? "bg-white text-gray-800 shadow-sm"
+              : "text-gray-500"
+              }`}
           >
             One-time
           </button>
@@ -356,27 +457,34 @@ const ProductCard = ({
               e.preventDefault();
               setIsSubscription(true);
             }}
-            className={`w-1/2 py-2 text-xs font-medium rounded-full transition-colors ${
-              isSubscription
-                ? "bg-white text-gray-800 shadow-sm font-semibold"
-                : "text-gray-500"
-            }`}
+            className={`w-1/2 py-2 text-xs font-medium rounded-full transition-colors ${isSubscription
+              ? "bg-white text-gray-800 shadow-sm font-semibold"
+              : "text-gray-500"
+              }`}
           >
-            Subscribe & Save {subscriptionDiscount}
+            Subscribe & Save {calculatedSubscriptionDiscount}
           </button>
         </div>
       </div>
 
-      <div className="flex justify-center my-3 text-ink-900">
-        <div className="text-5xl font-semibold text-gray-800">
-          <span className="text-4xl align-top text-gray-800">
-            {priceTopSymbol}
-          </span>
-          {displayPrice}
-        </div>
-        <div className="leading-none my-auto ml-1 font-medium text-gray-600 text-sm">
-          PER <br />
-          BOTTLE
+      <div className="flex flex-col items-center justify-center my-3 text-ink-900">
+        {/* Show original price crossed out if there's a discount */}
+        {discountPercent > 0 && (
+          <div className="text-gray-400 text-sm line-through">
+            {priceTopSymbol}{originalPrice}
+          </div>
+        )}
+        <div className="flex items-center">
+          <div className="text-5xl font-semibold text-gray-800">
+            <span className="text-4xl align-top text-gray-800">
+              {priceTopSymbol}
+            </span>
+            {displayPrice}
+          </div>
+          <div className="leading-none my-auto ml-1 font-medium text-gray-600 text-sm">
+            PER <br />
+            BOTTLE
+          </div>
         </div>
       </div>
 
@@ -425,26 +533,24 @@ const ProductCard = ({
         </div>
       </div>
 
-      {!isSubscription ? (
-        <div className="mt-3 text-center text-xs text-gray-600">
-          Total: <b className="text-gray-800">{displayTotal}</b>
-        </div>
-      ) : (
-        <div className="mt-3 text-center text-xs text-gray-600">
-          Total:{" "}
-          <span className="line-through decoration-gray-400/60">
-            {oldTotal}
-          </span>{" "}
-          <b className="text-gray-800">{displayTotal}</b>
-        </div>
-      )}
+      {/* Total section with discount */}
+      <div className="mt-3 text-center text-xs text-gray-600">
+        Total:{" "}
+        {(isSubscription || discountPercent > 0) && (
+          <>
+            <span className="line-through decoration-gray-400/60">
+              {discountPercent > 0 ? originalTotal : oldTotal}
+            </span>{" "}
+          </>
+        )}
+        <b className="text-gray-800">{displayTotal}</b>
+      </div>
 
       <div
-        className={`text-center mt-2 text-xs font-medium ${
-          currentShippingInfo && currentShippingInfo.includes("FREE")
-            ? "text-gray-600"
-            : "text-gray-500"
-        }`}
+        className={`text-center mt-2 text-xs font-medium ${currentShippingInfo && currentShippingInfo.includes("FREE")
+          ? "text-gray-600"
+          : "text-gray-500"
+          }`}
       >
         {/* Adiciona <span> se for frete grátis para replicar a cor, senão mostra o texto como está */}
         {currentShippingInfo && currentShippingInfo.includes("FREE") ? (
