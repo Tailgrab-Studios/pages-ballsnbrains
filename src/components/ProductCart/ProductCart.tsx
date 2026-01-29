@@ -6,7 +6,8 @@ import SubscriptionUpsellModal from "./SubscriptionUpsellModal";
 
 const ProductCart = () => {
   const [isUpsellModalOpen, setIsUpsellModalOpen] = useState(false);
-  const [isSubscriptionUpsellModalOpen, setIsSubscriptionUpsellModalOpen] = useState(false);
+  const [isSubscriptionUpsellModalOpen, setIsSubscriptionUpsellModalOpen] =
+    useState(false);
   const [isUpsellEnabled, setIsUpsellEnabled] = useState(false);
   const hasSeenUpsellRef = useRef(false);
   const hasSeenSubscriptionUpsellRef = useRef(false);
@@ -14,18 +15,11 @@ const ProductCart = () => {
   // Check if upsell popup is enabled via meta tag
   useEffect(() => {
     const metaTag = document.querySelector<HTMLMetaElement>(
-      'meta[name="upsell-popup-enabled"]'
+      'meta[name="upsell-popup-enabled"]',
     );
     const isEnabled = metaTag?.content?.toLowerCase() === "true";
     setIsUpsellEnabled(isEnabled);
   }, []);
-
-  // Helper function to append query parameters to a URL
-  const appendQueryParams = (url: string, params: string): string => {
-    if (!params) return url;
-    const separator = url.includes("?") ? "&" : "?";
-    return `${url}${separator}${params}`;
-  };
 
   // Build checkout URL with current query params
   const queryString = window.location.search;
@@ -33,24 +27,40 @@ const ProductCart = () => {
   const paramsString = searchParams.toString();
 
   // URL for the Buy 2 Get 2 Free upsell offer (one-time)
-  const upsellCheckoutUrl = "https://track.ballsnbrains.com/click/7";
-  const dynamicUpsellUrl = appendQueryParams(upsellCheckoutUrl, paramsString);
+  const upsellCheckoutUrl = "https://lp.ballsnbrains.com/click/7";
+  const dynamicUpsellUrl = paramsString
+    ? `${upsellCheckoutUrl}${
+        upsellCheckoutUrl.includes("?") ? "&" : "?"
+      }${paramsString}`
+    : upsellCheckoutUrl;
 
   // URL for the subscription upsell offer
-  const subscriptionUpsellCheckoutUrl = "https://track.ballsnbrains.com/click/8";
-  const dynamicSubscriptionUpsellUrl = appendQueryParams(subscriptionUpsellCheckoutUrl, paramsString);
+  const subscriptionUpsellCheckoutUrl = "https://lp.ballsnbrains.com/click/8";
+  const dynamicSubscriptionUpsellUrl = paramsString
+    ? `${subscriptionUpsellCheckoutUrl}${
+        subscriptionUpsellCheckoutUrl.includes("?") ? "&" : "?"
+      }${paramsString}`
+    : subscriptionUpsellCheckoutUrl;
 
   // Find the original 1 bottle checkout URL (one-time)
   const oneBottleProduct = productsData.find((p) =>
-    p.title.includes("2 BOTTLE")
+    p.title.includes("1 POUCH"),
   );
   const oneBottleCheckoutUrl = oneBottleProduct?.checkoutUrl || "";
-  const dynamicOneBottleUrl = appendQueryParams(oneBottleCheckoutUrl, paramsString);
+  const dynamicOneBottleUrl = paramsString
+    ? `${oneBottleCheckoutUrl}${
+        oneBottleCheckoutUrl.includes("?") ? "&" : "?"
+      }${paramsString}`
+    : oneBottleCheckoutUrl;
 
   // Find the original 1 bottle subscription checkout URL
   const oneBottleSubscriptionUrl =
     oneBottleProduct?.subscriptionCheckoutUrl || "";
-  const dynamicOneBottleSubscriptionUrl = appendQueryParams(oneBottleSubscriptionUrl, paramsString);
+  const dynamicOneBottleSubscriptionUrl = paramsString
+    ? `${oneBottleSubscriptionUrl}${
+        oneBottleSubscriptionUrl.includes("?") ? "&" : "?"
+      }${paramsString}`
+    : oneBottleSubscriptionUrl;
 
   const handleOneBottleClick = useCallback(
     (isSubscription: boolean) => {
@@ -90,7 +100,7 @@ const ProductCart = () => {
       // Show modal for the first time (one-time purchase only)
       setIsUpsellModalOpen(true);
     },
-    [dynamicOneBottleUrl, dynamicOneBottleSubscriptionUrl, isUpsellEnabled]
+    [dynamicOneBottleUrl, dynamicOneBottleSubscriptionUrl, isUpsellEnabled],
   );
 
   const handleCloseModal = () => {
@@ -106,13 +116,13 @@ const ProductCart = () => {
   };
 
   return (
-    <>
+    <div className="style-isolate">
       <section
         id="comprar"
-        className="p-4 md:p-8 bg-[#585858]/5 py-12 lg:py-18"
+        className="pt-12 pb-12 md:pb-24 overflow-hidden"
         aria-labelledby="product-title"
       >
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-10">
             <h2
               id="product-title"
@@ -122,7 +132,7 @@ const ProductCart = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 md:gap-8 md:px-6">
             {productsData.map((product, index) => (
               <ProductCard
                 key={index}
@@ -132,7 +142,6 @@ const ProductCart = () => {
                 pricePerBottle={product.pricePerBottle}
                 subscriptionPricePerBottle={product.subscriptionPricePerBottle}
                 subscriptionDiscount={product.subscriptionDiscount}
-                emailDiscount={product.emailDiscount}
                 oldTotal={product.oldTotal}
                 newTotal={product.newTotal}
                 subscriptionTotal={product.subscriptionTotal}
@@ -144,11 +153,15 @@ const ProductCart = () => {
                 isFeatured={product.isFeatured}
                 buttonText={product.buttonText}
                 priceTopSymbol={product.priceTopSymbol}
-                valueProps={product.valueProps || []}
-                subscriptionValueProps={product.subscriptionValueProps || []}
+                valueProps={product.valueProps ? [...product.valueProps] : []}
+                subscriptionValueProps={
+                  product.subscriptionValueProps
+                    ? [...product.subscriptionValueProps]
+                    : []
+                }
                 bundlesAvailable={12}
                 onOneBottleClick={
-                  product.title.includes("2 BOTTLE")
+                  product.title.includes("1 POUCH")
                     ? handleOneBottleClick
                     : undefined
                 }
@@ -171,7 +184,7 @@ const ProductCart = () => {
         acceptUrl={dynamicSubscriptionUpsellUrl}
         declineUrl={dynamicOneBottleSubscriptionUrl}
       />
-    </>
+    </div>
   );
 };
 

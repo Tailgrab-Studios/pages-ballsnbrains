@@ -1,53 +1,28 @@
-import OneBottle from "../../assets/images/bottle/1bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import TwoBottles from "../../assets/images/bottle/2bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
-import ThreeBottles from "../../assets/images/bottle/3bundle.webp?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import OneBottle from "@/assets/images/bottle/1pouch-balls.png";
+import TwoBottles from "@/assets/images/bottle/2pouch-balls.png";
+import ThreeBottles from "@/assets/images/bottle/3pouch-balls.png";
 
-/**
- * @typedef {Object} Product
- * @property {string} tagText
- * @property {string} title
- * @property {string} supply
- * @property {string} pricePerBottle - Base price per bottle
- * @property {string} subscriptionPricePerBottle - Price per bottle with subscription
- * @property {string} subscriptionDiscount - Percentage discount for subscription
- * @property {string} oldTotal - Original total price
- * @property {string} newTotal - Discounted total price (one-time purchase)
- * @property {string} subscriptionTotal - Discounted total price with subscription
- * @property {string} shippingInfo
- * @property {string} shippingInfoSubscribe - Shipping information when subscribing
- * @property {string} imageUrl
- * @property {string} checkoutUrl - URL for one-time purchase
- * @property {string} subscriptionCheckoutUrl - URL for subscription purchase
- * @property {boolean} isFeatured
- * @property {string} buttonText
- * @property {string} priceTopSymbol
- * @property {Object[]} valueProps
- * @property {string} savings
- * @property {Object[]} subscriptionValueProps - Additional benefits for subscription
- */
+// ============================================
+// CONFIGURAÇÃO BASE - EDITE APENAS AQUI
+// ============================================
 
-export const productsData = [
-  // 3 BOTTLES (FEATURED)
+/** Preço original de 1 pouch (preço de referência para cálculo de desconto) */
+const ORIGINAL_PRICE_PER_POUCH = 69;
+
+/** Configuração base dos produtos */
+const PRODUCTS_CONFIG = [
   {
+    quantity: 3,
+    pricePerPouch: 59, // Preço por pouch na compra única
+    subscriptionPricePerPouch: 39, // Preço por pouch na assinatura
     tagText: "BALLS TO THE WALL",
-    title: "6 BOTTLES",
     supply: "90 DAY SUPPLY",
-    pricePerBottle: "29.50",
-    subscriptionPricePerBottle: "19.50", // 20% discount
-    subscriptionDiscount: "34%",
-    emailDiscount: "20% OFF",
-    oldTotal: "$177",
-    newTotal: "$177",
-    subscriptionTotal: "$117",
     shippingInfo: "+ FREE SHIPPING",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: ThreeBottles,
-    checkoutUrl: "https://links.ballsnbrains.com/go/3-bundle-fuel-x-pump-onetime-email-2-20off-mjbncwty",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/3-bundle-fuel-x-pump-subscribe-email-2-20off-mjbngzmp",
+    checkoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-onetime-emailpage-1-mkyz948v?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzcdtd?reffer=email-page-tmc",
     isFeatured: true,
-    buttonText: "ORDER NOW",
-    priceTopSymbol: "$",
-    savings: "$150",
     valueProps: ["60-Days Money Back Guarantee", "Free Shipping"],
     subscriptionValueProps: [
       "Auto-Delivery Every 90 Days",
@@ -56,54 +31,37 @@ export const productsData = [
       "Cancel Anytime",
     ],
   },
-  // 1 BOTTLE (BASIC)
   {
+    quantity: 1,
+    pricePerPouch: 69, // Preço por pouch na compra única
+    subscriptionPricePerPouch: 49, // Preço por pouch na assinatura
     tagText: "JUST THE TIP",
-    title: "2 BOTTLES",
     supply: "30 DAY SUPPLY",
-    pricePerBottle: "34.50",
-    subscriptionPricePerBottle: "24.50", // 15% discount
-    subscriptionDiscount: "29%",
-    emailDiscount: "10% OFF",
-    oldTotal: "$69",
-    newTotal: "$69",
-    subscriptionTotal: "$49",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ SHIPPING!",
     imageUrl: OneBottle,
-    checkoutUrl: "https://links.ballsnbrains.com/go/1-bundle-fuel-x-pump-onetime-email-2-10off-mjbn98je",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/1-bundle-fuel-x-pump-subscribe-email-2-10off-mjbnflah",
+    checkoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-onetime-emailpage-1-mkyz85p0?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzba0s?reffer=email-page-tmc",
     isFeatured: false,
-    buttonText: "ORDER NOW",
-    priceTopSymbol: "$",
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
       "Auto-Delivery Every 30 Days",
-      "Free Shipping",
       "365-Days Money Back Guarantee",
       "Cancel Anytime",
     ],
   },
-  // 2 BOTTLES (POPULAR)
   {
+    quantity: 2,
+    pricePerPouch: 64, // Preço por pouch na compra única
+    subscriptionPricePerPouch: 44, // Preço por pouch na assinatura
     tagText: "GOING DEEP",
-    title: "4 BOTTLES",
     supply: "60 DAY SUPPLY",
-    pricePerBottle: "32",
-    subscriptionPricePerBottle: "22", // 17% discount
-    subscriptionDiscount: "31%",
-    emailDiscount: "15% OFF",
-    oldTotal: "$128",
-    newTotal: "$128",
-    subscriptionTotal: "$88",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: TwoBottles,
-    checkoutUrl: "https://links.ballsnbrains.com/go/2-bundle-fuel-x-pump-onetime-email-2-15off-mjbna8vf",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/2-bundle-fuel-x-pump-subscribe-email-2-15off-mjbngfev",
+    checkoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-onetime-emailpage-1-mkyz8rf8?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzbruw?reffer=email-page-tmc",
     isFeatured: false,
-    buttonText: "ORDER NOW",
-    priceTopSymbol: "$",
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
       "Auto-Delivery Every 60 days",
@@ -112,4 +70,72 @@ export const productsData = [
       "Cancel Anytime",
     ],
   },
-];
+] as const;
+
+// ============================================
+// FUNÇÕES DE CÁLCULO AUTOMÁTICO
+// ============================================
+
+/** Formata número para preço (sem casas decimais se for inteiro) */
+const formatPrice = (price: number): string => {
+  return price % 1 === 0 ? price.toString() : price.toFixed(2);
+};
+
+/** Calcula porcentagem de desconto */
+const calculateDiscountPercentage = (
+  originalPrice: number,
+  discountedPrice: number,
+): string => {
+  const discount = ((originalPrice - discountedPrice) / originalPrice) * 100;
+  return `${Math.round(discount)}%`;
+};
+
+/** Calcula economia total */
+const calculateSavings = (
+  originalTotal: number,
+  discountedTotal: number,
+): string => {
+  return `$${originalTotal - discountedTotal}`;
+};
+
+/** Gera título do produto baseado na quantidade */
+const generateTitle = (quantity: number): string => {
+  return quantity === 1 ? "1 POUCH" : `${quantity} POUCHES`;
+};
+
+// ============================================
+// DADOS GERADOS AUTOMATICAMENTE
+// ============================================
+
+export const productsData = PRODUCTS_CONFIG.map((config) => {
+  const { quantity, pricePerPouch, subscriptionPricePerPouch, ...restConfig } =
+    config;
+
+  // Cálculos automáticos
+  const originalTotal = ORIGINAL_PRICE_PER_POUCH * quantity;
+  const newTotal = pricePerPouch * quantity;
+  const subscriptionTotal = subscriptionPricePerPouch * quantity;
+
+  // Desconto da assinatura comparado ao preço original
+  const subscriptionDiscount = calculateDiscountPercentage(
+    ORIGINAL_PRICE_PER_POUCH,
+    subscriptionPricePerPouch,
+  );
+
+  // Economia comparada ao preço original
+  const savings = calculateSavings(originalTotal, subscriptionTotal);
+
+  return {
+    ...restConfig,
+    title: generateTitle(quantity),
+    pricePerBottle: formatPrice(pricePerPouch),
+    subscriptionPricePerBottle: formatPrice(subscriptionPricePerPouch),
+    subscriptionDiscount,
+    oldTotal: `$${originalTotal}`,
+    newTotal: `$${newTotal}`,
+    subscriptionTotal: `$${subscriptionTotal}`,
+    buttonText: "ORDER NOW",
+    priceTopSymbol: "$",
+    savings,
+  };
+});

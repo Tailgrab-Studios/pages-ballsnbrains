@@ -45,11 +45,7 @@ const DailyRitualSection: React.FC = () => {
   const steps = [
     {
       stepNumber: 1,
-      title: "Take 1 capsule of Ultimate Ball Fuel",
-    },
-    {
-      stepNumber: 2,
-      title: "Take 2 capsules of Ultimate Mind Pump",
+      title: "Take 1 scoop daily",
     },
     {
       stepNumber: 3,

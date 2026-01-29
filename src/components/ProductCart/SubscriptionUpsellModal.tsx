@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from "react";
 import { X } from "lucide-react";
-import ProductImage from "../../assets/images/bottle/2plus2-us-mockup.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import ProductImage from "@/assets/images/bottle/1plus1-pouch.png";
 
 interface SubscriptionUpsellModalProps {
   isOpen: boolean;
@@ -22,7 +22,7 @@ const SubscriptionUpsellModal = ({
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   useEffect(() => {
@@ -76,7 +76,10 @@ const SubscriptionUpsellModal = ({
 
           {/* Subtitle */}
           <p className="text-white/90 text-sm md:text-base">
-            You qualified for an <strong>exclusive price</strong> of the <strong>Balls and Brains Ultimate Stack 4 bottles subscription</strong>
+            You qualified for an <strong>exclusive price</strong> of the{" "}
+            <strong>
+              Balls & Brains Testosterone Mushroom Coffee 2 pouches subscription
+            </strong>
           </p>
         </div>
 
@@ -105,14 +108,16 @@ const SubscriptionUpsellModal = ({
           {/* Price */}
           <div className="text-center mb-5">
             <span className="text-3xl md:text-4xl font-black text-[#C49A43]">
-              $19.75
+              $34.50
             </span>
-            <span className="text-gray-500 text-sm ml-1">per bottle</span>
+            <span className="text-gray-500 text-sm ml-1">per pouch</span>
           </div>
 
           {/* Doctor Recommendation */}
           <p className="text-xs text-gray-500 italic text-center mb-6 px-2">
-            *In order to see real lasting testosterone optimization results, based on 50,000+ customers experiences, Dr. James Mitchell highly recommends you to commit to a 60 day supply at least
+            *In order to see real lasting testosterone optimization results,
+            based on 50,000+ customers experiences, Dr. Michael Bennett highly
+            recommends you to commit to a 60 day supply at least
           </p>
 
           {/* CTA Buttons */}

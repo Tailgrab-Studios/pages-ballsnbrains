@@ -1,6 +1,6 @@
 import { useEffect, useCallback } from "react";
 import { X } from "lucide-react";
-import ProductImage from "../../assets/images/bottle/2plus2-us-mockup.png?fit=inside&format=webp&quality=80&withoutEnlargement&imagetools";
+import ProductImage from "@/assets/images/bottle/1plus1-pouch.png";
 
 interface OneBottleUpsellModalProps {
   isOpen: boolean;
@@ -22,7 +22,7 @@ const OneBottleUpsellModal = ({
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   useEffect(() => {
@@ -77,10 +77,10 @@ const OneBottleUpsellModal = ({
           {/* Subtitle */}
           <p className="text-white/90 text-sm md:text-base">
             You qualify to get{" "}
-            <span className="font-semibold text-white">2 FREE</span> bottles
-            when you purchase just two bottle of{" "}
+            <span className="font-semibold text-white">1 FREE</span> Pouch when
+            you purchase just one pouch of the{" "}
             <span className="font-semibold text-white">
-              Balls and Brains Ultimate Stack
+              Balls & Brains Testosterone Mushroom Coffee
             </span>
           </p>
         </div>
@@ -98,10 +98,10 @@ const OneBottleUpsellModal = ({
               {/* Sticker Badge */}
               <div className="absolute -top-1 -right-1 md:-right-2 bg-gradient-to-br from-[#C49A43] to-[#C49A43] text-white rounded-full w-16 h-16 md:w-18 md:h-18 flex flex-col items-center justify-center transform rotate-12 shadow-lg border-3 border-white">
                 <span className="text-[10px] font-bold leading-tight">
-                  BUY 2
+                  BUY 1
                 </span>
                 <span className="text-xs md:text-sm font-black leading-tight">
-                  GET 2
+                  GET 1
                 </span>
                 <span className="text-[10px] font-bold leading-tight">
                   FREE!
@@ -113,16 +113,16 @@ const OneBottleUpsellModal = ({
           {/* Price */}
           <div className="text-center mb-5">
             <span className="text-3xl md:text-4xl font-black text-[#C49A43]">
-              $24.75
+              $44.50
             </span>
-            <span className="text-gray-500 text-sm ml-1">per bottle</span>
+            <span className="text-gray-500 text-sm ml-1">per pouch</span>
           </div>
 
           {/* Doctor Recommendation */}
           <p className="text-xs text-gray-500 italic text-center mb-6 px-2">
             *In order to see real lasting testosterone optimization results,
-            based on +50,000 customers experiences, Dr. James Mitchell highly
-            recommends you grab at least 4 bottles.
+            based on +50,000 customers experiences, Dr. Michael Bennett highly
+            recommends you grab at least 2 pouches.
           </p>
 
           {/* CTA Buttons */}
