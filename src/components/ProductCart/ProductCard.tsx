@@ -21,6 +21,8 @@ interface ProductCardProps {
   buttonText: string;
   priceTopSymbol?: string;
   emailDiscount?: string;
+  originalPrice?: string;
+  originalSubscriptionPrice?: string;
   valueProps?: string[];
   subscriptionValueProps?: string[];
   bundlesAvailable?: number;
@@ -49,6 +51,8 @@ const ProductCard = ({
   bundlesAvailable,
   onOneBottleClick,
   emailDiscount,
+  originalPrice,
+  originalSubscriptionPrice,
 }: ProductCardProps) => {
   // Estado para controlar se a assinatura está selecionada (pré-selecionada por padrão)
   const [isSubscription, setIsSubscription] = useState(true);
@@ -116,6 +120,12 @@ const ProductCard = ({
   const currentShippingInfo = isSubscription
     ? shippingInfoSubscribe || shippingInfo
     : shippingInfo;
+
+  // Determinar qual preço original riscado exibir
+  const displayOriginalPrice = isSubscription
+    ? originalSubscriptionPrice
+    : originalPrice;
+
   // Renderização do Card Destacado (o maior)
   if (isFeatured) {
     return (
@@ -240,6 +250,12 @@ const ProductCard = ({
 
           {/* Price Section */}
           <div className="text-center mt-4">
+            {displayOriginalPrice && (
+              <div className="text-gray-400 line-through font-semibold text-xl mb-[-5px]">
+                {priceTopSymbol}
+                {displayOriginalPrice}
+              </div>
+            )}
             <div className="flex items-center justify-center gap-1 text-[#C49A43] leading-none">
               <span className="text-3xl font-bold align-top mt-2">
                 {priceTopSymbol}
@@ -414,12 +430,20 @@ const ProductCard = ({
         </div>
       </div>
 
-      <div className="flex justify-center my-3 text-ink-900">
-        <div className="text-5xl font-semibold text-gray-800">
-          <span className="text-4xl align-top text-gray-800">
-            {priceTopSymbol}
-          </span>
-          {displayPrice}
+      <div className="flex justify-center my-3 text-ink-900 items-end">
+        <div className="flex flex-col items-end">
+          {displayOriginalPrice && (
+            <div className="text-gray-400 line-through font-semibold text-sm mb-[-5px] mr-1">
+              {priceTopSymbol}
+              {displayOriginalPrice}
+            </div>
+          )}
+          <div className="text-5xl font-semibold text-gray-800">
+            <span className="text-4xl align-top text-gray-800">
+              {priceTopSymbol}
+            </span>
+            {displayPrice}
+          </div>
         </div>
         <div className="leading-none my-auto ml-1 font-medium text-gray-600 text-sm">
           PER <br />

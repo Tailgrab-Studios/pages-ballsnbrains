@@ -13,16 +13,18 @@ const ORIGINAL_PRICE_PER_POUCH = 69;
 const PRODUCTS_CONFIG = [
   {
     quantity: 3,
-    pricePerPouch: 59, // Preço por pouch na compra única
-    subscriptionPricePerPouch: 39, // Preço por pouch na assinatura
+    pricePerPouch: 47.20, // Preço por pouch na compra única
+    originalPrice: 59, // Preço original riscado (compra única)
+    subscriptionPricePerPouch: 31.20, // Preço por pouch na assinatura
+    originalSubscriptionPrice: 39, // Preço original riscado (assinatura)
     emailDiscount: "20% OFF", // Desconto por email
     tagText: "BALLS TO THE WALL",
     supply: "90 DAY SUPPLY",
     shippingInfo: "+ FREE SHIPPING",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: ThreeBottles,
-    checkoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-onetime-emailpage-1-mkyz948v?reffer=email-page-tmc",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzcdtd?reffer=email-page-tmc",
+    checkoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-onetime-20off-emailpage-1-mkz152y7?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/3-mushroom-coffe-tmc-subscribe-20off-emailpage-1-mkz16wif?reffer=email-page-tmc",
     isFeatured: true,
     valueProps: ["60-Days Money Back Guarantee", "Free Shipping"],
     subscriptionValueProps: [
@@ -34,16 +36,18 @@ const PRODUCTS_CONFIG = [
   },
   {
     quantity: 1,
-    pricePerPouch: 69, // Preço por pouch na compra única
-    subscriptionPricePerPouch: 49, // Preço por pouch na assinatura
+    pricePerPouch: 62.10, // Preço por pouch na compra única
+    originalPrice: 69, // Preço original riscado (compra única)
+    subscriptionPricePerPouch: 44.10, // Preço por pouch na assinatura
+    originalSubscriptionPrice: 49, // Preço original riscado (assinatura)
     emailDiscount: "10% OFF", // Desconto por email
     tagText: "JUST THE TIP",
     supply: "30 DAY SUPPLY",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ SHIPPING!",
     imageUrl: OneBottle,
-    checkoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-onetime-emailpage-1-mkyz85p0?reffer=email-page-tmc",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzba0s?reffer=email-page-tmc",
+    checkoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-onetime-10off-emailpage-1-mkz13zpc?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/1-mushroom-coffe-tmc-subscribe-10off-emailpage-1-mkz15snq?reffer=email-page-tmc",
     isFeatured: false,
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
@@ -54,16 +58,18 @@ const PRODUCTS_CONFIG = [
   },
   {
     quantity: 2,
-    pricePerPouch: 64, // Preço por pouch na compra única
-    subscriptionPricePerPouch: 44, // Preço por pouch na assinatura
+    pricePerPouch: 54.40, // Preço por pouch na compra única
+    originalPrice: 64, // Preço original riscado (compra única)
+    subscriptionPricePerPouch: 37.40, // Preço por pouch na assinatura
+    originalSubscriptionPrice: 44, // Preço original riscado (assinatura)
     emailDiscount: "15% OFF", // Desconto por email
     tagText: "GOING DEEP",
     supply: "60 DAY SUPPLY",
     shippingInfo: "+ SHIPPING!",
     shippingInfoSubscribe: "+ FREE SHIPPING",
     imageUrl: TwoBottles,
-    checkoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-onetime-emailpage-1-mkyz8rf8?reffer=email-page-tmc",
-    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-subscribe-emailpage-1-mkyzbruw?reffer=email-page-tmc",
+    checkoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-onetime-15off-emailpage-1-mkz14h1o?reffer=email-page-tmc",
+    subscriptionCheckoutUrl: "https://links.ballsnbrains.com/go/2-mushroom-coffe-tmc-subscribe-15off-emailpage-1-mkz16clw?reffer=email-page-tmc",
     isFeatured: false,
     valueProps: ["60-Days Money Back Guarantee"],
     subscriptionValueProps: [
@@ -111,8 +117,14 @@ const generateTitle = (quantity: number): string => {
 // ============================================
 
 export const productsData = PRODUCTS_CONFIG.map((config) => {
-  const { quantity, pricePerPouch, subscriptionPricePerPouch, ...restConfig } =
-    config;
+  const {
+    quantity,
+    pricePerPouch,
+    subscriptionPricePerPouch,
+    originalPrice,
+    originalSubscriptionPrice,
+    ...restConfig
+  } = config;
 
   // Cálculos automáticos
   const originalTotal = ORIGINAL_PRICE_PER_POUCH * quantity;
@@ -132,13 +144,17 @@ export const productsData = PRODUCTS_CONFIG.map((config) => {
     ...restConfig,
     title: generateTitle(quantity),
     pricePerBottle: formatPrice(pricePerPouch),
+    originalPrice: originalPrice ? formatPrice(originalPrice) : undefined,
     subscriptionPricePerBottle: formatPrice(subscriptionPricePerPouch),
+    originalSubscriptionPrice: originalSubscriptionPrice
+      ? formatPrice(originalSubscriptionPrice)
+      : undefined,
     subscriptionDiscount,
-    oldTotal: `$${originalTotal}`,
-    newTotal: `$${newTotal}`,
-    subscriptionTotal: `$${subscriptionTotal}`,
+    oldTotal: `$${formatPrice(originalTotal)}`,
+    newTotal: `$${formatPrice(newTotal)}`,
+    subscriptionTotal: `$${formatPrice(subscriptionTotal)}`,
     buttonText: "ORDER NOW",
     priceTopSymbol: "$",
-    savings,
+    savings: `$${formatPrice(originalTotal - subscriptionTotal)}`,
   };
 });
