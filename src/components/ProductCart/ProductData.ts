@@ -99,14 +99,6 @@ const calculateDiscountPercentage = (
   return `${Math.round(discount)}%`;
 };
 
-/** Calcula economia total */
-const calculateSavings = (
-  originalTotal: number,
-  discountedTotal: number,
-): string => {
-  return `$${originalTotal - discountedTotal}`;
-};
-
 /** Gera título do produto baseado na quantidade */
 const generateTitle = (quantity: number): string => {
   return quantity === 1 ? "1 POUCH" : `${quantity} POUCHES`;
@@ -136,9 +128,6 @@ export const productsData = PRODUCTS_CONFIG.map((config) => {
     ORIGINAL_PRICE_PER_POUCH,
     subscriptionPricePerPouch,
   );
-
-  // Economia comparada ao preço original
-  const savings = calculateSavings(originalTotal, subscriptionTotal);
 
   return {
     ...restConfig,
