@@ -154,6 +154,7 @@ const ProductCart = () => {
                 buttonText={product.buttonText}
                 priceTopSymbol={product.priceTopSymbol}
                 valueProps={product.valueProps ? [...product.valueProps] : []}
+                emailDiscount={product.emailDiscount}
                 subscriptionValueProps={
                   product.subscriptionValueProps
                     ? [...product.subscriptionValueProps]

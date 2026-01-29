@@ -20,6 +20,7 @@ interface ProductCardProps {
   isFeatured: boolean;
   buttonText: string;
   priceTopSymbol?: string;
+  emailDiscount?: string;
   valueProps?: string[];
   subscriptionValueProps?: string[];
   bundlesAvailable?: number;
@@ -47,6 +48,7 @@ const ProductCard = ({
   subscriptionValueProps = [],
   bundlesAvailable,
   onOneBottleClick,
+  emailDiscount,
 }: ProductCardProps) => {
   // Estado para controlar se a assinatura está selecionada (pré-selecionada por padrão)
   const [isSubscription, setIsSubscription] = useState(true);
@@ -169,7 +171,29 @@ const ProductCard = ({
           </div>
 
           {/* Product Image */}
-          <div className="px-2 py-4 flex justify-center w-full overflow-hidden">
+          <div className="relative px-2 py-4 flex justify-center w-full">
+            {emailDiscount && (
+              <div className="absolute top-4 right-4 z-20">
+                <div className="relative">
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-red-500 blur-lg opacity-50 animate-pulse rounded-lg"></div>
+                  {/* Badge */}
+                  <div className="relative bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-4 py-2 rounded-lg shadow-xl transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                    <div className="flex flex-col items-center">
+                      <span className="text-xs font-bold uppercase tracking-wider opacity-90">
+                        Email Exclusive
+                      </span>
+                      <span className="text-2xl font-black leading-none drop-shadow-md">
+                        {emailDiscount}
+                      </span>
+                    </div>
+                    {/* Sparkle decorations */}
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-300 rounded-full animate-ping opacity-75"></div>
+                    <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+              </div>
+            )}
             <img
               src={imageUrl}
               alt={title + " EreTurbo"}
@@ -328,11 +352,35 @@ const ProductCard = ({
         {supply}
       </div>
 
-      <img
-        src={imageUrl}
-        alt={title + " EreTurbo"}
-        className="max-h-60 object-cover mx-auto mt-2"
-      />
+      <div className="relative">
+        {emailDiscount && (
+          <div className="absolute top-2 right-4 z-20">
+            <div className="relative">
+              {/* Glow effect */}
+              <div className="absolute inset-0 bg-red-500 blur-lg opacity-50 animate-pulse rounded-lg"></div>
+              {/* Badge */}
+              <div className="relative bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-3 py-1.5 rounded-lg shadow-xl transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                <div className="flex flex-col items-center">
+                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-90">
+                    Email Exclusive
+                  </span>
+                  <span className="text-xl font-black leading-none drop-shadow-md">
+                    {emailDiscount}
+                  </span>
+                </div>
+                {/* Sparkle decorations */}
+                <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-300 rounded-full animate-ping opacity-75"></div>
+                <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        )}
+        <img
+          src={imageUrl}
+          alt={title + " EreTurbo"}
+          className="max-h-60 object-cover mx-auto mt-2"
+        />
+      </div>
 
       {/* Subscription Toggle */}
       <div className="flex justify-center mt-3 mb-2">

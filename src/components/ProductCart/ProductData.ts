@@ -15,6 +15,7 @@ const PRODUCTS_CONFIG = [
     quantity: 3,
     pricePerPouch: 59, // Preço por pouch na compra única
     subscriptionPricePerPouch: 39, // Preço por pouch na assinatura
+    emailDiscount: "20% OFF", // Desconto por email
     tagText: "BALLS TO THE WALL",
     supply: "90 DAY SUPPLY",
     shippingInfo: "+ FREE SHIPPING",
@@ -35,6 +36,7 @@ const PRODUCTS_CONFIG = [
     quantity: 1,
     pricePerPouch: 69, // Preço por pouch na compra única
     subscriptionPricePerPouch: 49, // Preço por pouch na assinatura
+    emailDiscount: "10% OFF", // Desconto por email
     tagText: "JUST THE TIP",
     supply: "30 DAY SUPPLY",
     shippingInfo: "+ SHIPPING!",
@@ -54,6 +56,7 @@ const PRODUCTS_CONFIG = [
     quantity: 2,
     pricePerPouch: 64, // Preço por pouch na compra única
     subscriptionPricePerPouch: 44, // Preço por pouch na assinatura
+    emailDiscount: "15% OFF", // Desconto por email
     tagText: "GOING DEEP",
     supply: "60 DAY SUPPLY",
     shippingInfo: "+ SHIPPING!",
