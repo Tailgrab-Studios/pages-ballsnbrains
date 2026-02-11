@@ -1,5 +1,3 @@
-import UsefulLinks from "./UsefulLinks";
-import Certificates from "./Certificates";
 import Logo from "@/assets/images/logo-balls.svg";
 
 const Footer = () => {
@@ -44,9 +42,6 @@ const Footer = () => {
           Additionally, this site is NOT endorsed by Facebook in any way.
           FACEBOOK is a registered trademark of FACEBOOK, Inc.
         </p>
-
-        <UsefulLinks />
-        <Certificates />
       </div>
     </div>
   );

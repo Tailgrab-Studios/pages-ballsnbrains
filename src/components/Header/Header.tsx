@@ -111,7 +111,7 @@ const Header = () => {
           {/* <img className="w-[21px] h-5" alt="Svg" src={sun} /> */}
 
           <span className="font-bold text-white text-[14px] items-center">
-            Holiday SALE
+            Limited Intro Offer
           </span>
 
           <Badge
@@ -121,7 +121,7 @@ const Header = () => {
             }}
           >
             <span className="font-bold text-[11.1px] tracking-[0] leading-[27px] whitespace-nowrap">
-              UP TO 34% OFF
+              UP TO 43% OFF
             </span>
           </Badge>
         </div>
