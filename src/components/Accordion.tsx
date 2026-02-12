@@ -10,10 +10,10 @@ export const Accordion = (props: AccordionProps) => {
     <div
       className={`text-[15px] box-border caret-transparent inline-grid leading-[27px] w-full mt-[5px] md:text-base md:leading-[28.8px] ${props.variant || ""}`}
     >
-      <details className="text-[15px] bg-slate-100 box-border caret-transparent leading-[27px] rounded-lg md:text-base md:leading-[28.8px]">
+      <details className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] rounded-lg md:text-base md:leading-[28.8px]">
         <summary
           role="button"
-          className="relative text-[15px] bg-slate-100 box-border caret-transparent flex leading-[15px] p-[15px] rounded-lg md:text-base md:leading-4"
+          className="relative text-[15px] bg-stone-50 box-border caret-transparent flex leading-[15px] p-[15px] rounded-lg md:text-base md:leading-4"
         >
           <div className="text-[15px] items-center box-border caret-transparent gap-x-3 flex basis-[0%] grow leading-[15px] gap-y-3 md:text-base md:leading-4">
             <img

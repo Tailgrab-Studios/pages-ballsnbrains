@@ -18,13 +18,13 @@ export const Main = () => {
       <ContentSection />
       {/* Level 1 */}
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="text-[15px] bg-slate-100 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
+        <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
           <div className="relative text-[15px] items-center box-border caret-transparent flex flex-col-reverse justify-between leading-[27px] max-w-[1400px] text-left z-0 mx-auto pb-0 px-0 md:text-base md:flex-row md:leading-[28.8px] md:pb-[60px] md:px-[50px]">
             <div className="text-[15px] box-border caret-transparent leading-[27px] w-full px-5 py-[30px] md:text-base md:leading-[28.8px] md:w-3/5 md:px-10 md:py-0">
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
                   LEVEL 1: Clean Energy Without{" "}
-                  <b className="text-blue-500 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     Cortisol Spike
                   </b>
                 </h2>
@@ -46,7 +46,7 @@ export const Main = () => {
                 <p className="box-border caret-transparent">
                   <br className="box-border caret-transparent" />
                   This creates smooth, sustained energy for 6-8 hours with{" "}
-                  <b className="text-sky-700 font-bold box-border caret-transparent">
+                  <b className="text-[#C49A43] font-bold box-border caret-transparent">
                     zero cortisol spike
                   </b>
                   . You get alertness and mental clarity without triggering the
@@ -56,7 +56,7 @@ export const Main = () => {
                   <br className="box-border caret-transparent" />
                   Clinical Backing: A study in the The American Journal of
                   Clinical Nutrition showed this exact combination provides{" "}
-                  <b className="text-sky-700 font-bold box-border caret-transparent">
+                  <b className="text-[#C49A43] font-bold box-border caret-transparent">
                     sustained cognitive performance
                   </b>{" "}
                   without raising cortisol levels.
@@ -97,7 +97,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
                   LEVEL 2:{" "}
-                  <b className="text-blue-500 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     Rebalance The Hormonal Seesaw
                   </b>
                 </h2>
@@ -207,7 +207,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-white text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-white after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
                   LEVEL 3:{" "}
-                  <b className="text-red-400 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     Block Testosterone-to-Estrogen Conversion
                   </b>
                 </h2>
@@ -291,7 +291,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
                   BONUS:{" "}
-                  <b className="text-blue-500 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     Cognitive Enhancement Stack
                   </b>
                 </h2>
@@ -365,12 +365,12 @@ export const Main = () => {
       </section>
       {/* Founder Video */}
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="text-[15px] bg-indigo-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
+        <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
           <div className="relative text-[15px] items-center box-border caret-transparent flex flex-col-reverse justify-between leading-[27px] max-w-[1400px] text-left z-0 mx-auto p-0 md:text-base md:flex-row md:leading-[28.8px] md:px-[50px] md:py-[60px]">
             <div className="text-[15px] box-border caret-transparent leading-[27px] text-left w-full px-5 py-[30px] md:text-base md:leading-[28.8px] md:w-3/5 md:px-10 md:py-0">
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
-                  <b className="text-blue-500 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     Tired of Reading?
                   </b>
                   Here's a Message From Our Founder
@@ -383,7 +383,7 @@ export const Main = () => {
                 </p>
                 <p className="mt-4">
                   and I&#39;m the founder of{" "}
-                  <b className="text-sky-700 font-bold box-border caret-transparent">
+                  <b className="text-[#C49A43] font-bold box-border caret-transparent">
                     Balls &amp; Brains.
                   </b>
                 </p>
@@ -458,7 +458,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] text-left md:text-base md:leading-[28.8px] md:text-center">
                   <h2 className="text-black text-[28px] font-semibold box-border caret-transparent tracking-[normal] leading-[33px] text-left mb-5 md:text-[45px] md:leading-[52px] md:text-center md:mb-[30px]">
-                    <b className="text-blue-500 text-[28px] font-black box-border caret-transparent leading-[33px] text-left md:text-[45px] md:leading-[52px] md:text-center">
+                    <b className="text-[#C49A43] text-[28px] font-black box-border caret-transparent leading-[33px] text-left md:text-[45px] md:leading-[52px] md:text-center">
                       Beneficial Against Multiple Health Issues
                     </b>
                   </h2>
@@ -809,12 +809,12 @@ export const Main = () => {
         </div>
       </section>
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="text-[15px] bg-indigo-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
+        <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
           <div className="relative text-[15px] items-center box-border caret-transparent flex flex-col-reverse justify-between leading-[27px] max-w-[1400px] text-left z-0 mx-auto p-0 md:text-base md:flex-row md:leading-[28.8px] md:px-[50px] md:py-[60px]">
             <div className="text-[15px] box-border caret-transparent leading-[27px] w-full px-5 py-[30px] md:text-base md:leading-[28.8px] md:w-3/5 md:px-10 md:py-0">
               <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
                 <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
-                  <b className="text-blue-500 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                  <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                     25 Times Cheaper Than Separate Supplements
                   </b>
                 </h2>
@@ -874,7 +874,7 @@ export const Main = () => {
                     $2,400-3,180 per year
                   </b>
                   , which is{" "}
-                  <b className="text-sky-700 font-bold box-border caret-transparent">
+                  <b className="text-[#C49A43] font-bold box-border caret-transparent">
                     up to 25 times more expensive than Balls &amp; Brains
                     subscription price
                   </b>{" "}
@@ -928,7 +928,7 @@ export const Main = () => {
                   <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                     <h2 className="text-neutral-900 text-[34px] font-bold box-border caret-transparent leading-[44px] text-center mb-5 md:leading-8">
                       Real{" "}
-                      <b className="text-blue-500 font-black box-border caret-transparent leading-[44px] md:leading-8">
+                      <b className="text-[#C49A43] font-black box-border caret-transparent leading-[44px] md:leading-8">
                         Results
                       </b>
                       , Real People
@@ -936,7 +936,7 @@ export const Main = () => {
                     <div className="text-neutral-700 text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                       <p className="text-base box-border caret-transparent leading-6 text-center w-full mx-auto md:text-[15px] md:w-auto">
                         We conducted a pilot study where{" "}
-                        <b className="text-blue-500 text-base font-bold box-border caret-transparent md:text-[15px]">
+                        <b className="text-[#C49A43] text-base font-bold box-border caret-transparent md:text-[15px]">
                           287 men aged 35-60 with confirmed low testosterone
                         </b>{" "}
                         (under 450 ng/dL) used Balls &amp; Brains for 8-12
@@ -950,8 +950,8 @@ export const Main = () => {
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <div className="text-[15px] box-border caret-transparent leading-[27px] pt-[25px] md:text-base md:leading-[28.8px] md:pt-0">
                     <div className="text-[15px] items-center box-border caret-transparent flex leading-[27px] border-neutral-200 py-3.5 border-b md:text-base md:leading-[28.8px]">
-                      <div className="text-[15px] bg-[conic-gradient(rgb(61,134,203)_20deg,rgb(61,134,203)_89%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
-                        <div className="text-blue-500 text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
+                      <div className="text-[15px] bg-[conic-gradient(rgb(196,154,67)_20deg,rgb(196,154,67)_89%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
+                        <div className="text-[#C49A43] text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
                           <div className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-9">
                             89
                           </div>
@@ -964,8 +964,8 @@ export const Main = () => {
                       </div>
                     </div>
                     <div className="text-[15px] items-center box-border caret-transparent flex leading-[27px] border-neutral-200 py-3.5 border-b md:text-base md:leading-[28.8px]">
-                      <div className="text-[15px] bg-[conic-gradient(rgb(61,134,203)_20deg,rgb(61,134,203)_87%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
-                        <div className="text-blue-500 text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
+                      <div className="text-[15px] bg-[conic-gradient(rgb(196,154,67)_20deg,rgb(196,154,67)_87%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
+                        <div className="text-[#C49A43] text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
                           <div className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-9">
                             87
                           </div>
@@ -978,8 +978,8 @@ export const Main = () => {
                       </div>
                     </div>
                     <div className="text-[15px] items-center box-border caret-transparent flex leading-[27px] border-neutral-200 py-3.5 border-b md:text-base md:leading-[28.8px]">
-                      <div className="text-[15px] bg-[conic-gradient(rgb(61,134,203)_20deg,rgb(61,134,203)_84%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
-                        <div className="text-blue-500 text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
+                      <div className="text-[15px] bg-[conic-gradient(rgb(196,154,67)_20deg,rgb(196,154,67)_84%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
+                        <div className="text-[#C49A43] text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
                           <div className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-9">
                             84
                           </div>
@@ -992,8 +992,8 @@ export const Main = () => {
                       </div>
                     </div>
                     <div className="text-[15px] items-center box-border caret-transparent flex leading-[27px] border-neutral-200 py-3.5 border-b md:text-base md:leading-[28.8px]">
-                      <div className="text-[15px] bg-[conic-gradient(rgb(61,134,203)_20deg,rgb(61,134,203)_91%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
-                        <div className="text-blue-500 text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
+                      <div className="text-[15px] bg-[conic-gradient(rgb(196,154,67)_20deg,rgb(196,154,67)_91%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
+                        <div className="text-[#C49A43] text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
                           <div className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-9">
                             91
                           </div>
@@ -1007,8 +1007,8 @@ export const Main = () => {
                       </div>
                     </div>
                     <div className="text-[15px] items-center box-border caret-transparent flex leading-[27px] py-3.5 md:text-base md:leading-[28.8px]">
-                      <div className="text-[15px] bg-[conic-gradient(rgb(61,134,203)_20deg,rgb(61,134,203)_88%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
-                        <div className="text-blue-500 text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
+                      <div className="text-[15px] bg-[conic-gradient(rgb(196,154,67)_20deg,rgb(196,154,67)_88%,rgb(235,239,242)_0deg)] box-border caret-transparent leading-[27px] mr-2.5 rounded-[50%] md:text-base md:leading-[28.8px] md:mr-5">
+                        <div className="text-[#C49A43] text-lg font-bold items-center bg-white box-border caret-transparent flex h-[55px] justify-center leading-[22px] w-[55px] m-[5px] rounded-[50%] md:text-xl md:h-[70px] md:leading-9 md:w-[70px] md:m-[7px]">
                           <div className="text-lg box-border caret-transparent leading-[22px] md:text-xl md:leading-9">
                             88
                           </div>
@@ -1029,8 +1029,8 @@ export const Main = () => {
         </div>
       </div>
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="text-[15px] bg-indigo-50 box-border caret-transparent leading-[27px] py-[30px] md:text-base md:leading-[28.8px]">
-          <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
+        <div className="text-[15px] bg-[#141414] box-border caret-transparent leading-[27px] py-[30px] md:text-base md:leading-[28.8px]">
+          <div className="py-8 text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
             <ComparisonTable />
           </div>
         </div>

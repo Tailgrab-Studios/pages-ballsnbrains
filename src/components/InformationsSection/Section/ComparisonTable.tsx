@@ -88,9 +88,9 @@ export const ComparisonTable = () => {
   return (
     <>
       <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mb-5 md:text-base md:leading-[28.8px] md:mb-8">
-        <h2 className="text-neutral-900 text-[34px] font-bold box-border caret-transparent leading-[44px] md:leading-8">
+        <h2 className="pb-8 text-white text-[34px] font-bold box-border caret-transparent leading-[44px] md:leading-8">
           What Makes{" "}
-          <b className="text-blue-500 font-black box-border caret-transparent leading-[44px] md:leading-8">
+          <b className="text-[#C49A43] font-black box-border caret-transparent leading-[44px] md:leading-8">
             Balls &amp; Brains
           </b>{" "}
           Better?
@@ -98,13 +98,13 @@ export const ComparisonTable = () => {
       </div>
 
       {/* Mobile View (< 768px) */}
-      <div className="md:hidden flex items-center justify-end gap-2 mb-2 text-gray-500 text-sm font-medium animate-pulse [--animation-duration:50ms] [--animation-delay:100ms]">
+      <div className="md:hidden flex items-center justify-end gap-2 mb-2 text-white/50 text-sm font-medium animate-pulse [--animation-duration:50ms] [--animation-delay:100ms]">
         <span>Swipe</span>
         <MoveRight className="w-4 h-4" />
       </div>
-      <div className="md:hidden flex w-full border border-gray-200 rounded-lg overflow-hidden shadow-lg bg-white">
+      <div className="md:hidden flex w-full border border-white/10 rounded-lg overflow-hidden shadow-lg bg-black">
         {/* Sticky Hero Column (Balls and Brains) */}
-        <div className="w-1/2 min-w-[50%] z-20 flex flex-col shadow-[4px_0_12px_-2px_rgba(0,0,0,0.1)]">
+        <div className="w-1/2 min-w-[50%] z-20 flex flex-col shadow-[4px_0_12px_-2px_rgba(0,0,0,0.3)]">
           {/* Header */}
           <div className="bg-[#C49A43] text-white p-4 h-24 flex items-center justify-center text-center font-bold text-lg leading-tight">
             <img className="w-full max-w-[162px]" src={logo} alt="Balls and Brains" />
@@ -116,11 +116,11 @@ export const ComparisonTable = () => {
                 key={attr.key}
                 className={`flex-1 p-4 flex flex-col justify-center items-center text-center min-h-[100px] ${
                   i !== comparisonAttributes.length - 1
-                    ? "border-b border-gray-800"
+                    ? "border-b border-white/10"
                     : ""
                 }`}
               >
-                <span className="text-[10px] uppercase tracking-wider text-gray-400 mb-1 font-bold">
+                <span className="text-[10px] uppercase tracking-wider text-white/40 mb-1 font-bold">
                   {attr.label}
                 </span>
                 <span className="font-bold text-[#C49A43] text-xs leading-5">
@@ -136,27 +136,27 @@ export const ComparisonTable = () => {
           {comparisonRows.slice(1).map((row) => (
             <div
               key={row.brand}
-              className="min-w-full snap-start flex flex-col border-r border-gray-100 last:border-r-0"
+              className="min-w-full snap-start flex flex-col border-r border-white/10 last:border-r-0"
             >
               {/* Header */}
-              <div className="bg-gray-100 text-gray-800 p-4 h-24 flex items-center justify-center text-center font-bold text-sm leading-tight border-b border-gray-200">
+              <div className="bg-stone-900 text-white/90 p-4 h-24 flex items-center justify-center text-center font-bold text-sm leading-tight border-b border-white/10">
                 {row.brand}
               </div>
               {/* Rows */}
-              <div className="flex-1 bg-white flex flex-col">
+              <div className="flex-1 bg-black flex flex-col">
                 {comparisonAttributes.map((attr, i) => (
                   <div
                     key={attr.key}
                     className={`flex-1 p-4 flex flex-col justify-center items-center text-center min-h-[100px] ${
                       i !== comparisonAttributes.length - 1
-                        ? "border-b border-gray-100"
+                        ? "border-b border-white/5"
                         : ""
                     }`}
                   >
-                    <span className="text-[10px] uppercase tracking-wider text-gray-400 mb-1 font-bold">
+                    <span className="text-[10px] uppercase tracking-wider text-white/30 mb-1 font-bold">
                       {attr.label}
                     </span>
-                    <span className="text-gray-700 text-xs font-medium leading-5">
+                    <span className="text-white/70 text-xs font-medium leading-5">
                       {row[attr.key]}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export const ComparisonTable = () => {
             {comparisonAttributes.map((attr) => (
               <div
                 key={attr.key}
-                className="h-24 flex items-center px-2 font-bold text-gray-400 text-xs uppercase tracking-wider border-b border-gray-200 last:border-0"
+                className="h-24 flex items-center px-2 font-bold text-white/40 text-xs uppercase tracking-wider border-b border-white/10 last:border-0"
               >
                 {attr.label}
               </div>
@@ -196,7 +196,7 @@ export const ComparisonTable = () => {
               >
                 {/* Hero Background Wrapper */}
                 {isHero && (
-                  <div className="absolute inset-0 -top-6 -bottom-6 bg-black rounded-xl shadow-2xl pointer-events-none">
+                  <div className="absolute inset-0 -top-6 -bottom-6 bg-black rounded-xl shadow-2xl pointer-events-none border border-white/10">
                     <div className="absolute top-0 left-0 right-0 h-32 bg-[#C49A43] rounded-t-xl"></div>
                   </div>
                 )}
@@ -206,7 +206,7 @@ export const ComparisonTable = () => {
                   className={`h-24 flex items-center justify-center text-center px-2 font-bold text-sm lg:text-base leading-tight relative ${
                     isHero
                       ? "text-white items-center"
-                      : "bg-gray-50 text-gray-900 border-b border-gray-200"
+                      : "bg-stone-900 text-white/90 border-b border-white/10"
                   }`}
                 >
                   {isHero ? (
@@ -224,8 +224,8 @@ export const ComparisonTable = () => {
                     key={attr.key}
                     className={`h-24 flex items-center justify-center text-center px-3 text-xs leading-5 font-semibold relative ${
                       isHero
-                        ? "text-[#C49A43] border-b border-gray-800 last:border-0"
-                        : "text-gray-600 border-b border-gray-100 last:border-0"
+                        ? "text-[#C49A43] border-b border-white/10 last:border-0"
+                        : "text-white/70 border-b border-white/5 last:border-0"
                     }`}
                   >
                     {row[attr.key]}

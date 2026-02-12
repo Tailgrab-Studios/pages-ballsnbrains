@@ -21,7 +21,7 @@ export const FreeGiftModals = () => {
               <p className="text-black text-xl font-bold box-border caret-transparent leading-[27.64px] mb-[5px] font-montserrat">
                 10 Headache Patches
               </p>
-              <h3 className="text-sky-700 text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
+              <h3 className="text-[#C49A43] text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
                 <del className="box-border caret-transparent line-through">
                   <span className="box-border caret-transparent">$25</span>
                 </del>
@@ -72,7 +72,7 @@ export const FreeGiftModals = () => {
               <p className="text-black text-xl font-bold box-border caret-transparent leading-[27.64px] mb-[5px] font-montserrat">
                 12 Neck Pain Patches
               </p>
-              <h3 className="text-sky-700 text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
+              <h3 className="text-[#C49A43] text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
                 <del className="box-border caret-transparent line-through">
                   <span className="box-border caret-transparent">$20</span>
                 </del>
@@ -123,7 +123,7 @@ export const FreeGiftModals = () => {
               <p className="text-black text-xl font-bold box-border caret-transparent leading-[27.64px] mb-[5px] font-montserrat">
                 Neck Pain E-Book
               </p>
-              <h3 className="text-sky-700 text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
+              <h3 className="text-[#C49A43] text-xl font-bold box-border caret-transparent leading-[27.64px] mt-5 mb-[5px] font-montserrat">
                 <del className="box-border caret-transparent line-through">
                   <span className="box-border caret-transparent">$19</span>
                 </del>

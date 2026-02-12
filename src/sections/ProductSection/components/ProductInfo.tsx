@@ -33,7 +33,7 @@ export const ProductInfo = () => {
               className="flex items-center text-neutral-900 text-base"
             >
               <svg
-                className="w-5 h-5 mr-2.5 text-blue-500 flex-shrink-0"
+                className="w-5 h-5 mr-2.5 text-[#C49A43] flex-shrink-0"
                 viewBox="0 0 20 20"
                 fill="currentColor"
               >

@@ -1,13 +1,13 @@
 export const ContentSection = () => {
   return (
     <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-      <div className="text-[15px] bg-slate-100 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="relative text-[15px] items-center box-border caret-transparent flex flex-col-reverse justify-between leading-[27px] max-w-[1400px] text-right z-0 mx-auto p-0 md:text-base md:flex-row-reverse md:leading-[28.8px] md:px-[50px] md:py-[60px]">
+      <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
+        <div className="relative text-[15px] items-center box-border caret-transparent flex flex-col-reverse justify-between leading-[27px] max-w-[1400px] text-left z-0 mx-auto p-0 md:text-base md:flex-row-reverse md:leading-[28.8px] md:px-[50px] md:py-[60px]">
           <div className="text-[15px] box-border caret-transparent leading-[27px] text-left w-full px-5 py-[30px] md:text-base md:leading-[28.8px] md:w-3/5 md:px-10 md:py-0">
             <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
               <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
                 Optimize{" "}
-                <b className="text-red-400 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
+                <b className="text-[#C49A43] text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
                   Testosterone Naturally
                 </b>
               </h2>
@@ -22,7 +22,7 @@ export const ContentSection = () => {
                 <br className="box-border caret-transparent" />
                 Even worse: the testosterone you DO produce gets converted into
                 estrogen by the aromatase enzyme, leading to{" "}
-                <span className="text-red-400 box-border caret-transparent">
+                <span className="text-neutral-900 box-border caret-transparent">
                   <strong className="font-bold box-border caret-transparent">
                     belly fat, man boobs, low libido, and brain fog.
                   </strong>
@@ -40,7 +40,7 @@ export const ContentSection = () => {
                 <br className="box-border caret-transparent" />
                 This stops the testosterone-to-estrogen conversion and restores
                 your natural masculine hormone levels, leaving you with{" "}
-                <b className="text-sky-700 font-bold box-border caret-transparent">
+                <b className="text-[#C49A43] font-bold box-border caret-transparent">
                   sustained energy, sharp focus, lean muscle, and high sex
                   drive.
                 </b>{" "}
@@ -57,7 +57,7 @@ export const ContentSection = () => {
               <div className="text-neutral-700 text-base box-border caret-transparent tracking-[normal] leading-6">
                 <i className="italic box-border caret-transparent">
                   89% of users reported{" "}
-                  <b className="text-sky-700 font-bold box-border caret-transparent">
+                  <b className="text-[#C49A43] font-bold box-border caret-transparent">
                     measurable testosterone increases
                   </b>{" "}
                   within 8 weeks
@@ -66,10 +66,10 @@ export const ContentSection = () => {
             </div>
           </div>
           <video
-            playsinline="playsinline"
-            loop="loop"
-            muted="muted"
-            autoplay="autoplay"
+            playsInline
+            loop
+            muted
+            autoPlay
             preload="metadata"
             poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/94.jpg"
             className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"

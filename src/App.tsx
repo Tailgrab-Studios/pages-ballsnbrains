@@ -1,7 +1,7 @@
 import { AnnouncementBar } from "@/sections/AnnouncementBar";
 import { Header } from "@/sections/Header";
 import { Main } from "@/sections/Main";
-import { Footer } from "@/sections/Footer";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   /* const { isModalOpen, closeModal } = useExitIntent({

@@ -63,7 +63,7 @@ export const FAQSection = () => {
           <div className="text-[15px] box-border caret-transparent leading-[27px] py-9 md:text-base md:leading-[28.8px] md:py-[60px]">
             <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
               <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mb-5 md:text-base md:leading-[28.8px] md:mb-[30px]">
-                <h2 className="text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-[30px] md:text-[28px] md:leading-8">
+                <h2 className="text-black text-[22px] font-bold box-border caret-transparent leading-[30px] md:text-[28px] md:leading-8">
                   Frequently Asked Questions
                 </h2>
               </div>
@@ -73,17 +73,17 @@ export const FAQSection = () => {
                   {leftColumn.map((item) => (
                     <div
                       key={item.question}
-                      className="relative text-[15px] bg-indigo-50 box-border caret-transparent leading-[27px] overflow-hidden mb-[15px] rounded-[10px] md:text-base md:leading-[28.8px]"
+                      className="relative text-[15px] bg-neutral-50 border border-neutral-100 box-border caret-transparent leading-[27px] overflow-hidden mb-[15px] rounded-[10px] md:text-base md:leading-[28.8px]"
                     >
                       <details className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                         <summary
                           role="button"
-                          className="relative text-black text-base font-semibold items-center box-border caret-transparent flex justify-between leading-[22px] p-[15px]"
+                          className="relative text-neutral-900 text-base font-semibold items-center box-border caret-transparent flex justify-between leading-[22px] p-[15px]"
                         >
                           {item.question}
-                          <span className="text-lg leading-none">+</span>
+                          <span className="text-primary text-xl font-bold leading-none">+</span>
                         </summary>
-                        <div className="text-black text-[15px] box-border caret-transparent leading-6 overflow-auto px-[15px] pb-[15px]">
+                        <div className="text-neutral-700 text-[15px] box-border caret-transparent leading-6 overflow-auto px-[15px] pb-[15px]">
                           <p className="box-border caret-transparent">
                             {item.answer}
                           </p>
@@ -97,17 +97,17 @@ export const FAQSection = () => {
                   {rightColumn.map((item) => (
                     <div
                       key={item.question}
-                      className="relative text-[15px] bg-indigo-50 box-border caret-transparent leading-[27px] overflow-hidden mb-[15px] rounded-[10px] md:text-base md:leading-[28.8px]"
+                      className="relative text-[15px] bg-neutral-50 border border-neutral-100 box-border caret-transparent leading-[27px] overflow-hidden mb-[15px] rounded-[10px] md:text-base md:leading-[28.8px]"
                     >
                       <details className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                         <summary
                           role="button"
-                          className="relative text-black text-base font-semibold items-center box-border caret-transparent flex justify-between leading-[22px] p-[15px]"
+                          className="relative text-neutral-900 text-base font-semibold items-center box-border caret-transparent flex justify-between leading-[22px] p-[15px]"
                         >
                           {item.question}
-                          <span className="text-lg leading-none">+</span>
+                          <span className="text-primary text-xl font-bold leading-none">+</span>
                         </summary>
-                        <div className="text-black text-[15px] box-border caret-transparent leading-6 overflow-auto px-[15px] pb-[15px]">
+                        <div className="text-neutral-700 text-[15px] box-border caret-transparent leading-6 overflow-auto px-[15px] pb-[15px]">
                           <p className="box-border caret-transparent">
                             {item.answer}
                           </p>
