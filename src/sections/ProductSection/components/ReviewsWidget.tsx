@@ -24,8 +24,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/30.jpg"
                       aria-label="Tolstoy story video: 07_10_2024_Testimonial_Female_Deryl_Music_Brolls_9x16.mp4"
                       src="https://cdn.shopify.com/videos/c/vp/a9d66ed164504f53be276188d28c989b/a9d66ed164504f53be276188d28c989b.SD-480p-0.9Mbps-35993497.mp4"
@@ -49,8 +49,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/34.jpg"
                       aria-label="Tolstoy story video: 06_12_2024_testimonial_David_hug.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -73,8 +73,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/32.jpg"
                       aria-label="Tolstoy story video: 06_12_2024_testimonial_Kaytee_hug.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -97,8 +97,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/36.jpg"
                       aria-label="Tolstoy story video: Testimonial_Anna_Vognsen_1.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -121,8 +121,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/31.jpg"
                       aria-label="Tolstoy story video: 07_10_2024_Testimonial_male_Frank_Music_Brolls_9x16.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -145,8 +145,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/33.jpg"
                       aria-label="Tolstoy story video: Testimonial #12_Kevin_Kurz.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -169,8 +169,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/35.jpg"
                       aria-label="Tolstoy story video: Testimonial_female_Sheila_massager_brolls_music_9x16.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -193,8 +193,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/37.jpg"
                       aria-label="Tolstoy story video: 07_10_2024_Testimonial_male_Jonathan_Music_Brolls_9x16.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -217,8 +217,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/39.jpg"
                       aria-label="Tolstoy story video: Testimonial_female_19_02_2025.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -241,8 +241,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/40.jpg"
                       aria-label="Tolstoy story video: 07_10_2024_Testimonial_male_Rick_Music_Brolls_9x16.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -265,8 +265,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/41.jpg"
                       aria-label="Tolstoy story video: 06_12_2024_testimonial_Bob_McComas_hug.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"
@@ -289,8 +289,8 @@ export const ReviewsWidget = () => {
                 >
                   <div className="text-[15px] aspect-square box-border caret-transparent grid col-start-1 row-start-1 leading-[27px] max-w-[104px] w-full md:text-base md:leading-[28.8px]">
                     <video
-                      playsinline=""
-                      muted=""
+                      playsInline
+                      muted
                       poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/38.jpg"
                       aria-label="Tolstoy story video: Testimonial_male_Martin_B_Rolls_music_9x16.mp4"
                       className="text-[15px] box-border caret-transparent col-start-1 row-start-1 h-[104px] leading-[27px] object-cover w-[104px] z-[2] border border-pink-500 p-0.5 rounded-[166.4px] border-solid md:text-base md:leading-[28.8px]"

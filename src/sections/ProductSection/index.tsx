@@ -1,16 +1,19 @@
 import { ProductGallery } from "@/sections/ProductSection/components/ProductGallery";
 import { ProductInfo } from "@/sections/ProductSection/components/ProductInfo";
+import { ProductProvider } from "@/sections/ProductSection/context/ProductContext";
+import { products } from "@/sections/ProductSection/data/products";
 
 export const ProductSection = () => {
   return (
-    <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-      <section className="text-[15px] bg-fixed bg-white box-border caret-transparent leading-[27px] pt-2.5 pb-[30px] md:text-base md:leading-[28.8px] md:pt-7 md:pb-[60px]">
-        <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-full w-[1423px] mx-auto px-4 md:text-base md:leading-[28.8px] md:px-[60px]">
-          <div className="text-[15px] box-border caret-transparent gap-x-0 flex flex-col flex-wrap grid-cols-none justify-center leading-[27px] list-none gap-y-[5px] md:text-base md:gap-x-[30px] md:grid md:flex-row md:grid-cols-[calc(50%_-_15px)_calc(50%_-_15px)] md:justify-normal md:leading-[28.8px] md:gap-y-[30px]">
-            <ProductGallery />
-            <ProductInfo />
+    <ProductProvider products={products}>
+      <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
+        <section className="text-[15px] bg-fixed bg-white box-border caret-transparent leading-[27px] pt-2.5 pb-[30px] md:text-base md:leading-[28.8px] md:pt-7 md:pb-[60px]">
+          <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-full w-[1423px] mx-auto px-4 md:text-base md:leading-[28.8px] md:px-[60px]">
+            <div className="text-[15px] box-border caret-transparent gap-x-0 flex flex-col flex-wrap grid-cols-none justify-center leading-[27px] list-none gap-y-[5px] md:text-base md:gap-x-[30px] md:grid md:flex-row md:grid-cols-[calc(50%_-_15px)_calc(50%_-_15px)] md:justify-normal md:leading-[28.8px] md:gap-y-[30px]">
+              <ProductGallery />
+              <ProductInfo />
+            </div>
           </div>
-        </div>
         <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
           <div className="fixed text-[15px] items-center bg-black/80 box-border caret-transparent hidden h-full justify-center leading-[27px] w-full z-[1000] left-0 top-0 md:text-base md:leading-[28.8px]">
             <div className="relative text-[15px] bg-white shadow-[rgba(0,0,0,0.2)_0px_4px_15px_0px] box-border caret-transparent leading-[27px] max-w-[500px] w-full z-[99999] border-sky-700 m-2.5 pt-5 pb-[30px] px-[30px] rounded-[31px] border-[3px] border-solid md:text-base md:leading-[28.8px]">
@@ -166,5 +169,6 @@ export const ProductSection = () => {
         </div>
       </section>
     </section>
+    </ProductProvider>
   );
 };
