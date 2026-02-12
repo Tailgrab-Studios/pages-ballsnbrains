@@ -11,25 +11,37 @@ export const ProductInfo = () => {
   return (
     <div className="text-[15px] box-border caret-transparent grow shrink-0 leading-[27px] max-w-full w-full md:text-base md:leading-[28.8px]">
       <div className="static text-[15px] box-border caret-transparent inline leading-[27px] max-w-full z-auto top-auto md:sticky md:text-base md:block md:leading-[28.8px] md:z-[2] md:top-[30px]">
-        
         <ProductRating />
         <ProductTitle />
         <ProductPrice />
 
         <div className="text-neutral-900 text-base box-border caret-transparent leading-6 mt-4 mb-4">
-          Naturally <b className="font-bold">relieve neck pain</b> in minutes, and <u className="underline decoration-1 underline-offset-2">eliminate neck hump</u> in the comfort of your home.
+          Naturally <b className="font-bold">optimize testosterone</b> in weeks,
+          and eliminate brain fog, dead libido, low energy, and dad bod—all with
+          your morning coffee ritual.
         </div>
 
         <ul className="list-none pl-0 mb-6 space-y-2">
           {[
-            "Non-invasive neck pain relief",
-            "Restores neck's natural curve",
-            "Relieves nerve pressure",
-            "Soothes tight muscles"
+            "Raises testosterone 15-46% naturally",
+            "Sustained 6-8 hour energy (no crash)",
+            "Blocks testosterone-to-estrogen conversion",
+            "Tastes like premium coffee",
           ].map((item, index) => (
-            <li key={index} className="flex items-center text-neutral-900 text-base">
-              <svg className="w-5 h-5 mr-2.5 text-blue-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+            <li
+              key={index}
+              className="flex items-center text-neutral-900 text-base"
+            >
+              <svg
+                className="w-5 h-5 mr-2.5 text-blue-500 flex-shrink-0"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clipRule="evenodd"
+                />
               </svg>
               {item}
             </li>
@@ -39,22 +51,23 @@ export const ProductInfo = () => {
         <VariantSelector />
 
         <h3 className="text-neutral-900 text-base box-border caret-transparent leading-[20.8px] mt-6 mb-4 font-montserrat md:text-lg">
-          <b className="font-bold">Exclusive Offer!</b> Order today for free gifts!
+          <b className="font-bold">Exclusive Offer!</b> Order today for free
+          bonuses!
         </h3>
-        
+
         <FreeGifts />
-        
+
         <p
           role="status"
           className="text-slate-800 text-sm font-medium items-center box-border caret-transparent gap-x-2.5 flex leading-[25.2px] gap-y-2.5 mt-3 mb-3"
         >
           <span className="relative text-[13px] items-center box-border caret-transparent flex leading-[22px] pl-5 md:text-sm md:leading-[30px] before:accent-auto before:bg-green-500 before:box-border before:caret-transparent before:text-slate-800 before:block before:text-[13px] before:not-italic before:normal-nums before:font-medium before:h-2.5 before:tracking-[0.6px] before:leading-[22px] before:list-outside before:list-none before:pointer-events-auto before:absolute before:text-start before:indent-[0px] before:normal-case before:visible before:w-2.5 before:rounded-[50%] before:border-separate before:left-0 before:top-1.5 before:font-poppins before:md:text-sm before:md:leading-[30px] before:md:top-[9px]">
-            In stock - Limited units available
+            In stock - 121,847+ Optimized Men
           </span>
         </p>
-        
+
         <ProductForm />
-        
+
         <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mt-3 mb-5 md:text-base md:leading-[28.8px]">
           <img
             src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-31.svg"
@@ -102,7 +115,7 @@ export const ProductInfo = () => {
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
         </div>
-        
+
         <Accordion
           iconUrl="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-40.svg"
           title="Shipping Details"
@@ -130,16 +143,16 @@ export const ProductInfo = () => {
           title="Guarantee"
           content={
             <p className="text-[16.5px] box-border caret-transparent leading-[28.5px] md:text-[17.6px] md:leading-[30.4px]">
-              We have an iron-clad, risk-free 60-day guarantee that begins only
-              when you receive the product! If you don't have a positive
-              experience for any reason, e-mail us at contact@hugterra.com and
-              we will help you out.
+              The Balls & Brains™ Testosterone Coffee comes with a 365-day
+              money-back guarantee that starts when you receive the product! If
+              you don't see measurable improvements in energy, focus, libido, or
+              testosterone levels, contact our support team at
+              support@ballsnbrains.com for a full refund.
             </p>
           }
         />
-        
+
         <ReviewsWidget />
-        
       </div>
     </div>
   );

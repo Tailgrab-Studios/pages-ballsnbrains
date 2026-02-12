@@ -6,52 +6,45 @@ export const ContentSection = () => {
           <div className="text-[15px] box-border caret-transparent leading-[27px] text-left w-full px-5 py-[30px] md:text-base md:leading-[28.8px] md:w-3/5 md:px-10 md:py-0">
             <div className="text-[15px] box-border caret-transparent leading-[27px] mb-8 md:text-base md:leading-[28.8px]">
               <h2 className="relative text-neutral-900 text-[22px] font-bold box-border caret-transparent leading-8 md:text-3xl md:leading-10 after:accent-auto after:bg-neutral-300 after:bottom-[-30px] after:box-border after:caret-transparent after:text-neutral-900 after:block after:text-[22px] after:not-italic after:normal-nums after:font-bold after:h-px after:tracking-[0.6px] after:leading-8 after:list-outside after:list-disc after:pointer-events-auto after:absolute after:text-left after:indent-[0px] after:normal-case after:visible after:w-[75px] after:mx-auto after:my-[15px] after:border-separate after:left-0 after:font-poppins after:md:text-3xl after:md:leading-10">
-                Eliminate{" "}
+                Optimize{" "}
                 <b className="text-red-400 text-[22px] font-black box-border caret-transparent leading-8 md:text-3xl md:leading-10">
-                  {" "}
-                  Neck Pain
+                  Testosterone Naturally
                 </b>
-                at Home
               </h2>
             </div>
             <div className="text-neutral-700 text-lg font-medium box-border caret-transparent tracking-[normal] leading-6">
-              Years of{" "}
-              <u className="box-border caret-transparent underline">
-                hard work, prolonged sitting &amp; bad posture apply damaging
-                tension to our cervical spine
-              </u>
-              , which deteriorates the healthy curve in our neck. This causes
-              our cervical discs to{" "}
-              <span className="text-red-400 box-border caret-transparent">
-                <strong className="font-bold box-border caret-transparent">
-                  squeeze out of place &amp; put pressure on the nearby nerves
-                </strong>
-              </span>
-              , leading to that excruciating pain in the neck, shoulder, upper
-              back and arms, and even causing TMJ and tension headaches.
+              Modern years of stress, poor sleep, and high-cortisol coffee
+              habits have disrupted your body's natural hormone production
+              system. When cortisol stays elevated 24/7, it suppresses the HPG
+              axis (the brain-to-testicles signal) and blocks your body's
+              ability to produce testosterone.
               <p className="box-border caret-transparent">
                 <br className="box-border caret-transparent" />
-                Laying down on the Hugterra Massager for{" "}
-                <u className="box-border caret-transparent underline">
-                  just 15 minutes a day
-                </u>
-                progressively{" "}
-                <b className="text-sky-700 font-bold box-border caret-transparent">
-                  improves blood circulation, relaxes the tight muscles,
-                  restores the natural curvature of the neck and eliminates neck
-                  pain
-                </b>
-                by using the combined power of massage, stretching, EMS and
-                heating.
+                Even worse: the testosterone you DO produce gets converted into
+                estrogen by the aromatase enzyme, leading to{" "}
+                <span className="text-red-400 box-border caret-transparent">
+                  <strong className="font-bold box-border caret-transparent">
+                    belly fat, man boobs, low libido, and brain fog.
+                  </strong>
+                </span>
               </p>
               <p className="box-border caret-transparent">
                 <br className="box-border caret-transparent" />
-                This{" "}
+                Drinking Balls &amp; Brains Testosterone Coffee each morning
+                rebalances the Hormonal Seesaw—lowering cortisol by up to 27.9%
+                while amplifying testosterone production by 15-46%—using the
+                combined power of clinical-dose Tongkat Ali, Ashwagandha,
+                Fadogia, and functional mushrooms.
+              </p>
+              <p className="box-border caret-transparent">
+                <br className="box-border caret-transparent" />
+                This stops the testosterone-to-estrogen conversion and restores
+                your natural masculine hormone levels, leaving you with{" "}
                 <b className="text-sky-700 font-bold box-border caret-transparent">
-                  releases painful, trapped nerves
-                </b>
-                from under the pressure of herniated discs, leaving you with a
-                healthy neck &amp; a smile on your face. Forever.
+                  sustained energy, sharp focus, lean muscle, and high sex
+                  drive.
+                </b>{" "}
+                Forever.
               </p>
             </div>
             <div className="text-[15px] box-border caret-transparent gap-x-3 flex leading-[27px] max-w-full gap-y-3 w-full mt-[15px] md:text-base md:leading-[28.8px] md:max-w-[60%]">
@@ -63,11 +56,11 @@ export const ContentSection = () => {
               </div>
               <div className="text-neutral-700 text-base box-border caret-transparent tracking-[normal] leading-6">
                 <i className="italic box-border caret-transparent">
-                  91% of users reported{" "}
+                  89% of users reported{" "}
                   <b className="text-sky-700 font-bold box-border caret-transparent">
-                    reduced neck pain
-                  </b>
-                  from the first session
+                    measurable testosterone increases
+                  </b>{" "}
+                  within 8 weeks
                 </i>
               </div>
             </div>

@@ -5,7 +5,7 @@ export const CustomerReviewsSection = () => {
         <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1200px] mx-auto px-[15px] md:text-base md:leading-[28.8px]">
           <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mb-5 md:text-base md:leading-[28.8px] md:mb-[30px]">
             <h2 className="text-black text-[28px] font-semibold box-border caret-transparent leading-[33px] md:text-[45px] md:leading-[30px]">
-              Customer Reviews
+              What Our Customers Have To Say
             </h2>
           </div>
           <div className="relative text-[15px] box-border caret-transparent leading-[27px] list-none z-[1] overflow-hidden mx-auto md:text-base md:leading-[28.8px]">
