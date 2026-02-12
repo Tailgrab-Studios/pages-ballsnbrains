@@ -4,6 +4,10 @@ import imageBennet from "@/assets/images/dr/bennet-with-product-v2.png";
 import imageJames from "@/assets/images/dr/james-mitchell.webp";
 import imageBennetWithouProduct from "@/assets/images/dr/bennet.webp";
 import productDisplay from "@/assets/images/balls-display.webp";
+import video1Mp4 from "@/assets/videos/video1.mp4";
+import video2Mp4 from "@/assets/videos/video2.mp4";
+import video3Mp4 from "@/assets/videos/video3.mp4";
+import { OptimizedVideo } from "./OptimizedVideo";
 
 export const ArticleContent = () => {
   return (
@@ -59,8 +63,16 @@ export const ArticleContent = () => {
         </p>
       </div>
 
-      <div className="text-white text-center font-bold bg-zinc-900 rounded-[15px] py-10 px-6 my-2.5">
-        [VIDEO EMBED]
+      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
+        <OptimizedVideo
+          sources={[
+            { src: video1Mp4, type: "video/mp4" },
+          ]}
+          poster={imageHeader}
+          className="w-full bg-zinc-900"
+          width="100%"
+          height="auto"
+        />
       </div>
 
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
@@ -132,8 +144,16 @@ export const ArticleContent = () => {
         </p>
       </div>
 
-      <div className="text-white text-center font-bold bg-zinc-900 rounded-[15px] py-10 px-6 my-2.5">
-        [VIDEO EMBED]
+      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
+        <OptimizedVideo
+          sources={[
+            { src: video2Mp4, type: "video/mp4" },
+          ]}
+          poster={imageHeader}
+          className="w-full bg-zinc-900"
+          width="100%"
+          height="auto"
+        />
       </div>
 
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
@@ -197,8 +217,16 @@ export const ArticleContent = () => {
         </p>
       </div>
 
-      <div className="text-white text-center font-bold bg-zinc-900 rounded-[15px] py-10 px-6 my-2.5">
-        [VIDEO EMBED]
+      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
+        <OptimizedVideo
+          sources={[
+            { src: video3Mp4, type: "video/mp4" },
+          ]}
+          poster={imageHeader}
+          className="w-full bg-zinc-900"
+          width="100%"
+          height="auto"
+        />
       </div>
 
       <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
