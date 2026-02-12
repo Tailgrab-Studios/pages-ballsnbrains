@@ -25,7 +25,7 @@ export const VariantSelector = () => {
                     className={cn(
                         "relative text-[11px] font-semibold items-center box-border caret-transparent gap-x-0 flex flex-col justify-start tracking-[1px] leading-[14px] max-w-none min-w-[auto] gap-y-0 text-center w-[calc(33.33%_-_6px)] border mr-0 mt-[7px] mb-1 pt-5 pb-[5px] px-2.5 rounded-[5px] border-solid md:text-[15px] md:leading-[21px] md:max-w-[155px] md:min-w-[164px] md:w-max md:mb-0.5 md:px-[15px] md:py-2 cursor-pointer transition-all duration-300",
                         isSelected 
-                            ? "text-[#C49A43] bg-stone-50 border-[#C49A43]" 
+                            ? "text-[#C49A43] bg-[#C49A43]/10 border-[#C49A43]" 
                             : "text-neutral-900 border-stone-200 hover:border-stone-300"
                     )}
                 >

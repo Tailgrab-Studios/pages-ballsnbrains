@@ -51,8 +51,7 @@ export const ProductInfo = () => {
         <VariantSelector />
 
         <h3 className="text-neutral-900 text-base box-border caret-transparent leading-[20.8px] mt-6 mb-4 font-montserrat md:text-lg">
-          <b className="font-bold">Exclusive Offer!</b> Order today for free
-          bonuses!
+          <b className="font-bold">Exclusive Offer!</b> Order today for free bonuses!
         </h3>
 
         <FreeGifts />
@@ -122,19 +121,8 @@ export const ProductInfo = () => {
           content={
             <>
               <p>
-                <strong>Free Shipping:</strong>
+                <strong>Free Shipping</strong>
               </p>
-              <p>Handling time: 1–2 business days</p>
-              <p>Shipping time: 5-9 business days</p>
-              <p>Total delivery time:6-11 business days</p>
-              <p>
-                <strong>Express shipping:</strong>
-              </p>
-              <p>Cost - $4.78 USD</p>
-              <p>Handling time (days): 1 business day</p>
-              <p>Shipping time (days): 4-8 business days</p>
-              <p>Total delivery time:5-9 business days</p>
-              <p> </p>
             </>
           }
         />
@@ -152,7 +140,7 @@ export const ProductInfo = () => {
           }
         />
 
-        <ReviewsWidget />
+        {/* <ReviewsWidget /> */}
       </div>
     </div>
   );
