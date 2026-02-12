@@ -1,0 +1,51 @@
+export const ProductPrice = () => {
+  return (
+    <div
+      role="status"
+      className="text-[15px] box-border caret-transparent leading-[27px] mt-3 md:text-base md:leading-[28.8px]"
+    >
+      <div className="text-neutral-900 text-base items-center box-border caret-transparent gap-x-[5px] flex flex-wrap tracking-[1.3px] leading-6 gap-y-[5px] md:text-lg md:gap-x-2.5 md:flex-nowrap md:justify-normal md:leading-[27px] md:gap-y-2.5">
+        <div className="text-base box-border caret-transparent leading-[26px] align-top md:text-lg">
+          <div className="text-base box-border caret-transparent md:text-lg">
+            <div className="text-base box-border caret-transparent hidden md:text-lg">
+              <span className="text-neutral-500 text-xl box-border caret-transparent inline-block tracking-[0.5px] leading-[18px] opacity-50 md:leading-[26px]">
+                <span className="text-base font-medium box-border caret-transparent leading-[17px] line-through md:text-xl md:font-normal md:leading-[26px]">
+                  $139.00 USD
+                </span>
+              </span>
+            </div>
+            <div className="text-base items-center box-border caret-transparent gap-x-[7px] flex flex-wrap gap-y-[7px] md:text-lg md:gap-x-2.5 md:gap-y-2.5">
+              <span className="text-base box-border caret-transparent block leading-4 md:text-lg">
+                <s className="text-neutral-500 text-xl box-border caret-transparent inline-block tracking-[0.5px] leading-[18px] opacity-50 md:leading-4">
+                  <span className="text-base font-medium box-border caret-transparent leading-[17px] line-through md:text-xl md:font-normal md:leading-4">
+                    $300.00 USD
+                  </span>
+                </s>
+              </span>
+              <span className="text-green-700 text-lg font-bold box-border caret-transparent block tracking-[1px] leading-[18px] -order-1 md:text-2xl md:leading-4">
+                <span className="text-xl box-border caret-transparent leading-[18px] md:text-2xl md:leading-4">
+                  $139.00 USD
+                </span>
+              </span>
+            </div>
+          </div>
+          <small className="text-neutral-900/70 text-[11px] box-border caret-transparent hidden tracking-[0.4px] leading-[13.2px] uppercase mt-0.5">
+            <span className="text-lg font-bold box-border caret-transparent inline-block tracking-[1px] leading-[18px] md:text-2xl md:leading-[28.8px]">
+              <span className="text-lg box-border caret-transparent leading-[18px] md:text-2xl md:leading-[28.8px]"></span>
+              <span className="text-lg box-border caret-transparent leading-[18px] md:text-2xl md:leading-[28.8px]">
+                /
+              </span>
+              <span className="text-lg box-border caret-transparent leading-[18px] md:text-2xl md:leading-[28.8px]"></span>
+            </span>
+          </small>
+        </div>
+        <span className="text-white text-sm font-bold items-center bg-green-700 box-border caret-transparent flex shrink-0 justify-center tracking-[1px] leading-[14px] text-center align-top border border-green-700 px-2 py-[3px] border-solid md:text-[15px] md:leading-[15px]">
+          53% OFF
+        </span>
+        <span className="text-white text-[10px] bg-blue-500 box-border caret-transparent hidden shrink-0 tracking-[1px] leading-[10px] text-center align-top border border-blue-500 mb-0.5 p-[5px] rounded-[5px] border-solid md:text-xs md:leading-3 md:mb-0 md:px-[9px] md:py-1.5">
+          Sold out
+        </span>
+      </div>
+    </div>
+  );
+};
