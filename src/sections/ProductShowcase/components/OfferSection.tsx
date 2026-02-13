@@ -1,5 +1,5 @@
 import { useCountdown } from "@/hooks/useCountdown";
-import productImage from "@/assets/images/bottle/1pouch-balls.png";
+import productImage from "@/assets/images/bottle/1pouch-balls.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 
 export const OfferSection = () => {
   const countdown = useCountdown();

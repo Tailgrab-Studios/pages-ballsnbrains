@@ -1,8 +1,8 @@
-import productImage from "@/assets/images/bottle/1pouch-balls.png";
-import guaranteeBadge from "@/assets/images/badges/365day-guarantee.webp";
-import freeShippingBadge from "@/assets/images/badges/free-shipping.webp";
-import noHassleBadge from "@/assets/images/badges/no-hassle.webp";
-import thirdPartyBadge from "@/assets/images/badges/third-party.webp";
+import productImage from "@/assets/images/bottle/1pouch-balls.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import guaranteeBadge from "@/assets/images/badges/365day-guarantee.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import freeShippingBadge from "@/assets/images/badges/free-shipping.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import noHassleBadge from "@/assets/images/badges/no-hassle.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import thirdPartyBadge from "@/assets/images/badges/third-party.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import { useCountdown } from "@/hooks/useCountdown";
 import loopGif from "@/assets/gif-loop.gif";
 

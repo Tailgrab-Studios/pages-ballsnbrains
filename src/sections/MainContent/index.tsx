@@ -5,8 +5,8 @@ import { ProductShowcase } from "@/sections/ProductShowcase";
 import { CommentsSection } from "@/sections/CommentsSection";
 import { StickyButton } from "@/components/StickyButton";
 import { MobileReviewsSidebar } from "@/sections/ArticleSection/components/MobileReviewsSidebar";
-import imageMichael from "@/assets/images/depoiments/depoiment1.webp";
-import imageDavid from "@/assets/images/depoiments/depoiment2.webp";
+import imageMichael from "@/assets/images/depoiments/depoiment1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import imageDavid from "@/assets/images/depoiments/depoiment2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 
 export const MainContent = () => {
   return (

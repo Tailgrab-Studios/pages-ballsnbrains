@@ -1,4 +1,4 @@
-import productImage from "@/assets/images/bottle/1pouch-balls.png";
+import productImage from "@/assets/images/bottle/1pouch-balls.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 import { Star } from "lucide-react";
 
 const StarRating = ({ rating = 5 }: { rating?: number }) => {
