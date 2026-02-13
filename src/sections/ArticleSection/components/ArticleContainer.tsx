@@ -46,7 +46,7 @@ export const ArticleContainer = () => {
               />
 
               <a
-                href="/products/hms"
+                href="https://lp.ballsnbrains.com/preclick"
                 className="block text-white text-base font-bold bg-[#1cb02c] shadow-lg hover:bg-green-700 transition-colors px-4 py-3 rounded-lg uppercase leading-tight"
               >
                 GET 43% OFF BALLS &amp; BRAINS NOW
