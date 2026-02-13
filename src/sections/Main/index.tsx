@@ -5,6 +5,19 @@ import { FAQSection } from "@/sections/FAQSection";
 import { ReviewsList } from "@/sections/ReviewsList";
 import { StickyAddToCart } from "@/sections/StickyAddToCart";
 import { ComparisonTable } from "@/components/InformationsSection/Section/ComparisonTable";
+import image1 from "@/assets/images/image-bonus.png";
+import art1 from "@/assets/images/art/art1.webp";
+import art2 from "@/assets/images/art/art2.webp";
+import art3 from "@/assets/images/art/art3.webp";
+import art4 from "@/assets/images/art/art4.webp";
+import art5 from "@/assets/images/art/art5.webp";
+import art6 from "@/assets/images/art/art6.webp";
+import art7 from "@/assets/images/art/art7.webp";
+import video2 from "@/assets/videos/video2.mp4";
+import video3 from "@/assets/videos/video3.mp4";
+import video4 from "@/assets/videos/video4.mp4";
+import video5 from "@/assets/videos/video5.mp4";
+import video6 from "@/assets/videos/video6.mp4";
 
 export const Main = () => {
   return (
@@ -73,16 +86,11 @@ export const Main = () => {
               muted
               autoPlay
               preload="metadata"
-              poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/98.jpg"
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
             >
               <source
-                src="https://hugterra.com/cdn/shop/videos/c/vp/15c944684e4a4186b791ea3a45fb9c7e/15c944684e4a4186b791ea3a45fb9c7e.HD-1080p-3.3Mbps-34143351.mp4?v=0"
+                src={video2}
                 type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-              <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/98.jpg"
                 className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
               />
             </video>
@@ -183,16 +191,11 @@ export const Main = () => {
               muted
               autoPlay
               preload="metadata"
-              poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/66.jpg"
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
             >
               <source
-                src="https://hugterra.com/cdn/shop/videos/c/vp/a52fa7ec5e524db480f6680658906d73/a52fa7ec5e524db480f6680658906d73.HD-1080p-3.3Mbps-34143788.mp4?v=0"
+                src={video3}
                 type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-              <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/66.jpg"
                 className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
               />
             </video>
@@ -267,16 +270,11 @@ export const Main = () => {
               muted
               autoPlay
               preload="metadata"
-              poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/102.jpg"
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
             >
               <source
-                src="https://hugterra.com/cdn/shop/videos/c/vp/47d2b63c906249ccbe131a803480dc84/47d2b63c906249ccbe131a803480dc84.HD-1080p-3.3Mbps-33982229.mp4?v=0"
+                src={video4}
                 type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-              <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/102.jpg"
                 className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
               />
             </video>
@@ -341,25 +339,11 @@ export const Main = () => {
                 </div>
               </div>
             </div>
-            <video
-              playsInline
-              loop
-              muted
-              autoPlay
-              preload="metadata"
-              poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/103.jpg"
+            <img
+              src={image1}
+              alt="Bonus image"
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
-            >
-              <source
-                src="https://hugterra.com/cdn/shop/videos/c/vp/de20e2d5632c4436aeb809de9b0496d4/de20e2d5632c4436aeb809de9b0496d4.HD-1080p-3.3Mbps-33744450.mp4?v=0"
-                type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-              <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/103.jpg"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-            </video>
+            />
           </div>
         </div>
       </section>
@@ -424,30 +408,20 @@ export const Main = () => {
                 <div className="text-base box-border caret-transparent tracking-[normal] leading-6"></div>
               </div>
             </div>
-            <div className="relative text-[15px] shadow-[rgba(18,18,18,0)_0px_4px_5px_0px] box-border caret-transparent block leading-[27px] max-h-full min-h-[250px] w-full overflow-hidden rounded-[5px] md:text-base md:leading-[28.8px] md:min-h-[auto] md:w-2/5">
-              <button
-                type="button"
-                aria-label="Load video: "
-                className="text-black text-[13.3333px] bg-transparent caret-transparent block h-full tracking-[normal] leading-[normal] text-center w-full overflow-hidden p-0 font-arial"
-              >
-                <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/114.jpg"
-                  alt="Load video: "
-                  sizes="(min-width: 1400px) 1300px, (min-width: 750px)
-    calc(100vw - 10rem), 100vw
-"
-                  className="aspect-[auto_3840_/_4800] box-border caret-transparent h-full max-w-full object-cover w-full left-0 top-0"
-                />
-                <span className="absolute text-neutral-900 items-center bg-white box-border caret-transparent flex h-[62px] justify-center translate-x-[-50.0%] translate-y-[-50.0%] w-[62px] z-[1] border border-neutral-900/10 rounded-[50%] border-solid left-2/4 top-2/4">
-                  <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-48.svg"
-                    alt="Icon"
-                    className="box-border caret-transparent h-5 w-5 ml-0.5"
-                  />
-                </span>
-              </button>
-              <div className="text-[15px] box-border caret-transparent leading-[27px] z-[-1] md:text-base md:leading-[28.8px]"></div>
-            </div>
+            <video
+              playsInline
+              loop
+              muted
+              autoPlay
+              preload="metadata"
+              className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
+            >
+              <source
+                src={video5}
+                type="video/mp4"
+                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
+              />
+            </video>
           </div>
         </div>
       </section>
@@ -482,7 +456,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/43.svg"
+                                  src={art1}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -530,7 +504,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/46.svg"
+                                  src={art2}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -577,7 +551,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/47.svg"
+                                  src={art3}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -623,7 +597,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/45.svg"
+                                  src={art4}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -669,7 +643,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/42.svg"
+                                  src={art5}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -716,7 +690,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/44.svg"
+                                  src={art6}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -762,7 +736,7 @@ export const Main = () => {
                             >
                               <div className="text-[15px] items-center box-border caret-transparent flex leading-[15px] md:text-base md:[align-items:normal] md:block md:leading-4">
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/44.svg"
+                                  src={art7}
                                   alt=""
                                   className="static text-[15px] aspect-[auto_512_/_512] box-border caret-transparent block h-10 leading-[15px] min-h-[auto] min-w-[auto] w-10 mx-0 top-auto md:relative md:text-base md:inline md:h-[100px] md:leading-4 md:min-h-0 md:min-w-0 md:top-[-45px] md:w-[100px] md:mx-auto"
                                 />
@@ -903,16 +877,11 @@ export const Main = () => {
               muted
               autoPlay
               preload="metadata"
-              poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/109.jpg"
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
             >
               <source
-                src="https://hugterra.com/cdn/shop/videos/c/vp/64bb975629d44661a2ac294836cdd79c/64bb975629d44661a2ac294836cdd79c.HD-1080p-3.3Mbps-33745015.mp4?v=0"
+                src={video6}
                 type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-              <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/109.jpg"
                 className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
               />
             </video>

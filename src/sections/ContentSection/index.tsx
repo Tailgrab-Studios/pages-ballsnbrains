@@ -1,3 +1,5 @@
+import video1 from "@/assets/videos/video1.mp4";
+
 export const ContentSection = () => {
   return (
     <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
@@ -71,16 +73,11 @@ export const ContentSection = () => {
             muted
             autoPlay
             preload="metadata"
-            poster="https://c.animaapp.com/mlgoj96l5DcjEk/assets/94.jpg"
             className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
           >
             <source
-              src="https://hugterra.com/cdn/shop/videos/c/vp/0bcf78cf5989471595d9b718945106cf/0bcf78cf5989471595d9b718945106cf.HD-1080p-3.3Mbps-34144280.mp4?v=0"
+              src={video1}
               type="video/mp4"
-              className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-            />
-            <img
-              src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/94.jpg"
               className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
             />
           </video>

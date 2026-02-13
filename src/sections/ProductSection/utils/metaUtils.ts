@@ -9,11 +9,20 @@ export const getMetaTagContent = (name: string): string | null => {
 };
 
 /**
- * Retrieves the product purchase link from meta tags based on the product index (1-based).
- * Expected meta tag format: <meta name="product-link-{index}" content="https://..." />
+ * Retrieves the product purchase link from meta tags based on the product index (1-based) and type.
+ * For subscription: <meta name="product-link-{index}" ... />
+ * For onetime: <meta name="product-link-onetime-{index}" ... />
  * @param index The 1-based index of the product.
+ * @param type The purchase type ('subscription' | 'onetime').
  * @returns The purchase link if found, otherwise null.
  */
-export const getProductLinkFromMeta = (index: number): string | null => {
+export const getProductLinkFromMeta = (index: number, type: 'subscription' | 'onetime' = 'subscription'): string | null => {
+  if (type === 'onetime') {
+    // Try specific onetime link
+    const onetimeLink = getMetaTagContent(`product-link-onetime-${index}`);
+    if (onetimeLink) return onetimeLink;
+  }
+  
+  // Default fallback (subscription or original)
   return getMetaTagContent(`product-link-${index}`);
 };

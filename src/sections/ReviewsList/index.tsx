@@ -174,7 +174,7 @@ export const ReviewsList = () => {
                       </div>
                       <div className="box-border caret-transparent h-fit justify-center text-center md:justify-start md:text-left"></div>
                     </div>
-                    <div className="box-border caret-transparent flex flex-col justify-start w-full mr-0 mb-6 md:w-[calc(33.3333%_-_48px)] md:mr-12">
+                    {/* <div className="box-border caret-transparent flex flex-col justify-start w-full mr-0 mb-6 md:w-[calc(33.3333%_-_48px)] md:mr-12">
                       <div className="box-border caret-transparent flex h-fit justify-center text-center md:justify-start md:text-left">
                         <div className="box-border caret-transparent text-center w-full md:text-left">
                           <div className="box-border caret-transparent h-full text-center w-full md:text-left">
@@ -197,7 +197,7 @@ export const ReviewsList = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
                 <div className="box-border caret-transparent">

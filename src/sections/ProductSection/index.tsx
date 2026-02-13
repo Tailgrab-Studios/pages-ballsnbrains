@@ -1,11 +1,11 @@
 import { ProductGallery } from "@/sections/ProductSection/components/ProductGallery";
 import { ProductInfo } from "@/sections/ProductSection/components/ProductInfo";
 import { ProductProvider } from "@/sections/ProductSection/context/ProductContext";
-import { products } from "@/sections/ProductSection/data/products";
+import { bundles } from "@/sections/ProductSection/data/products";
 
 export const ProductSection = () => {
   return (
-    <ProductProvider products={products}>
+    <ProductProvider bundles={bundles}>
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
         <section className="text-[15px] bg-fixed bg-white box-border caret-transparent leading-[27px] pt-2.5 pb-[30px] md:text-base md:leading-[28.8px] md:pt-7 md:pb-[60px]">
           <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-full w-[1423px] mx-auto px-4 md:text-base md:leading-[28.8px] md:px-[60px]">

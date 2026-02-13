@@ -1,20 +1,30 @@
 "use client";
 
+import GQLogo from "../../assets/images/logos/GQLogo.webp";
+import ForbesLogo from "../../assets/images/logos/forbes.webp";
+import HubermanLogo from "../../assets/images/logos/hubermanlab.webp";
+import MensHealthLogo from "../../assets/images/logos/menshealth.webp";
+
 const BADGES = [
   {
-    src: "https://c.animaapp.com/mlgoj96l5DcjEk/assets/51.png",
-    alt: "Hugterra",
-    width: "w-[178px]",
+    src: GQLogo,
+    alt: "GQ",
+    width: "w-auto",
   },
   {
-    src: "https://c.animaapp.com/mlgoj96l5DcjEk/assets/48.png",
-    alt: "Hugterra",
-    width: "w-[238px]",
+    src: ForbesLogo,
+    alt: "Forbes",
+    width: "w-auto",
   },
   {
-    src: "https://c.animaapp.com/mlgoj96l5DcjEk/assets/49.png",
-    alt: "Hugterra",
-    width: "w-[188px]",
+    src: HubermanLogo,
+    alt: "Huberman Lab",
+    width: "w-auto",
+  },
+  {
+    src: MensHealthLogo,
+    alt: "Men's Health",
+    width: "w-auto",
   },
 ];
 
@@ -52,7 +62,7 @@ export const TrustBadges = () => {
                 <img
                   src={badge.src}
                   alt={badge.alt}
-                  className={`aspect-[auto_178_/_48] box-border caret-transparent h-6 ${badge.width} mr-3`}
+                  className={`h-6 box-border caret-transparent ${badge.width} mr-3`}
                 />
                 <span className="text-neutral-900 box-border caret-transparent block"></span>
               </li>

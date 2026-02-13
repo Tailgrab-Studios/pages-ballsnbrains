@@ -1,39 +1,61 @@
-import type { ProductOption } from "../context/ProductContext";
+import type { BundleConfig } from "../context/ProductContext";
 import pouch1 from "@/assets/images/bottle/1pouch-balls.png";
 import pouch2 from "@/assets/images/bottle/2pouch-balls.png";
 import pouch3 from "@/assets/images/bottle/3pouch-balls.png";
 
-
-
-export const products: ProductOption[] = [
+export const bundles: BundleConfig[] = [
   {
-    id: "massager",
-    name: "1 Pouch - Every 1 Month",
-    title: "Monthly Subscription", // Matches the text in VariantSelector for now, though it seems odd. Or maybe "Massager Only"
-    price: 139.00,
-    originalPrice: 300.00,
-    mainImage: pouch1,
-    kitImages: [],
-    purchaseLink: "/cart/add?id=47121650483440",
+    id: "bundle-1",
+    name: "1 Pouch",
+    quantity: 1,
+    images: {
+      main: pouch1,
+      kit: [],
+    },
+    subscription: {
+      price: 49,
+      title: "Monthly Subscription",
+    },
+    onetime: {
+      price: 69,
+      originalPrice: 60,
+      title: "One-Time Purchase",
+    }
   },
   {
-    id: "massager-heating-pad",
-    name: "2 Pouches - Every 2 Months",
-    title: "Every 2 Months",
-    price: 179.00,
-    originalPrice: 440.00,
-    mainImage: pouch2,
-    kitImages: [],
-    purchaseLink: "/cart/add?id=47233626439920",
+    id: "bundle-2",
+    name: "2 Pouches",
+    quantity: 2,
+    images: {
+      main: pouch2,
+      kit: [],
+    },
+    subscription: {
+      price: 88,
+      title: "Every 2 Months",
+    },
+    onetime: {
+      price: 128,
+      originalPrice: 128,
+      title: "One-Time Purchase",
+    }
   },
   {
-    id: "massager-pillow",
-    name: "3 Pouches - Every 1 Months",
-    title: "Every 3 Months",
-    price: 199.00,
-    originalPrice: 540.00,
-    mainImage: pouch3,
-    kitImages: [],
-    purchaseLink: "/cart/add?id=46855755497712",
+    id: "bundle-3",
+    name: "3 Pouches",
+    quantity: 3,
+    images: {
+      main: pouch3,
+      kit: [],
+    },
+    subscription: {
+      price: 117,
+      title: "Every 3 Months",
+    },
+    onetime: {
+      price: 177,
+      originalPrice: 177,
+      title: "One-Time Purchase",
+    }
   },
 ];

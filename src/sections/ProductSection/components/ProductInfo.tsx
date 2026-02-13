@@ -140,7 +140,7 @@ export const ProductInfo = () => {
           }
         />
 
-        {/* <ReviewsWidget /> */}
+        <ReviewsWidget />
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ export const reviewsData: Review[] = [
     },
     product: {
       name: "Balls & Brains™ Testosterone Coffee",
-      url: "/products/hms",
+      url: "/",
     },
     recommend: true,
     rating: 5,
@@ -64,7 +64,7 @@ export const reviewsData: Review[] = [
     ),
     helpfulCount: 142,
     unhelpfulCount: 0,
-    hasMedia: true,
+    hasMedia: false,
     expandedOnDesktop: true,
   },
   {
@@ -75,7 +75,7 @@ export const reviewsData: Review[] = [
     },
     product: {
       name: "Balls & Brains™ Testosterone Coffee",
-      url: "/products/hms",
+      url: "/",
     },
     recommend: true,
     rating: 5,
@@ -95,7 +95,7 @@ export const reviewsData: Review[] = [
     ),
     helpfulCount: 89,
     unhelpfulCount: 0,
-    hasMedia: true,
+    hasMedia: false,
   },
   {
     id: "review-5",
@@ -105,7 +105,7 @@ export const reviewsData: Review[] = [
     },
     product: {
       name: "Balls & Brains™ Testosterone Coffee",
-      url: "/products/hms",
+      url: "/",
     },
     recommend: true,
     rating: 5,
@@ -128,7 +128,7 @@ export const reviewsData: Review[] = [
     ),
     helpfulCount: 67,
     unhelpfulCount: 0,
-    hasMedia: true,
+    hasMedia: false,
   },
   {
     id: "review-3",
@@ -138,9 +138,9 @@ export const reviewsData: Review[] = [
     },
     product: {
       name: "Balls & Brains™ Testosterone Coffee",
-      url: "/products/hms",
+      url: "/",
     },
-    recommend: true,
+    recommend: false,
     rating: 4,
     title: "Good product, slightly expensive",
     content: (
@@ -158,7 +158,7 @@ export const reviewsData: Review[] = [
     ),
     helpfulCount: 53,
     unhelpfulCount: 0,
-    hasMedia: true,
+    hasMedia: false,
   },
   {
     id: "review-4",
@@ -168,7 +168,7 @@ export const reviewsData: Review[] = [
     },
     product: {
       name: "Balls & Brains™ Testosterone Coffee",
-      url: "/products/hms",
+      url: "/",
     },
     recommend: true,
     rating: 5,
@@ -194,6 +194,6 @@ export const reviewsData: Review[] = [
     ),
     helpfulCount: 201,
     unhelpfulCount: 0,
-    hasMedia: true,
+    hasMedia: false,
   },
 ];
