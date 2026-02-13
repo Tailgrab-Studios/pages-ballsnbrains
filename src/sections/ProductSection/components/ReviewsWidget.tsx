@@ -6,12 +6,20 @@ import dep1 from '@/assets/videos/depoiments/dep1.mp4';
 import dep2 from '@/assets/videos/depoiments/dep2.mp4';
 import dep3 from '@/assets/videos/depoiments/dep3.mp4';
 import dep4 from '@/assets/videos/depoiments/dep4.mp4';
+import dep5 from '@/assets/videos/depoiments/dep5.mp4';
+import dep6 from '@/assets/videos/depoiments/dep6.mp4';
+import dep7 from '@/assets/videos/depoiments/dep7.mp4';
+import dep8 from '@/assets/videos/depoiments/dep8.mp4';
 
 const videos = [
   { id: 1, src: dep1, label: 'Review 1' },
   { id: 2, src: dep2, label: 'Review 2' },
   { id: 3, src: dep3, label: 'Review 3' },
   { id: 4, src: dep4, label: 'Review 4' },
+  { id: 5, src: dep5, label: 'Review 5' },
+  { id: 6, src: dep6, label: 'Review 6' },
+  { id: 7, src: dep7, label: 'Review 7' },
+  { id: 8, src: dep8, label: 'Review 8' },
 ];
 
 export const ReviewsWidget = () => {

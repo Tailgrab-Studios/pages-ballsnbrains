@@ -5,6 +5,7 @@ import { FAQSection } from "@/sections/FAQSection";
 import { ReviewsList } from "@/sections/ReviewsList";
 import { StickyAddToCart } from "@/sections/StickyAddToCart";
 import { ComparisonTable } from "@/components/InformationsSection/Section/ComparisonTable";
+import { PlayableVideo } from "@/components/PlayableVideo/PlayableVideo";
 import image1 from "@/assets/images/image-bonus.png";
 import art1 from "@/assets/images/art/art1.webp";
 import art2 from "@/assets/images/art/art2.webp";
@@ -408,20 +409,10 @@ export const Main = () => {
                 <div className="text-base box-border caret-transparent tracking-[normal] leading-6"></div>
               </div>
             </div>
-            <video
-              playsInline
-              loop
-              muted
-              autoPlay
-              preload="metadata"
+            <PlayableVideo
+              src={video5}
               className="text-[15px] box-border caret-transparent leading-[27px] w-full rounded-none md:text-base md:leading-[28.8px] md:w-2/5 md:rounded-[5px]"
-            >
-              <source
-                src={video5}
-                type="video/mp4"
-                className="text-black text-base caret-transparent tracking-[normal] leading-[normal] text-start font-times_new_roman"
-              />
-            </video>
+            />
           </div>
         </div>
       </section>

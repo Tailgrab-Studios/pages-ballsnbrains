@@ -79,14 +79,26 @@ export const VariantSelector = () => {
                                 </span>
                             </div>
                         )}
-                        <div className="text-slate-700 text-xs font-normal box-border caret-transparent gap-x-[5px] tracking-[normal] leading-[18px] gap-y-[5px] md:text-[13px] md:gap-x-2.5 md:leading-[19.5px] md:gap-y-2.5">
-                            <span className="text-xs box-border caret-transparent inline-block leading-[18px] align-top md:text-[13px] md:leading-[19.5px]">
-                                ${product.price.toFixed(2)}
-                            </span>
-                        </div>
-                        {product.quantity > 1 && (
-                          <div className="text-gray-500 text-[10px] font-normal mt-1 md:text-[11px]">
-                            ${unitPrice.toFixed(2)} / each
+                        
+                        {product.quantity > 1 ? (
+                          <>
+                            {/* Unit Price (Big) */}
+                            <div className="text-slate-700 text-xs font-normal box-border caret-transparent gap-x-[5px] tracking-[normal] leading-[18px] gap-y-[5px] md:text-[13px] md:gap-x-2.5 md:leading-[19.5px] md:gap-y-2.5">
+                                <span className="text-xs box-border caret-transparent inline-block leading-[18px] align-top md:text-[13px] md:leading-[19.5px]">
+                                    ${unitPrice.toFixed(2)} / Pouch
+                                </span>
+                            </div>
+                            {/* Total Price (Small) */}
+                            <div className="text-gray-500 text-[10px] font-normal mt-1 md:text-[11px]">
+                              Total: ${product.price.toFixed(2)}
+                            </div>
+                          </>
+                        ) : (
+                          /* Standard Display for Quantity 1 */
+                          <div className="text-slate-700 text-xs font-normal box-border caret-transparent gap-x-[5px] tracking-[normal] leading-[18px] gap-y-[5px] md:text-[13px] md:gap-x-2.5 md:leading-[19.5px] md:gap-y-2.5">
+                              <span className="text-xs box-border caret-transparent inline-block leading-[18px] align-top md:text-[13px] md:leading-[19.5px]">
+                                  ${product.price.toFixed(2)}
+                              </span>
                           </div>
                         )}
                     </div>

@@ -50,6 +50,8 @@ export const ProductInfo = () => {
 
         <VariantSelector />
 
+        <ProductForm />
+
         <h3 className="text-neutral-900 text-base box-border caret-transparent leading-[20.8px] mt-6 mb-4 font-montserrat md:text-lg">
           <b className="font-bold">Exclusive Offer!</b> Order today for free bonuses!
         </h3>
@@ -64,8 +66,6 @@ export const ProductInfo = () => {
             In stock - 121,847+ Optimized Men
           </span>
         </p>
-
-        <ProductForm />
 
         <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mt-3 mb-5 md:text-base md:leading-[28.8px]">
           <img

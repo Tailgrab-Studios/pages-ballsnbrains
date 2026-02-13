@@ -37,6 +37,8 @@ export const ProductPrice = () => {
     ? calculateDiscount(selectedProduct.originalPrice, selectedProduct.price) 
     : 0;
 
+  const unitPrice = selectedProduct.price / selectedProduct.quantity;
+
   return (
     <div
       role="status"
@@ -49,7 +51,7 @@ export const ProductPrice = () => {
               <div className="text-base box-border caret-transparent hidden md:text-lg">
                 <span className="text-neutral-500 text-xl box-border caret-transparent inline-block tracking-[0.5px] leading-[18px] opacity-50 md:leading-[26px]">
                   <span className="text-base font-medium box-border caret-transparent leading-[17px] line-through md:text-xl md:font-normal md:leading-[26px]">
-                    ${selectedProduct.originalPrice.toFixed(2)} USD
+                    ${selectedProduct.originalPrice.toFixed(2)}
                   </span>
                 </span>
               </div>
@@ -59,14 +61,22 @@ export const ProductPrice = () => {
                 <span className="text-base box-border caret-transparent block leading-4 md:text-lg">
                   <s className="text-neutral-500 text-xl box-border caret-transparent inline-block tracking-[0.5px] leading-[18px] opacity-50 md:leading-4">
                     <span className="text-base font-medium box-border caret-transparent leading-[17px] line-through md:text-xl md:font-normal md:leading-4">
-                      ${selectedProduct.originalPrice.toFixed(2)} USD
+                      ${selectedProduct.originalPrice.toFixed(2)}
                     </span>
                   </s>
                 </span>
               )}
               <span className="text-green-700 text-lg font-bold box-border caret-transparent block tracking-[1px] leading-[18px] -order-1 md:text-2xl md:leading-4">
                 <span className="text-xl box-border caret-transparent leading-[18px] md:text-2xl md:leading-4">
-                  From ${Math.round(displayedPrice).toFixed(0)} USD{purchaseType === 'subscription' ? '/month' : ''}
+                  {selectedProduct.quantity > 1 ? (
+                    <>
+                      From ${unitPrice.toFixed(2)} / Pouch
+                    </>
+                  ) : (
+                    <>
+                      From ${Math.round(displayedPrice).toFixed(0)} {purchaseType === 'subscription' ? '/ month' : ''}
+                    </>
+                  )}
                 </span>
               </span>
             </div>

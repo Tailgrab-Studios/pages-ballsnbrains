@@ -28,6 +28,8 @@ const BADGES = [
   },
 ];
 
+const DISPLAY_BADGES = Array(12).fill(BADGES).flat();
+
 export const TrustBadges = () => {
   return (
     <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
@@ -41,7 +43,7 @@ export const TrustBadges = () => {
           }
         }
         .carousel-container {
-          animation: scroll 30s linear infinite;
+          animation: scroll 120s linear infinite;
         }
       `}</style>
       <section className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
@@ -53,8 +55,8 @@ export const TrustBadges = () => {
               Optimized Men
             </p>
           </div>
-          <ul className="carousel-container text-2xl box-border caret-transparent gap-x-[60px] flex shrink-0 justify-around leading-9 gap-y-[60px] my-4">
-            {[...BADGES, ...BADGES].map((badge, index) => (
+          <ul className="carousel-container text-2xl box-border caret-transparent gap-x-[60px] flex shrink-0 justify-around leading-9 gap-y-[60px] my-4 w-max">
+            {DISPLAY_BADGES.map((badge, index) => (
               <li
                 key={index}
                 className="items-center box-border caret-transparent flex shrink-0 uppercase px-3 py-0.5"

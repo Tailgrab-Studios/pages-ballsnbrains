@@ -10,7 +10,7 @@ export const AnnouncementBar = () => {
           >
             <p className="text-sm box-border caret-transparent tracking-[1px] leading-[18px] min-h-7 text-center py-2 md:text-lg md:leading-[22px] md:min-h-[38px] md:py-2.5">
               <span className="text-sm box-border caret-transparent leading-[18px] md:text-lg md:leading-[22px]">
-                ⭐ LIMITED TIME OFFER - 43% OFF ⭐
+                ⭐ LIMITED TIME OFFER - 34% OFF ⭐
               </span>
             </p>
           </div>
