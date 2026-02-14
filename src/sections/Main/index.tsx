@@ -3,10 +3,9 @@ import { TrustBadges } from "@/sections/TrustBadges";
 import { ContentSection } from "@/sections/ContentSection";
 import { FAQSection } from "@/sections/FAQSection";
 import { ReviewsList } from "@/sections/ReviewsList";
-import { StickyAddToCart } from "@/sections/StickyAddToCart";
 import { ComparisonTable } from "@/components/InformationsSection/Section/ComparisonTable";
 import { PlayableVideo } from "@/components/PlayableVideo/PlayableVideo";
-import image1 from "@/assets/images/image-bonus.png";
+import image1 from "@/assets/images/image-bonus.png?fit=inside&format=webp&quality=70&withoutEnlargement&imagetools";
 import art1 from "@/assets/images/art/art1.webp";
 import art2 from "@/assets/images/art/art2.webp";
 import art3 from "@/assets/images/art/art3.webp";
@@ -19,6 +18,11 @@ import video3 from "@/assets/videos/video3.mp4";
 import video4 from "@/assets/videos/video4.mp4";
 import video5 from "@/assets/videos/video5.mp4";
 import video6 from "@/assets/videos/video6.mp4";
+import balls_26_svg from "@/assets/images/balls-assets/26.svg";
+import balls_27_svg from "@/assets/images/balls-assets/27.svg";
+import balls_28_svg from "@/assets/images/balls-assets/28.svg";
+import balls_icon_49_svg from "@/assets/images/balls-assets/icon-49.svg";
+import balls_icon_50_svg from "@/assets/images/balls-assets/icon-50.svg";
 
 export const Main = () => {
   return (
@@ -174,7 +178,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent gap-x-3 flex leading-[27px] max-w-full gap-y-3 w-full mt-[15px] md:text-base md:leading-[28.8px] md:max-w-[60%]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/26.svg"
+                    src={balls_26_svg}
                     className="text-[15px] box-border caret-transparent leading-[27px] align-text-bottom md:text-base md:leading-[28.8px]"
                   />
                 </div>
@@ -253,7 +257,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent gap-x-3 flex leading-[27px] max-w-full gap-y-3 w-full mt-[15px] md:text-base md:leading-[28.8px] md:max-w-[60%]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/27.svg"
+                    src={balls_27_svg}
                     className="text-[15px] box-border caret-transparent leading-[27px] align-text-bottom md:text-base md:leading-[28.8px]"
                   />
                 </div>
@@ -327,7 +331,7 @@ export const Main = () => {
               <div className="text-[15px] box-border caret-transparent gap-x-3 flex leading-[27px] max-w-full gap-y-3 w-full mt-[15px] md:text-base md:leading-[28.8px] md:max-w-[60%]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/28.svg"
+                    src={balls_28_svg}
                     className="text-[15px] box-border caret-transparent leading-[27px] align-text-bottom md:text-base md:leading-[28.8px]"
                   />
                 </div>
@@ -460,12 +464,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -508,12 +512,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -555,12 +559,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -601,12 +605,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -647,12 +651,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -694,12 +698,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -740,12 +744,12 @@ export const Main = () => {
                                   see more
                                 </span>
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-49.svg"
+                                  src={balls_icon_49_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent inline h-[7.602px] leading-[15px] w-[10.043px] ml-auto md:text-base md:block md:leading-4 md:ml-0"
                                 />
                                 <img
-                                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-50.svg"
+                                  src={balls_icon_50_svg}
                                   alt="Icon"
                                   className="text-[15px] box-border caret-transparent hidden h-[7.602px] leading-[15px] w-[10.042px] ml-auto md:text-base md:leading-4 md:ml-0"
                                 />
@@ -997,7 +1001,6 @@ export const Main = () => {
       </section>
       <FAQSection />
       <ReviewsList />
-      <StickyAddToCart />
     </main>
   );
 };

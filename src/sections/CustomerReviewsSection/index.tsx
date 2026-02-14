@@ -1,3 +1,29 @@
+import balls_83_png from "@/assets/images/balls-assets/83.png";
+import balls_115_png from "@/assets/images/balls-assets/115.png";
+import balls_104_png from "@/assets/images/balls-assets/104.png";
+import balls_69_png from "@/assets/images/balls-assets/69.png";
+import balls_129_png from "@/assets/images/balls-assets/129.png";
+import balls_81_png from "@/assets/images/balls-assets/81.png";
+import balls_16_webp from "@/assets/images/balls-assets/16.webp";
+import balls_106_png from "@/assets/images/balls-assets/106.png";
+import balls_86_png from "@/assets/images/balls-assets/86.png";
+import balls_63_png from "@/assets/images/balls-assets/63.png";
+import balls_84_png from "@/assets/images/balls-assets/84.png";
+import balls_62_png from "@/assets/images/balls-assets/62.png";
+import balls_61_png from "@/assets/images/balls-assets/61.png";
+import balls_89_png from "@/assets/images/balls-assets/89.png";
+import balls_113_png from "@/assets/images/balls-assets/113.png";
+import balls_96_png from "@/assets/images/balls-assets/96.png";
+import balls_93_png from "@/assets/images/balls-assets/93.png";
+import balls_97_png from "@/assets/images/balls-assets/97.png";
+import balls_87_png from "@/assets/images/balls-assets/87.png";
+import balls_141_png from "@/assets/images/balls-assets/141.png";
+import balls_107_png from "@/assets/images/balls-assets/107.png";
+import balls_111_png from "@/assets/images/balls-assets/111.png";
+import balls_95_png from "@/assets/images/balls-assets/95.png";
+import balls_116_png from "@/assets/images/balls-assets/116.png";
+import balls_110_png from "@/assets/images/balls-assets/110.png";
+import balls_101_png from "@/assets/images/balls-assets/101.png";
 export const CustomerReviewsSection = () => {
   return (
     <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
@@ -16,7 +42,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/83.png"
+                  src={balls_83_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -27,7 +53,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/115.png"
+                  src={balls_115_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -38,7 +64,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/104.png"
+                  src={balls_104_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -49,7 +75,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/69.png"
+                  src={balls_69_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -60,7 +86,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/129.png"
+                  src={balls_129_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -71,7 +97,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/81.png"
+                  src={balls_81_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -82,7 +108,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/16.webp"
+                  src={balls_16_webp}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -93,7 +119,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/106.png"
+                  src={balls_106_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -104,7 +130,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/86.png"
+                  src={balls_86_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -115,7 +141,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/63.png"
+                  src={balls_63_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -126,7 +152,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/84.png"
+                  src={balls_84_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -137,7 +163,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/62.png"
+                  src={balls_62_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -148,7 +174,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/61.png"
+                  src={balls_61_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -159,7 +185,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/89.png"
+                  src={balls_89_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -170,7 +196,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/113.png"
+                  src={balls_113_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -181,7 +207,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/96.png"
+                  src={balls_96_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -192,7 +218,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/93.png"
+                  src={balls_93_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -203,7 +229,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/97.png"
+                  src={balls_97_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -214,7 +240,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/87.png"
+                  src={balls_87_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -225,7 +251,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/141.png"
+                  src={balls_141_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -236,7 +262,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/107.png"
+                  src={balls_107_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -247,7 +273,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/111.png"
+                  src={balls_111_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -258,7 +284,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/95.png"
+                  src={balls_95_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -269,7 +295,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/116.png"
+                  src={balls_116_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -280,7 +306,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/110.png"
+                  src={balls_110_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />
@@ -291,7 +317,7 @@ export const CustomerReviewsSection = () => {
                 className="relative text-[15px] caret-transparent shrink-0 leading-[27px] w-[345px] mr-5 md:text-base md:leading-[28.8px] md:w-[376.667px]"
               >
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/101.png"
+                  src={balls_101_png}
                   alt=""
                   className="text-[15px] caret-transparent leading-[27px] w-full rounded-[10px] md:text-base md:leading-[28.8px]"
                 />

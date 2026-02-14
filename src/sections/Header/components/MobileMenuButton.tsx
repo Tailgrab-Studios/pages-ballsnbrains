@@ -1,3 +1,4 @@
+import balls_icon_5_svg from "@/assets/images/balls-assets/icon-5.svg";
 export const MobileMenuButton = () => {
   return (
     <div className="text-[15px] box-border caret-transparent block justify-self-start leading-[27px] min-h-[auto] min-w-[auto] ml-0 md:text-base md:hidden md:leading-[28.8px] md:min-h-0 md:min-w-0 md:-ml-3">
@@ -9,7 +10,7 @@ export const MobileMenuButton = () => {
         >
           <span className="items-center box-border caret-transparent flex h-full justify-center underline-offset-[3px]">
             <img
-              src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-5.svg"
+              src={balls_icon_5_svg}
               alt="Icon"
               className="absolute box-border caret-transparent h-5 w-5"
             />

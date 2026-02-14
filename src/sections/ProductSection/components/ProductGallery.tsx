@@ -1,6 +1,8 @@
 import { useProduct } from "@/sections/ProductSection/context/ProductContext";
 import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import balls_icon_26_svg from "@/assets/images/balls-assets/icon-26.svg";
+import balls_icon_27_svg from "@/assets/images/balls-assets/icon-27.svg";
 
 export const ProductGallery = () => {
   const { selectedProduct } = useProduct();
@@ -53,7 +55,7 @@ export const ProductGallery = () => {
             className="text-[13.3333px] items-center bg-white shadow-[rgba(0,0,0,0.08)_0px_1px_1px_0px,rgba(0,0,0,0.06)_0px_1px_5px_0px] caret-transparent hidden h-10 justify-center tracking-[normal] leading-[normal] min-h-0 min-w-0 text-center w-[25px] rounded-[50%] font-arial md:shadow-none md:flex md:min-h-[auto] md:min-w-[auto] cursor-pointer"
           >
             <img
-              src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-26.svg"
+              src={balls_icon_26_svg}
               alt="Icon"
               className="text-neutral-900/80 box-border caret-transparent inline h-3 transform-none md:text-neutral-900/30 md:block md:h-2 md:rotate-90"
             />
@@ -94,7 +96,7 @@ export const ProductGallery = () => {
             className="text-[13.3333px] items-center bg-white shadow-[rgba(0,0,0,0.08)_0px_1px_1px_0px,rgba(0,0,0,0.06)_0px_1px_5px_0px] caret-transparent hidden h-10 justify-center tracking-[normal] leading-[normal] min-h-0 min-w-0 text-center w-[25px] rounded-[50%] font-arial md:shadow-none md:flex md:min-h-[auto] md:min-w-[auto] cursor-pointer"
           >
             <img
-              src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-27.svg"
+              src={balls_icon_27_svg}
               alt="Icon"
               className="box-border caret-transparent inline h-3 transform-none md:block md:h-2 md:-rotate-90"
             />

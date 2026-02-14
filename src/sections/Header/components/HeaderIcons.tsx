@@ -1,3 +1,6 @@
+import balls_icon_17_svg from "@/assets/images/balls-assets/icon-17.svg";
+import balls_icon_18_svg from "@/assets/images/balls-assets/icon-18.svg";
+import balls_icon_22_svg from "@/assets/images/balls-assets/icon-22.svg";
 export const HeaderIcons = () => {
   return (
     <div className="text-[15px] box-border caret-transparent flex col-end-[icons] col-start-[icons] row-end-[icons] row-start-[icons] justify-self-end leading-[27px] pr-0 md:text-base md:leading-[28.8px] md:pr-2">
@@ -11,12 +14,12 @@ export const HeaderIcons = () => {
           >
             <span className="items-center box-border caret-transparent flex h-full justify-center underline-offset-[3px]">
               <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-17.svg"
+                src={balls_icon_17_svg}
                 alt="Icon"
                 className="box-border caret-transparent flex h-5 w-5"
               />
               <img
-                src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-18.svg"
+                src={balls_icon_18_svg}
                 alt="Icon"
                 className="box-border caret-transparent hidden h-5 underline-offset-[3px] w-5"
               />
@@ -30,7 +33,7 @@ export const HeaderIcons = () => {
         className="relative text-neutral-900 text-sm items-center box-border caret-transparent flex h-[26px] justify-center leading-[25.2px] underline underline-offset-[3px] w-11 -mr-3 md:h-11"
       >
         <img
-          src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-22.svg"
+          src={balls_icon_22_svg}
           alt="Icon"
           className="box-border caret-transparent h-11 w-11"
         />

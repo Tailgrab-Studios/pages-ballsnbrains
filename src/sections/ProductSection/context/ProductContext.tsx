@@ -96,9 +96,11 @@ export const ProductProvider = ({ children, bundles }: { children: React.ReactNo
        // Find the product with the same quantity
        const matching = hydratedProducts.find(p => p.quantity === selectedProduct.quantity);
        if (matching) setSelectedProduct(matching);
-       else setSelectedProduct(hydratedProducts[0]);
+       else setSelectedProduct(hydratedProducts[hydratedProducts.length - 1]);
     } else {
-      setSelectedProduct(hydratedProducts[0]);
+      // Default to bundle-3 (index 2) or the last available product
+      const defaultProduct = hydratedProducts.find(p => p.id.includes('bundle-3')) || hydratedProducts[hydratedProducts.length - 1];
+      setSelectedProduct(defaultProduct);
     }
   }, [currentProducts, purchaseType]); // Re-run when products definition changes
 

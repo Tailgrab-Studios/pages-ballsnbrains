@@ -1,4 +1,5 @@
 import video1 from "@/assets/videos/video1.mp4";
+import balls_25_svg from "@/assets/images/balls-assets/25.svg";
 
 export const ContentSection = () => {
   return (
@@ -52,7 +53,7 @@ export const ContentSection = () => {
             <div className="text-[15px] box-border caret-transparent gap-x-3 flex leading-[27px] max-w-full gap-y-3 w-full mt-[15px] md:text-base md:leading-[28.8px] md:max-w-[60%]">
               <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/25.svg"
+                  src={balls_25_svg}
                   className="text-[15px] box-border caret-transparent leading-[27px] align-text-bottom md:text-base md:leading-[28.8px]"
                 />
               </div>

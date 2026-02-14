@@ -6,6 +6,17 @@ import { ProductRating } from "@/sections/ProductSection/components/ProductRatin
 import { ProductTitle } from "@/sections/ProductSection/components/ProductTitle";
 import { ProductPrice } from "@/sections/ProductSection/components/ProductPrice";
 import { VariantSelector } from "@/sections/ProductSection/components/VariantSelector";
+import balls_icon_31_svg from "@/assets/images/balls-assets/icon-31.svg";
+import balls_icon_32_svg from "@/assets/images/balls-assets/icon-32.svg";
+import balls_icon_33_svg from "@/assets/images/balls-assets/icon-33.svg";
+import balls_icon_34_svg from "@/assets/images/balls-assets/icon-34.svg";
+import balls_icon_35_svg from "@/assets/images/balls-assets/icon-35.svg";
+import balls_icon_36_svg from "@/assets/images/balls-assets/icon-36.svg";
+import balls_icon_37_svg from "@/assets/images/balls-assets/icon-37.svg";
+import balls_icon_38_svg from "@/assets/images/balls-assets/icon-38.svg";
+import balls_icon_39_svg from "@/assets/images/balls-assets/icon-39.svg";
+import balls_icon_40_svg from "@/assets/images/balls-assets/icon-40.svg";
+import balls_icon_42_svg from "@/assets/images/balls-assets/icon-42.svg";
 
 export const ProductInfo = () => {
   return (
@@ -69,54 +80,54 @@ export const ProductInfo = () => {
 
         <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mt-3 mb-5 md:text-base md:leading-[28.8px]">
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-31.svg"
+            src={balls_icon_31_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-32.svg"
+            src={balls_icon_32_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-33.svg"
+            src={balls_icon_33_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-34.svg"
+            src={balls_icon_34_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-35.svg"
+            src={balls_icon_35_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-36.svg"
+            src={balls_icon_36_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-37.svg"
+            src={balls_icon_37_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-38.svg"
+            src={balls_icon_38_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-39.svg"
+            src={balls_icon_39_svg}
             alt="Icon"
             className="text-[15px] box-border caret-transparent h-[23px] leading-[27px] w-[34px] inline-block mx-1 md:text-base md:h-6 md:leading-[28.8px] md:w-[38px]"
           />
         </div>
 
         <Accordion
-          iconUrl="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-40.svg"
+          iconUrl={balls_icon_40_svg}
           title="Shipping Details"
           content={
             <>
@@ -127,7 +138,7 @@ export const ProductInfo = () => {
           }
         />
         <Accordion
-          iconUrl="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-42.svg"
+          iconUrl={balls_icon_42_svg}
           title="Guarantee"
           content={
             <p className="text-[16.5px] box-border caret-transparent leading-[28.5px] md:text-[17.6px] md:leading-[30.4px]">

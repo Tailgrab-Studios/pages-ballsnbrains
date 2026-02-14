@@ -2,6 +2,10 @@ import { ProductGallery } from "@/sections/ProductSection/components/ProductGall
 import { ProductInfo } from "@/sections/ProductSection/components/ProductInfo";
 import { ProductProvider } from "@/sections/ProductSection/context/ProductContext";
 import { bundles } from "@/sections/ProductSection/data/products";
+import balls_icon_47_svg from "@/assets/images/balls-assets/icon-47.svg";
+import balls_126_png from "@/assets/images/balls-assets/126.png";
+import balls_121_png from "@/assets/images/balls-assets/121.png";
+import balls_91_png from "@/assets/images/balls-assets/91.png";
 
 export const ProductSection = () => {
   return (
@@ -19,7 +23,7 @@ export const ProductSection = () => {
             <div className="relative text-[15px] bg-white shadow-[rgba(0,0,0,0.2)_0px_4px_15px_0px] box-border caret-transparent leading-[27px] max-w-[500px] w-full z-[99999] border-sky-700 m-2.5 pt-5 pb-[30px] px-[30px] rounded-[31px] border-[3px] border-solid md:text-base md:leading-[28.8px]">
               <div className="absolute text-[15px] bg-sky-700 box-border caret-transparent h-[45px] leading-[27px] w-[45px] p-[13px] rounded-[50%] -right-4 -top-4 md:text-base md:leading-[28.8px]">
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-47.svg"
+                  src={balls_icon_47_svg}
                   alt="Icon"
                   className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]"
                 />
@@ -27,7 +31,7 @@ export const ProductSection = () => {
               <div className="text-[15px] items-center box-border caret-transparent gap-x-5 flex leading-[27px] gap-y-5 align-middle md:text-base md:leading-[28.8px]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/126.png"
+                    src={balls_126_png}
                     className="text-[15px] box-border caret-transparent h-full leading-[27px] max-h-[150px] max-w-[150px] w-full md:text-base md:leading-[28.8px]"
                   />
                 </div>
@@ -71,7 +75,7 @@ export const ProductSection = () => {
             <div className="relative text-[15px] bg-white shadow-[rgba(0,0,0,0.2)_0px_4px_15px_0px] box-border caret-transparent leading-[27px] max-w-[500px] w-full z-[99999] border-sky-700 m-2.5 pt-5 pb-[30px] px-[30px] rounded-[31px] border-[3px] border-solid md:text-base md:leading-[28.8px]">
               <div className="absolute text-[15px] bg-sky-700 box-border caret-transparent h-[45px] leading-[27px] w-[45px] p-[13px] rounded-[50%] -right-4 -top-4 md:text-base md:leading-[28.8px]">
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-47.svg"
+                  src={balls_icon_47_svg}
                   alt="Icon"
                   className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]"
                 />
@@ -79,7 +83,7 @@ export const ProductSection = () => {
               <div className="text-[15px] items-center box-border caret-transparent gap-x-5 flex leading-[27px] gap-y-5 align-middle md:text-base md:leading-[28.8px]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/121.png"
+                    src={balls_121_png}
                     className="text-[15px] box-border caret-transparent h-full leading-[27px] max-h-[150px] max-w-[150px] w-full md:text-base md:leading-[28.8px]"
                   />
                 </div>
@@ -123,7 +127,7 @@ export const ProductSection = () => {
             <div className="relative text-[15px] bg-white shadow-[rgba(0,0,0,0.2)_0px_4px_15px_0px] box-border caret-transparent leading-[27px] max-w-[500px] w-full z-[99999] border-sky-700 m-2.5 pt-5 pb-[30px] px-[30px] rounded-[31px] border-[3px] border-solid md:text-base md:leading-[28.8px]">
               <div className="absolute text-[15px] bg-sky-700 box-border caret-transparent h-[45px] leading-[27px] w-[45px] p-[13px] rounded-[50%] -right-4 -top-4 md:text-base md:leading-[28.8px]">
                 <img
-                  src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-47.svg"
+                  src={balls_icon_47_svg}
                   alt="Icon"
                   className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]"
                 />
@@ -131,7 +135,7 @@ export const ProductSection = () => {
               <div className="text-[15px] items-center box-border caret-transparent gap-x-5 flex leading-[27px] gap-y-5 align-middle md:text-base md:leading-[28.8px]">
                 <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
                   <img
-                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/91.png"
+                    src={balls_91_png}
                     className="text-[15px] box-border caret-transparent h-full leading-[27px] max-h-[150px] max-w-[150px] w-full md:text-base md:leading-[28.8px]"
                   />
                 </div>

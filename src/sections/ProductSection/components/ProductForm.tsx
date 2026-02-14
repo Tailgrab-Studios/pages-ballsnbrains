@@ -1,5 +1,6 @@
 import { useProduct } from "@/sections/ProductSection/context/ProductContext";
 import { useState } from "react";
+import balls_icon_30_svg from "@/assets/images/balls-assets/icon-30.svg";
 
 export const ProductForm = () => {
   const { selectedProduct } = useProduct();
@@ -12,14 +13,20 @@ export const ProductForm = () => {
         return;
     }
     
-    // Optional: Simulate loading state for better UX
+    // If already loading, prevent multiple clicks
+    if (isLoading) {
+      e.preventDefault();
+      return;
+    }
+
+    // Prevent immediate navigation to show loading state
+    e.preventDefault();
     setIsLoading(true);
     
-    // If we wanted to prevent navigation for a moment to show loading:
-    // e.preventDefault();
-    // setTimeout(() => {
-    //    window.location.href = selectedProduct.purchaseLink;
-    // }, 500);
+    // Redirect after a short delay to provide visual feedback
+    setTimeout(() => {
+       window.location.href = selectedProduct.purchaseLink;
+    }, 800);
   };
 
   return (
@@ -40,7 +47,7 @@ export const ProductForm = () => {
                     </span>
                     <div className="absolute text-base box-border caret-transparent hidden leading-5 w-[18px] z-[1] md:text-xl md:leading-8 ml-2">
                         <img
-                        src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-30.svg"
+                        src={balls_icon_30_svg}
                         alt="Icon"
                         className="text-base box-border caret-transparent leading-5 md:text-xl md:leading-8"
                         />

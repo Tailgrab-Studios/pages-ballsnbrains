@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { reviewsData } from "./reviewsData";
 import { StarRating } from "./StarRating";
-import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp } from "lucide-react";
+import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp, Star } from "lucide-react";
 import OneBottle from "@/assets/images/bottle/1pouch-balls.png";
 
 export const ReviewsList = () => {
@@ -47,116 +47,33 @@ export const ReviewsList = () => {
                       <div className="box-border caret-transparent flex h-fit justify-center text-center md:justify-start md:text-left">
                         <div className="box-border caret-transparent max-w-[350px] min-w-[200px] text-center w-[350px] md:text-left">
                           <div className="items-center box-border caret-transparent gap-x-3 grid grid-cols-[min-content_1fr_min-content] leading-[14px] gap-y-2.5 text-center md:text-left">
-                            <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
-                              <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
-                                {" "}
-                                5{" "}
-                              </span>
-                              <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
-                                <div className="relative box-border caret-transparent inline-block text-center text-nowrap md:text-left">
-                                  <img
-                                    src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-57.svg"
-                                    alt="Icon"
-                                    className="box-border caret-transparent h-3 text-center text-nowrap md:text-left"
-                                  />
+                            {[
+                              { rating: 5, count: "1,643", percentage: "88.955%" },
+                              { rating: 4, count: "148", percentage: "8.013%" },
+                              { rating: 3, count: "37", percentage: "2.003%" },
+                              { rating: 2, count: "11", percentage: "1.0989%" },
+                              { rating: 1, count: "8", percentage: "0.824176%" },
+                            ].map((item) => (
+                              <div key={item.rating} className="contents">
+                                <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
+                                  <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
+                                    {item.rating}
+                                  </span>
+                                  <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
+                                    <Star size={12} className="text-[#C49A43] fill-[#C49A43]" />
+                                  </span>
                                 </div>
-                              </span>
-                            </div>
-                            <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
-                                      <div className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center w-[88.955%] rounded-[3px] md:text-left"></div>
-                                    </div>
-                                    <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
-                                      {" "}
-                                      1,643{" "}
-                                    </div>
-                                    <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
-                                      <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
-                                        {" "}
-                                        4{" "}
-                                      </span>
-                                      <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
-                                        <div className="relative box-border caret-transparent inline-block text-center text-nowrap md:text-left">
-                                          <img
-                                            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-57.svg"
-                                            alt="Icon"
-                                            className="box-border caret-transparent h-3 text-center text-nowrap md:text-left"
-                                          />
-                                        </div>
-                                      </span>
-                                    </div>
-                                    <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
-                                      <div className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center w-[8.013%] rounded-[3px] md:text-left"></div>
-                                    </div>
-                                    <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
-                                      {" "}
-                                      148{" "}
-                                    </div>
-                                    <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
-                                      <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
-                                        {" "}
-                                        3{" "}
-                                      </span>
-                                      <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
-                                        <div className="relative box-border caret-transparent inline-block text-center text-nowrap md:text-left">
-                                          <img
-                                            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-57.svg"
-                                            alt="Icon"
-                                            className="box-border caret-transparent h-3 text-center text-nowrap md:text-left"
-                                          />
-                                        </div>
-                                      </span>
-                                    </div>
-                                    <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
-                                      <div className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center w-[2.003%] rounded-[3px] md:text-left"></div>
-                                    </div>
-                                    <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
-                                      {" "}
-                                      37{" "}
-                                    </div>
-                                    <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
-                                      <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
-                                        {" "}
-                                        2{" "}
-                                      </span>
-                                      <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
-                                        <div className="relative box-border caret-transparent inline-block text-center text-nowrap md:text-left">
-                                          <img
-                                            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-57.svg"
-                                            alt="Icon"
-                                            className="box-border caret-transparent h-3 text-center text-nowrap md:text-left"
-                                          />
-                                        </div>
-                                      </span>
-                                    </div>
-                                    <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
-                                      <div className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center w-[1.0989%] rounded-[3px] md:text-left"></div>
-                                    </div>
-                                    <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
-                                      {" "}
-                                      11{" "}
-                                    </div>
-                                    <div className="text-xs items-center box-border caret-transparent flex justify-between leading-3 text-center text-nowrap md:text-left">
-                                      <span className="box-border caret-transparent block text-center text-nowrap mr-1 md:text-left">
-                                        {" "}
-                                        1{" "}
-                                      </span>
-                                      <span className="box-border caret-transparent block text-center text-nowrap md:text-left">
-                                        <div className="relative box-border caret-transparent inline-block text-center text-nowrap md:text-left">
-                                          <img
-                                            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-57.svg"
-                                            alt="Icon"
-                                            className="box-border caret-transparent h-3 text-center text-nowrap md:text-left"
-                                          />
-                                        </div>
-                                      </span>
-                                    </div>
-                                    <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
-                                      <div className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center w-[0.824176%] rounded-[3px] md:text-left"></div>
-                                    </div>
-                            <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
-                              {" "}
-                              8{" "}
-                            </div>
+                                <div className="bg-neutral-100 box-border caret-transparent h-1.5 text-center rounded-[3px] md:text-left">
+                                  <div
+                                    className="bg-[#C49A43] box-border caret-transparent h-full max-w-full min-w-1.5 text-center rounded-[3px] md:text-left"
+                                    style={{ width: item.percentage }}
+                                  ></div>
+                                </div>
+                                <div className="text-zinc-500 text-xs box-border caret-transparent leading-3 text-right text-nowrap">
+                                  {item.count}
+                                </div>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>

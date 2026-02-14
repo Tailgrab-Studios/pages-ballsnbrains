@@ -1,3 +1,4 @@
+import balls_icon_41_svg from "@/assets/images/balls-assets/icon-41.svg";
 export type AccordionProps = {
   iconUrl: string;
   title: string;
@@ -26,7 +27,7 @@ export const Accordion = (props: AccordionProps) => {
             </h2>
           </div>
           <img
-            src="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-41.svg"
+            src={balls_icon_41_svg}
             alt="Icon"
             className="absolute text-[15px] box-border caret-transparent h-[15px] leading-[15px] w-[15px] right-[15px] top-5 md:text-base md:leading-4"
           />

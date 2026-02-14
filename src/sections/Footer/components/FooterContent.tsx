@@ -1,11 +1,13 @@
 import { FooterColumn } from "@/sections/Footer/components/FooterColumn";
+import balls_112_png from "@/assets/images/balls-assets/112.png";
+import balls_icon_58_svg from "@/assets/images/balls-assets/icon-58.svg";
 
 export const FooterContent = () => {
   return (
     <div className="text-[15px] items-start box-border caret-transparent gap-x-1 flex flex-wrap leading-[27px] list-none gap-y-2.5 mb-5 md:text-base md:gap-x-2 md:leading-[28.8px] md:gap-y-[60px] md:mb-0">
       <FooterColumn
         variant="logo"
-        logoUrl="https://c.animaapp.com/mlgoj96l5DcjEk/assets/112.png"
+        logoUrl={balls_112_png}
       />
       <FooterColumn
         variant="policy"
@@ -49,7 +51,7 @@ export const FooterContent = () => {
         variant="newsletter"
         title="Newsletter"
         newsletterDescription="Stay up to date with the new collections, products and exclusive offers."
-        newsletterIconUrl="https://c.animaapp.com/mlgoj96l5DcjEk/assets/icon-58.svg"
+        newsletterIconUrl={balls_icon_58_svg}
       />
     </div>
   );
