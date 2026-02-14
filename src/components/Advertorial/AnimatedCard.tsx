@@ -40,26 +40,6 @@ const AnimatedCard = () => {
 
   const [now, setNow] = useState<Date>(new Date());
   const [checkoutLink, setCheckoutLink] = useState<string>("#");
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleCartClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (checkoutLink === "#" || !checkoutLink) {
-      e.preventDefault();
-      return;
-    }
-
-    if (isLoading) {
-      e.preventDefault();
-      return;
-    }
-
-    e.preventDefault();
-    setIsLoading(true);
-
-    setTimeout(() => {
-      window.location.href = checkoutLink;
-    }, 800);
-  };
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -189,20 +169,11 @@ const AnimatedCard = () => {
       <div className="px-4 pb-4">
         <a
           href={checkoutLink}
-          onClick={handleCartClick}
           aria-label="Add to cart"
           title="Add to cart"
-          className={`w-full bg-green-500 hover:bg-green-600 text-white font-extrabold text-xl py-4 flex items-center justify-center cursor-pointer rounded-sm shadow-sm transition-all duration-300 ${
-            isLoading ? "opacity-70 cursor-wait" : ""
-          }`}
+          className="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold text-xl py-4 flex items-center justify-center cursor-pointer rounded-sm shadow-sm transition-colors"
         >
-          {isLoading ? (
-            <span className="animate-spin h-6 w-6 border-2 border-white border-t-transparent rounded-full"></span>
-          ) : (
-            <>
-              <BsCart3 className="mr-2" size={22} /> ADD TO CART ▶
-            </>
-          )}
+          <BsCart3 className="mr-2" size={22} /> ADD TO CART ▶
         </a>
       </div>
 
