@@ -2,7 +2,7 @@ import { useState } from "react";
 import { reviewsData } from "./reviewsData";
 import { StarRating } from "./StarRating";
 import { ThumbsUp, ThumbsDown, ChevronDown, ChevronUp, Star } from "lucide-react";
-import OneBottle from "@/assets/images/bottle/1pouch-balls.png";
+import OneBottle from "@/assets/images/bottle/1pouch-balls.png?fit=inside&format=webp&quality=70&withoutEnlargement&imagetools";
 
 export const ReviewsList = () => {
   const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});

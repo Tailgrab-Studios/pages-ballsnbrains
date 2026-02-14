@@ -1,7 +1,7 @@
 import type { BundleConfig } from "../context/ProductContext";
-import pouch1 from "@/assets/images/bottle/1pouch-balls.png";
-import pouch2 from "@/assets/images/bottle/2pouch-balls.png";
-import pouch3 from "@/assets/images/bottle/3pouch-balls.png";
+import pouch1 from "@/assets/images/bottle/1pouch-balls.png?fit=inside&format=webp&quality=70&withoutEnlargement&imagetools";
+import pouch2 from "@/assets/images/bottle/2pouch-balls.png?fit=inside&format=webp&quality=70&withoutEnlargement&imagetools";
+import pouch3 from "@/assets/images/bottle/3pouch-balls.png?fit=inside&format=webp&quality=70&withoutEnlargement&imagetools";
 
 export const bundles: BundleConfig[] = [
   {
