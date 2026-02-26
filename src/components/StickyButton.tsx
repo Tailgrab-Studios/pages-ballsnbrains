@@ -33,7 +33,7 @@ export const StickyButton = () => {
         }`}
       >
         <a
-          href="https://ballsnbrains.com/"
+          href="https://lp.ballsnbrains.com/preclick"
           className="text-white text-base font-bold bg-green-600 shadow-[rgba(0,0,0,0)_0px_0px_0px_0px] box-border caret-transparent block leading-[20.8px] max-w-max w-full z-[9999] m-auto px-6 py-3 rounded-bl rounded-br rounded-tl rounded-tr md:text-xl md:inline md:leading-[26px] md:max-w-none md:w-max"
         >
           APPLY DISCOUNT &amp; CHECK AVAILABILITY

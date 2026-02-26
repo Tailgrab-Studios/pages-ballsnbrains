@@ -684,7 +684,7 @@ export const ArticleContent = () => {
 
         <div className="flex justify-center my-8 w-full">
           <a
-            href="https://ballsnbrains.com"
+            href="https://lp.ballsnbrains.com/preclick"
             className="bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-xl text-lg md:text-xl shadow-lg transition-transform transform hover:scale-105 text-center w-full md:w-3/4"
           >
             Check Availability — Limited Stock
@@ -709,7 +709,7 @@ export const ArticleContent = () => {
 
         <div className="flex justify-center mt-8 mb-12 w-full">
           <a
-            href="https://ballsnbrains.com"
+            href="https://lp.ballsnbrains.com/preclick"
             className="bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-4 px-8 rounded-xl text-lg shadow-md transition-transform transform hover:scale-105 text-center w-full md:w-2/3"
           >
             Get Balls and Brains at ballsnbrains.com

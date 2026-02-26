@@ -49,7 +49,7 @@ export const MobileReviewsSidebar = () => {
         />
 
         <a
-          href="https://ballsnbrains.com/"
+          href="https://lp.ballsnbrains.com/preclick"
           className="mt-3 flex justify-center rounded-md bg-[#1cb02c] px-3 py-3 text-base font-bold text-white shadow-lg active:scale-95 transition-transform"
         >
           GET 43% OFF BALLS &amp; BRAINS NOW
