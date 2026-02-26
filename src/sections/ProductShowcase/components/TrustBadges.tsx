@@ -1,7 +1,7 @@
-import guaranteeIcon from "@/assets/images/badges/365day-guarantee.webp";
-import thirdPartyIcon from "@/assets/images/badges/third-party.webp";
-import noHassleIcon from "@/assets/images/badges/no-hassle.webp";
-import freeShippingIcon from "@/assets/images/badges/free-shipping.webp";
+import guaranteeIcon from '@/assets/images/badges/365day-guarantee.webp';
+import thirdPartyIcon from '@/assets/images/badges/third-party.webp';
+import noHassleIcon from '@/assets/images/badges/no-hassle.webp';
+import freeShippingIcon from '@/assets/images/badges/free-shipping.webp';
 
 export const TrustBadges = () => {
   return (
@@ -46,7 +46,7 @@ export const TrustBadges = () => {
       </div>
       <div className="text-[15px] box-border caret-transparent leading-[27px] text-center mt-5 md:text-base md:leading-[28.8px]">
         <a
-          href="https://lp.ballsnbrains.com/preclick"
+          href="https://ballsnbrains.com/"
           className="text-white text-[26px] font-bold bg-green-600 shadow-[rgba(37,42,50,0.32)_0px_1px_4px_1px] box-border caret-transparent inline-block leading-[33.8px] w-full mt-[15px] mb-2.5 px-[25px] py-[15px] rounded-bl rounded-br rounded-tl rounded-tr"
         >
           GET 43% OFF BALLS &amp; BRAINS NOW
