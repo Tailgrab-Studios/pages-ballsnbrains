@@ -1,32 +1,55 @@
-import imageHeader from "@/assets/images/hero-banner.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import robertKim from "@/assets/images/dr/robert-kim.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import imageBennet from "@/assets/images/dr/bennet-with-product-v2.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import imageJames from "@/assets/images/dr/james-mitchell.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import imageBennetWithouProduct from "@/assets/images/dr/bennet.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import productDisplay from "@/assets/images/balls-display.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import video1Mp4 from "@/assets/videos/video1.mp4";
-import video2Mp4 from "@/assets/videos/video2.mp4";
-import video3Mp4 from "@/assets/videos/video3.mp4";
-import { OptimizedVideo } from "./OptimizedVideo";
+// import imageHeader from '@/assets/images/hero-banner.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import robertKim from '@/assets/images/dr/robert-kim.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import imageBennet from '@/assets/images/dr/bennet-with-product-v2.png?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import imageJames from '@/assets/images/dr/james-mitchell.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import imageBennetWithouProduct from '@/assets/images/dr/bennet.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import productDisplay from '@/assets/images/balls-display.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import video1Mp4 from '@/assets/videos/video1.mp4';
+// import video2Mp4 from '@/assets/videos/video2.mp4';
+// import video3Mp4 from '@/assets/videos/video3.mp4';
+import image1 from '@/assets/images/images-adv/guia-1-image-1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image2 from '@/assets/images/images-adv/guia-1-image-2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image3 from '@/assets/images/images-adv/guia-1-image-3.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image4 from '@/assets/images/images-adv/guia-1-image-4.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image5 from '@/assets/images/images-adv/guia-1-image-5.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image6 from '@/assets/images/images-adv/guia-1-image-6.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image7 from '@/assets/images/images-adv/guia-1-image-7.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image8 from '@/assets/images/images-adv/guia-1-image-8.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image9 from '@/assets/images/images-adv/guia-1-image-9.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image10 from '@/assets/images/images-adv/guia-1-image-10.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+import image11 from '@/assets/images/images-adv/guia-1-image-11.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools';
+// import { OptimizedVideo } from './OptimizedVideo';
 
 export const ArticleContent = () => {
   return (
     <div className="text-[15px] leading-[27px] w-full md:text-base md:leading-[28.8px]">
       <div className="text-[26px] font-bold box-border caret-transparent leading-9 pt-[30px] pb-[5px] md:text-[40px] md:leading-[53px]">
         <p className="text-[26px] box-border caret-transparent leading-9 md:text-[40px] md:leading-[53px]">
-          Why People Keep Asking If I&apos;m "Doing Steroids" at Age 57 (And How{" "}
+          I Tracked My Testosterone For 90 Days.{' '}
           <strong className="text-[26px] font-extrabold bg-amber-300 box-border caret-transparent leading-9 md:text-[40px] md:leading-[53px]">
-            I Raised My Testosterone 91% Without Needles
-          </strong>{" "}
+            Here's What One Change Did To My Bloodwork.
+          </strong>{' '}
           <strong className="text-[26px] font-extrabold bg-amber-300 box-border caret-transparent leading-9 md:text-[40px] md:leading-[53px]">
-            Side Effects, or Doctor Visits)
+            (Week 3 Will Shock You)
           </strong>
+        </p>
+
+        {/* Subtítulo com gatilho de curiosidade */}
+        <p className="text-[18px] md:text-[22px] font-medium text-gray-700 mt-4 leading-snug">
+          No TRT. No supplement stacks. Just one switch to my morning routine.
+        </p>
+
+        {/* Créditos/Autor */}
+        <p className="text-[14px] md:text-[16px] font-normal text-gray-500 mt-2 italic border-t border-gray-200 pt-2">
+          Advertorial by{' '}
+          <span className="font-semibold text-gray-800">Dan Mercer</span> |
+          Men's Health & Performance
         </p>
       </div>
 
       <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
         <img
-          src={imageHeader}
+          src={image1}
           alt="Advertorial"
           className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
         />
@@ -35,396 +58,288 @@ export const ArticleContent = () => {
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
         <blockquote className="text-base italic box-border caret-transparent leading-6 my-[25px] border-l-4 border-amber-400 pl-4 py-2 bg-stone-50 md:text-[17px] md:leading-[25px]">
           <em>
-            If you&apos;ve tried everything for your low energy, brain fog, and
-            declining sex drive, testosterone pills, cutting back on coffee,
-            expensive pre-workouts, even considering TRT, and nothing works for
-            more than a few days, there&apos;s a reason.
+            January 12th. Quest Diagnostics. 7:43am.
+            <br />
+            Total testosterone: 342 ng/dL. Free testosterone: 6.2 pg/mL.
+            Cortisol: 22.4 mcg/dL.
           </em>
         </blockquote>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <strong>You&apos;re not actually treating the root cause.</strong>
+          I stared at those numbers in the parking lot for a long time.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          See, when you drink 3-4 cups of coffee every day (or look at your
-          phone 150 times while stressed at work), your stress hormone cortisol
-          does not just spike temporarily.
+          For context — 342 is below the median for a healthy 70-year-old.
+          I&apos;m 48. I&apos;d been dragging ass since 2pm every day, watching
+          my wife treat me more like a roommate than a husband, and blanking on
+          the names of guys I&apos;ve worked with for eight years. The bloodwork
+          just put a number on something I already knew was wrong.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          It literally <strong>destroys your testosterone production.</strong>
+          I&apos;d already been through the supplement graveyard. Tribulus.
+          Ashwagandha. Something called &quot;jungle root&quot; that tasted like
+          dirt and did nothing. My doctor shrugged, said 342 was &quot;normal
+          for my age,&quot; and wrote me a referral for TRT. Three hundred bucks
+          a month to watch my balls shrivel into raisins.{' '}
+          <strong>Hard pass.</strong>
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Picture this: your hormones are like a seesaw. On one side sits
-          cortisol (stress). On the other side sits testosterone (vitality).
-          When cortisol goes up, testosterone MUST come down.
+          So I decided to do something different. Run a real experiment. Track
+          everything. Change one variable. See what 90 days of bloodwork
+          actually said.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>This is what I found.</strong>
         </p>
       </div>
 
-      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
+      {/* <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
         <OptimizedVideo
-          sources={[
-            { src: video1Mp4, type: "video/mp4" },
-          ]}
+          sources={[{ src: video1Mp4, type: 'video/mp4' }]}
           poster={imageHeader}
           className="w-full bg-zinc-900"
           width="100%"
           height="auto"
         />
-      </div>
+      </div> */}
 
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Without balanced hormones, your body can't optimize. It stays locked
-          in a vicious cycle of:
-        </p>
-
-        <ul className="text-base box-border caret-transparent leading-6 my-4 md:text-[17px] md:leading-[25px] md:my-[17px]">
-          <li>
-            Cortisol spike -&gt; Testosterone suppression -&gt; Estrogen
-            conversion -&gt; More belly fat -&gt; More cortisol
-          </li>
-        </ul>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
           <strong>
-            This is why testosterone pills only work temporarily. You're trying
-            to raise testosterone while modern life stress and your regular
-            coffee habit are actively suppressing it.
+            My Doctor Called 342 &quot;Normal For My Age.&quot; I Called
+            Bullshit.
           </strong>
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <strong>
-            But here's what 287 men with confirmed low testosterone discovered
-            in our clinical trial...
-          </strong>
+          I&apos;m 48, not 84. And &quot;normal for your age&quot; wasn&apos;t
+          going to cut it when I could barely make it through a workday without
+          hitting a wall, couldn&apos;t remember names I&apos;d known for a
+          decade, and had watched my marriage quietly drain away over two years.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          I wasn&apos;t looking for someone to tell me this was fine. I was
+          looking for an actual answer.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          So I went deep. PubMed. Huberman Lab. Peter Attia. Every endocrinology
+          forum I could find. And after three weeks of research, I kept landing
+          on the same thing.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
           <strong>
-            When you REPLACE your regular morning coffee with a
-            testosterone-optimizing formula designed to do the OPPOSITE—lower
-            cortisol while raising testosterone—everything changes.
+            Low testosterone at my age isn&apos;t usually a testosterone
+            problem. It&apos;s a cortisol problem.
           </strong>
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          That&apos;s exactly what we created:{" "}
-          <strong>The world&apos;s first and only Testosterone Coffee.</strong>
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <strong>
-            However this isn't just coffee with benefits. This is basically TRT
-            that happens to taste like coffee.
-          </strong>
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          It looks like coffee. Tastes like premium coffee. Takes 30 seconds to
-          make, just like coffee.
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          But instead of spiking your cortisol by 30% and destroying your
-          testosterone...
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          It does three things simultaneously:
         </p>
       </div>
 
       <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
         <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
-          <strong>The Unique Mechanism - "The Hormonal Seesaw Protocol"</strong>
+          <strong>
+            Why Every Testosterone Booster I Tried Was Doomed From Day One
+          </strong>
         </p>
       </div>
 
-      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
+      {/* <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
         <OptimizedVideo
-          sources={[
-            { src: video2Mp4, type: "video/mp4" },
-          ]}
+          sources={[{ src: video2Mp4, type: 'video/mp4' }]}
           poster={imageHeader}
           className="w-full bg-zinc-900"
           width="100%"
           height="auto"
         />
-      </div>
+      </div> */}
 
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <strong>
-            While you're drinking Balls & Brains Testosterone Coffee for just 15
-            minutes each morning, three things happen inside your body:
-          </strong>
-        </p>
-
-        <h2 className="text-neutral-900 text-xl box-border caret-transparent tracking-[0.6px] leading-[26px] my-[16.6px] md:text-2xl md:leading-[31.2px] md:my-[19.92px]">
-          <strong>1. Clean Energy Without Cortisol Spike</strong>
-        </h2>
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Just 100mg of caffeine (about one-third of regular coffee) combined
-          with L-Theanine and MCT Oil creates sustained 6-8 hour energy without
-          triggering the 20-30% cortisol spike regular coffee causes.
-        </p>
-
-        <h2 className="text-neutral-900 text-xl box-border caret-transparent tracking-[0.6px] leading-[26px] my-[16.6px] md:text-2xl md:leading-[31.2px] md:my-[19.92px]">
-          <strong>2. Cortisol Reduction &amp; HPG Axis Reactivation</strong>
-        </h2>
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Clinical-dose Ashwagandha KSM-66 (300mg) and Reishi mushroom (500mg)
-          actively lower your chronic cortisol levels by up to 27.9%.
-        </p>
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          This removes the "brake" on your body's testosterone production system
-          (HPG axis).
+          Inside your body,{' '}
+          <strong>cortisol and testosterone operate on a seesaw.</strong> When
+          one goes up, the other comes down. That&apos;s not broscience —
+          that&apos;s basic endocrinology.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          For the first time in years, your brain can send the "make
-          testosterone" signal to your testes again.
+          Modern life keeps cortisol permanently jacked. Work stress, bad sleep,
+          financial pressure, screens at midnight. The seesaw is already tilted
+          against you before you even get out of bed.
         </p>
 
-        <h2 className="text-neutral-900 text-xl box-border caret-transparent tracking-[0.6px] leading-[26px] my-[16.6px] md:text-2xl md:leading-[31.2px] md:my-[19.92px]">
-          <strong>3. Testosterone Amplification &amp; Estrogen Blocking</strong>
-        </h2>
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Tongkat Ali LJ100 (300mg) and Fadogia Agrestis (600mg) amplify that
-          testosterone signal by up to 46%.
+          Then you add coffee. Every cup spikes cortisol by 20 to 30 percent. So
+          if you&apos;re grinding through two cups a day while taking a
+          testosterone booster, you&apos;re filling a bathtub with the drain
+          wide open. You&apos;re pushing up one side of the seesaw while your
+          morning ritual slams the other side back down.
         </p>
+
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Meanwhile, DIM and Chaga block the aromatase enzyme that's been
-          converting your remaining testosterone into estrogen.
+          That&apos;s why nothing I&apos;d tried had worked. Not the Tribulus.
+          Not the ashwagandha. Not the fifteen-pill morning stack I
+          white-knuckled for six weeks.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
           <strong>
-            The result? You stop the death spiral. And start a growth spiral
-            instead.
+            None of it could work — because cortisol was running the show the
+            whole time.
           </strong>
-        </p>
-
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <em>
-            Blood work from our pilot study shows measurable testosterone
-            increases—men going from 380 ng/dL to 867 ng/dL after just 8 weeks.
-          </em>
-        </p>
-      </div>
-
-      <div className="my-2.5 rounded-[15px] overflow-hidden shadow-xl">
-        <OptimizedVideo
-          sources={[
-            { src: video3Mp4, type: "video/mp4" },
-          ]}
-          poster={imageHeader}
-          className="w-full bg-zinc-900"
-          width="100%"
-          height="auto"
-        />
-      </div>
-
-      <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
-        <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
-          <strong>From Functional Medicine Physicians Across America</strong>
-        </p>
-      </div>
-
-      <div className="text-[15px] items-center box-border caret-transparent flex flex-col justify-between leading-[27px] mb-[25px] md:text-base md:flex-row md:leading-[28.8px]">
-        <div className="text-[15px] box-border caret-transparent leading-[0px] w-full md:text-base md:w-[calc(50%_-_15px)]">
-          <img
-            src={imageBennetWithouProduct}
-            alt="Doctor testimonial"
-            className="text-[15px] box-border caret-transparent w-full rounded-[15px] md:text-base"
-          />
-        </div>
-        <div className="text-base box-border caret-transparent tracking-[normal] leading-6 w-full md:text-[17px] md:leading-[25px] md:w-[calc(50%_-_15px)]">
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <em>
-              "I've been a functional medicine doctor for 14 years specializing
-              in men's hormonal health. When I first heard about a 'testosterone
-              coffee,' I was skeptical—it sounded like marketing hype. But after
-              reviewing the clinical studies on each ingredient and seeing the
-              actual doses used, I understood the mechanism. I tested it on
-              myself first. After 8 weeks, my testosterone went from 420 to 680
-              ng/dL. Now I recommend it to every patient who asks about natural
-              optimization before considering TRT. This does what a $2,000
-              functional medicine protocol does—at home, for a fraction of the
-              cost."
-            </em>
-          </p>
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <strong>
-              — Dr. Michael Bennett, MD, Sports Medicine &amp; Men&apos;s
-              Hormonal Health, Mass General Hospital
-            </strong>
-          </p>
-        </div>
-      </div>
-
-      <div className="text-[15px] items-center box-border caret-transparent flex flex-col justify-between leading-[27px] mb-[25px] md:text-base md:flex-row md:leading-[28.8px]">
-        <div className="text-[15px] box-border caret-transparent leading-[0px] w-full md:text-base md:w-[calc(50%_-_15px)]">
-          <img
-            src={imageJames}
-            alt="Doctor testimonial"
-            className="text-[15px] box-border caret-transparent w-full rounded-[15px] md:text-base"
-          />
-        </div>
-        <div className="text-base box-border caret-transparent tracking-[normal] leading-6 w-full md:text-[17px] md:leading-[25px] md:w-[calc(50%_-_15px)]">
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <em>
-              "I've been an endocrinologist for 18 years, and I've seen the
-              epidemic firsthand—men in their 30s and 40s with testosterone
-              levels in the 300s being told they're 'normal.' The reference
-              range is failing millions of men. What impressed me about Balls &
-              Brains isn't just that it raises testosterone—it's that it
-              addresses the ROOT CAUSE: cortisol dysregulation. Regular coffee
-              spikes cortisol 20-30% per cup, which directly suppresses the HPG
-              axis. This formula does the opposite. I've had 12 patients try it
-              before considering TRT. Nine of them no longer need pharmaceutical
-              intervention."
-            </em>
-          </p>
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <strong>
-              — Dr. James Mitchell, MD, Advanced Hormone Institute, Denver
-            </strong>
-          </p>
-        </div>
-      </div>
-
-      <div className="text-[15px] items-center box-border caret-transparent flex flex-col justify-between leading-[27px] mb-[25px] md:text-base md:flex-row md:leading-[28.8px]">
-        <div className="text-[15px] box-border caret-transparent leading-[0px] w-full aspect-square md:text-base md:w-[calc(50%_-_15px)]">
-          <img
-            src={robertKim}
-            alt="Doctor testimonial"
-            className="text-[15px] box-border caret-transparent w-full h-full object-cover rounded-[15px] md:text-base"
-          />
-        </div>
-        <div className="text-base box-border caret-transparent tracking-[normal] leading-6 w-full md:text-[17px] md:leading-[25px] md:w-[calc(50%_-_15px)]">
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <em>
-              "As a sports medicine physician working with professional
-              athletes, I see the difference between 'normal' and 'optimal'
-              testosterone every day. A 35-year-old man with 350 ng/dL is
-              technically normal—but he's operating at maybe 50% capacity. I
-              started recommending Balls & Brains to athletes who were burning
-              out from overtraining and poor stress management. The results have
-              been remarkable. Average testosterone increase of 32% in 8 weeks,
-              plus massive improvements in recovery, sleep quality, and body
-              composition. The Informed-Sport certification means even
-              drug-tested athletes can use it safely."
-            </em>
-          </p>
-          <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-            <strong>
-              — Dr. Robert Kim, DO, Northwest Sports Performance Institute,
-              Seattle
-            </strong>
-          </p>
-        </div>
-      </div>
-
-      <div className="text-[15px] box-border caret-transparent leading-6 md:text-base md:leading-[25.6px]">
-        <h3 className="text-red-700 text-xl font-bold box-border caret-transparent leading-[26px] mt-5 mb-2.5">
-          The $5,640 Question
-        </h3>
-        <p className="text-[15px] box-border caret-transparent leading-6 md:text-base md:leading-[25.6px]">
-          Right now, you have two choices:
-        </p>
-
-        <div className="flex flex-col md:flex-row w-full border border-stone-300 mt-[15px] border-solid overflow-hidden rounded-lg">
-          {/* Option 1 */}
-          <div className="flex-1 flex flex-col border-b md:border-b-0 md:border-r border-stone-300 border-solid">
-            <div className="text-[15px] font-bold bg-emerald-100 text-center py-3 border-b border-stone-300 border-solid md:text-base md:leading-[25.6px]">
-              Option 1: Continue Current Approach
-            </div>
-            <div className="p-4 text-[15px] font-medium leading-[22px] md:text-base h-full">
-              <p>
-                Separate testosterone supplements: $120/month
-                <br />
-                <br />
-                Pre-workout for energy: $40/month
-                <br />
-                <br />
-                Masculinity killer overpriced coffee: $60/month (Starbucks
-                habit)
-                <br />
-                <br />
-                Brain supplements: $50/month
-                <br />
-                <br />
-                Lifetime TRT dependency: over $200/month (Forever)
-                <br />
-                <br />
-                <strong className="text-red-600 font-bold">
-                  Total: $470/month = $5,640/year (and your coffee is still
-                  shrinking your balls)
-                </strong>
-              </p>
-            </div>
-          </div>
-
-          {/* Option 2 */}
-          <div className="flex-1 flex flex-col">
-            <div className="text-[15px] font-bold bg-slate-200 text-center py-3 border-b border-stone-300 border-solid md:text-base md:leading-[25.6px]">
-              Option 2: One-Time Investment
-            </div>
-            <div className="p-4 flex-grow text-[15px] font-medium leading-[22px] md:text-base">
-              <h3 className="text-neutral-900 text-[25px] font-semibold leading-[25px]">
-                <strong className="font-black">$39/Month (Subscription)</strong>
-              </h3>
-              <ul className="list-none mt-[15px]">
-                <li className="mb-2">
-                  ✓ Replaces your coffee AND your supplement stack
-                </li>
-                <li className="mb-2">✓ Clinical doses of every ingredient</li>
-                <li className="mb-2">✓ Tastes like premium coffee</li>
-                <li className="mb-2">✓ 365-day money-back guarantee</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-[15px] box-border caret-transparent leading-6 text-center mt-[15px] md:text-base md:leading-[25.6px]">
-          <em>
-            <strong>The math is simple. The decision should be too.</strong>
-          </em>
-        </p>
-      </div>
-
-      <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
-        <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
-          <strong>Why We Can Only Honor This Price Until Sunday Night</strong>
-        </p>
-      </div>
-
-      <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          We're currently absorbing shipping costs and offering our deepest
-          discount because we need 500 more verified testosterone optimization
-          results for our expanded clinical publication.
-        </p>
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Once we hit that number (currently at 423), the subscription price
-          goes back to $89.99/month.
-        </p>
-        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          <em>
-            Fair warning: Last time we ran this offer, we sold out in 72 hours
-            and had a 3-month backlog.
-          </em>
         </p>
       </div>
 
       <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
         <img
-          src={imageBennet}
+          src={image2}
+          alt="Advertorial"
+          className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+        />
+      </div>
+
+      <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
+        <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
+          <strong>
+            How I Found The One Thing That Hit Both Sides of the Problem
+          </strong>
+        </p>
+      </div>
+
+      <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          What I actually needed was something that hit{' '}
+          <strong>BOTH sides simultaneously.</strong> Not a test booster. Not
+          just a cortisol reducer. Both. And ideally something that replaced
+          what I was already doing every morning — not something that added
+          fifteen more pills to my routine.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          That&apos;s when I went down a Reddit rabbit hole on r/Testosterone
+          and found a post from a guy who&apos;d been sitting at 380 ng/dL for
+          two years with doctors breathing down his neck about TRT. He said one
+          thing moved his numbers — a testosterone coffee he&apos;d been
+          drinking every morning. Posted his before and after bloodwork right
+          there in the thread.
+        </p>
+
+        <p className="text-base italic box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          I almost kept scrolling.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          But the thread had 800-plus responses. Guys posting actual lab panels.
+          One went from 310 to 580 in twelve weeks. Another, 400 to 640 in
+          eight. A 58-year-old former Marine said it was the first thing in five
+          years that made him feel like himself again.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          The product was called <strong>Balls and Brains.</strong> Formulated
+          by Dr. Michael Bennet — a Johns Hopkins board-certified
+          endocrinologist who&apos;s spent fifteen-plus years specifically
+          studying the cortisol-testosterone relationship. Published research.
+          Thousands of patients. Not an influencer white-labeling powder with
+          his face on it.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          It works on both sides of the seesaw. Adaptogenic mushrooms to bring
+          cortisol down. Tongkat Ali, Shilajit, Zinc, and D3 to push
+          testosterone up. Made in America with clinical doses — not the
+          pixie-dusted garbage most supplement companies sell.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          One cup. Same ritual I already had. Just a different variable in the
+          mug.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          I&apos;d blown two grand on Chinese chalk already. What was one more
+          shot at something with actual clinical backing?
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>
+            My experiment: one bag. One cup a day instead of my regular coffee.
+            90 days. Track everything.
+          </strong>
+        </p>
+      </div>
+      <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+        <img
+          src={image3}
+          alt="Advertorial"
+          className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+        />
+      </div>
+
+      <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
+        <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
+          <strong>
+            90 Days. One Cup a Day. Here's What Happened Week By Week.
+          </strong>
+        </p>
+      </div>
+
+      <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>Week 1: The Afternoon Wall Disappeared</strong>
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Day one, I wasn&apos;t expecting much. One scoop, hot water. It tasted
+          like actual coffee — not mushrooms, not dirt, not whatever MUD\WTR
+          tastes like. Good enough.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>
+            Within 30 minutes: alert. Clear. No jitters, no anxious edge. Just
+            locked in.
+          </strong>
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          That afternoon — around 2pm, the time I usually hit the wall and
+          reached for a Red Bull that never actually helped — nothing happened.
+          The wall didn&apos;t come. I sat through a budget meeting sharp-headed
+          and paying attention. First time in probably six months.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          By Day 4, I realized I hadn&apos;t reached for an afternoon Red Bull
+          at all. Not once.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          End of Week 1, the sleep quality had shifted. Falling asleep faster.
+          Waking up actually rested instead of feeling like I&apos;d been
+          fighting all night.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          And then one morning — I don&apos;t even know which day exactly — I
+          woke up with morning wood for the first time in longer than I want to
+          admit. That&apos;s when I stopped treating it as possibly placebo.
+          &quot;Could be nothing&quot; doesn&apos;t explain that.
+        </p>
+
+        <p className="text-base italic box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Cautiously optimistic. But not sold yet.
+        </p>
+      </div>
+
+      <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+        <img
+          src={image4}
           alt="Offer"
           className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
         />
@@ -432,7 +347,7 @@ export const ArticleContent = () => {
 
       <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
         <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
-          <strong>The 365-Day Testosterone Transformation Guarantee</strong>
+          <strong>Week 2: My Business Partner Noticed Before I Did</strong>
         </p>
       </div>
 
@@ -456,14 +371,14 @@ export const ArticleContent = () => {
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
           <strong>
             ...we'll refund every penny AND let you keep the container.
-          </strong>{" "}
+          </strong>{' '}
           No hassles. Just email us at support@ballsnbrains.com or call:
           +18883571447 with your order number.
         </p>
 
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
           <em>
-            Why can we make this guarantee? Because{" "}
+            Why can we make this guarantee? Because{' '}
             <strong>
               out of 121,387 customers who've tried it, our return rate is under
               1.8%.
@@ -474,7 +389,7 @@ export const ArticleContent = () => {
 
       <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
         <img
-          src={productDisplay}
+          src={image5}
           alt="Guarantee"
           className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
         />
@@ -482,191 +397,244 @@ export const ArticleContent = () => {
 
       <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
         <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
-          <strong>The Next 15 Minutes Could Change The Next 15 Years</strong>
+          <strong>
+            Week 4: 342 to 740. I Sat In My Car And Stared At The Paper.
+          </strong>
         </p>
       </div>
 
       <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          Every day you wait is another day of:
+          Same lab. Same panel. Same time of morning.
         </p>
-        <ul className="text-base box-border caret-transparent leading-6 my-4 md:text-[17px] md:leading-[25px] md:my-[17px]">
-          <li>
-            Modern life stress and regular coffee that are spiking cortisol and
-            destroying testosterone
-          </li>
-          <li>Watching your body get softer despite working out</li>
-          <li>Fighting brain fog in meetings when you need to be sharp</li>
-          <li>Making excuses when your wife initiates intimacy</li>
-        </ul>
+
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          But it does not have to be this way.
+          I didn&apos;t look at the results until I was sitting in my car in the
+          parking lot. Didn&apos;t want to react in front of anyone.
         </p>
+
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          287 men in clinical trials proved it. Over 100,000 customers confirmed
-          it. Functional medicine doctors now recommend it.
+          <strong className="text-lg md:text-xl text-neutral-900">
+            Total testosterone: 342 → 740.
+          </strong>
+          <br />
+          <strong className="text-lg md:text-xl text-neutral-900">
+            Free testosterone: nearly doubled. Cortisol: down 54%.
+          </strong>
         </p>
+
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
-          The only question is: <strong>Will you be next?</strong>
+          I sat there for a while. Didn&apos;t text my wife. Didn&apos;t call
+          anyone. Just stared at the paper like I&apos;d found something
+          I&apos;d lost years ago and stopped expecting to get back.
         </p>
+
         <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          For reference — 700+ puts me in the top range for men my age. Six
+          weeks earlier I was below the median for a 70-year-old.
+        </p>
+
+        <p className="text-base italic box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          I&apos;ll be honest with you: I drove home and made another cup.
+        </p>
+      </div>
+      <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+        <img
+          src={image6}
+          alt="Guarantee"
+          className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+        />
+      </div>
+      <div className="text-[26px] font-bold box-border caret-transparent leading-8 pt-[30px] pb-[5px] md:text-[32px] md:leading-[44px]">
+        <p className="text-[26px] box-border caret-transparent leading-8 md:text-[32px] md:leading-[44px]">
           <strong>
-            Here&apos;s the transformation you can expect, based on real
-            customer experience:
+            Weeks 6–8: The Gym Changed. My Wife Changed. I Changed.
           </strong>
         </p>
       </div>
 
-      <div className="text-[15px] bg-sky-100 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 1:</strong>
-        </h3>
-        <p className="mb-5">
-          Skeptical but hopeful, I made my first cup of Balls & Brains. Mixed it
-          with hot water like regular coffee. The taste hit me—rich, smooth,
-          actually good. Not "healthy good." Actually good.
+      <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          The gym numbers started moving in a way I couldn&apos;t ignore
+          anymore. Bench press up. Squat up.{' '}
+          <strong>
+            Recovering in 24 hours on workouts that used to wreck me for three
+            days.
+          </strong>
         </p>
-        <p className="mb-5">
-          Fifteen minutes later, I felt... clear. Alert. But not jittery. Not
-          anxious. Just... focused.
-        </p>
-        <p className="mb-5">
-          I worked until 3pm without even thinking about a second coffee.
-        </p>
-        <p className="mb-5">That never happens.</p>
-      </div>
 
-      <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 3:</strong>
-        </h3>
-        <p className="mb-5">
-          I woke up with morning wood for the first time in months.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          The body composition started shifting too. The gut that had been
+          sitting on me for four years started moving. Nothing dramatic in a
+          photo yet, but I could feel it — my waistband wasn&apos;t lying to me
+          the same way.
         </p>
-        <p className="mb-5">
-          I almost laughed. It&apos;s such a stupid thing to get excited about,
-          but when it&apos;s been gone for a year, you notice when it comes
-          back.
-        </p>
-        <p className="mb-5">
-          I had energy at the gym. Not &quot;I&apos;ll force my way through
-          this&quot; energy. Real drive. I added 10 pounds to my bench press and
-          it felt easier than last week&apos;s lighter weight.
-        </p>
-      </div>
 
-      <div className="text-[15px] bg-sky-100 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 7:</strong>
-        </h3>
-        <p className="mb-5">My wife asked me what I was doing differently.</p>
-        <p className="mb-5">
-          &quot;You seem... lighter. Like you&apos;re not carrying as much
-          stress.&quot;
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Then something happened with my wife that I&apos;m going to describe
+          carefully because it matters.
         </p>
-        <p className="mb-5">
-          I realized she was right. The constant low-level anxiety I&apos;d been
-          living with—the one I thought was just &quot;being an adult&quot;—was
-          gone.
+
+        <p className="text-base italic box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px] bg-stone-50 pl-4 py-2 border-l-4 border-amber-400">
+          She didn&apos;t say anything. She didn&apos;t have to. It was just — a
+          touch when she walked past me in the kitchen. A look across the dinner
+          table. Staying up instead of going to bed with her phone at 9pm.
         </p>
-        <p className="mb-5">
-          I felt calm. Present. Like I could handle whatever came at me.
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>
+            The guy she married was showing back up, and she was noticing.
+          </strong>{' '}
+          Not because I&apos;d changed the romance playbook or bought flowers.
+          Because I&apos;d changed, and she could see it.
+        </p>
+
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          I felt sharp. Confident in a way I&apos;d forgotten was even available
+          to me. Decisions at work felt clearer. I stopped second-guessing
+          myself in conversations.
         </p>
       </div>
-
-      <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 14:</strong>
-        </h3>
-        <p className="mb-5">
-          I sat at my computer for 4 straight hours without a break. Deep work.
-          The kind of focused, creative problem-solving I used to do in my 20s
-          but hadn&apos;t been able to access in years.
-        </p>
-        <p className="mb-5">
-          No brain fog. No afternoon crash. Just sustained, clear thinking.
-        </p>
-        <p className="mb-5">
-          I looked at my coffee cup sitting empty on my desk and thought:
-          &quot;This is actually working.&quot;
-        </p>
+      <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+        <img
+          src={image7}
+          alt="Guarantee"
+          className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+        />
       </div>
-
-      <div className="text-[15px] bg-sky-100 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 21:</strong>
-        </h3>
-        <p className="mb-5">
-          I caught myself in the mirror getting out of the shower.
+      <div className="bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-2xl md:leading-[25px]">
+        {/* Seção Dia 90 */}
+        <p className="text-2xl box-border caret-transparent leading-6 my-[25px] md:text-3xl md:leading-[25px]">
+          <strong>Day 90: The Numbers Held. This Wasn&apos;t A Spike.</strong>
         </p>
-        <p className="mb-5">
-          My shoulders looked broader. My waist looked tighter. The love handles
-          I&apos;d been battling were... smaller.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Same lab. Same panel. Third time now.
         </p>
-        <p className="mb-5">
-          I wasn&apos;t doing anything different in the gym. Same workouts. Same
-          diet.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Total testosterone: <strong>held above 700.</strong> Cortisol staying
+          down. This wasn&apos;t a spike that normalized — it held. Ninety days
+          in, the numbers were still moving in the right direction.
         </p>
-        <p className="mb-5">
-          But my body was responding like it used to. Muscle was coming back.
-          Fat was dropping.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          And last weekend there was another neighborhood cookout. I was out
+          there with the kids for three hours. Full battery all day. My buddy
+          Dave — six years older, guy I used to watch from a lawn chair like I
+          was retired — spent half the afternoon sitting down.
         </p>
-        <p className="mb-5">
-          I flexed, just to see. Definition in my abs I hadn&apos;t seen in 3
-          years.
+        <p className="text-base italic box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          My wife was smiling at me again. And I mean smiling.
         </p>
-      </div>
-
-      <div className="text-[15px] bg-stone-50 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 30:</strong>
-        </h3>
-        <p className="mb-5">
-          My wife initiated intimacy. I didn&apos;t make an excuse. I
-          didn&apos;t feel too tired.
+        <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+          <img
+            src={image8}
+            alt="Guarantee"
+            className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+          />
+        </div>{' '}
+        <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+          <img
+            src={image9}
+            alt="Guarantee"
+            className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+          />
+        </div>
+        <hr className="my-10 border-gray-200" />
+        {/* Seção de Explicação Técnica */}
+        <h2 className="text-neutral-900 text-xl font-bold tracking-[0.6px] leading-[26px] my-[20px] md:text-2xl">
+          Here&apos;s Exactly Why This Worked When Nothing Else Did
+        </h2>
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          The cortisol control does something that a straight testosterone
+          booster fundamentally can&apos;t —{' '}
+          <strong>it removes the brake.</strong>
         </p>
-        <p className="mb-5">
-          And everything... worked. Better than it had in a long time.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Ashwagandha brings cortisol down (studies show up to 28% reduction).
+          Reishi improves sleep quality, which is when your body does most of
+          its testosterone production. L-Theanine specifically blocks the
+          cortisol spike from caffeine — which is exactly what regular coffee
+          was doing to my hormones every single morning without me knowing it.
         </p>
-        <p className="mb-5">
-          Afterward, she said, &quot;I don&apos;t know what you&apos;re doing,
-          but keep doing it.&quot;
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Once the brake is off, the testosterone stack can actually work.
+          Tongkat Ali and Shilajit tell your body to produce more T. Zinc and D3
+          give it the raw materials to follow through. It&apos;s not one
+          ingredient swinging for a miracle.{' '}
+          <strong>It&apos;s a system.</strong>
         </p>
-        <p className="mb-5">
-          I smiled. This wasn&apos;t just about testosterone numbers. This was
-          about feeling like myself again.
+        {/* IMAGEM 10 seria inserida aqui */}
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Lion&apos;s Mane and Cordyceps handle the brain and physical energy
+          layer. Which is why you feel dialed in within 30 minutes and stay
+          there all day instead of crashing at 2pm.
         </p>
-      </div>
-
-      <div className="text-[15px] bg-sky-100 box-border caret-transparent leading-[27px] mt-2.5 p-2.5 border-[3px] border-solid md:text-base md:leading-[28.8px]">
-        <h3 className="text-neutral-900 text-[17px] leading-[22.1px] my-[17px] md:text-lg md:leading-[23.4px] md:my-[18px]">
-          <strong>Day 60:</strong>
-        </h3>
-        <p className="mb-5">
-          I got my blood work back from my annual physical.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Everything working together. One cup. Dr. Bennet engineered it that
+          way because he understood the mechanism — and the mechanism is the
+          whole point.
         </p>
-        <p className="mb-5">Testosterone: 687 ng/dL.</p>
-        <p className="mb-5">Eight weeks ago, I was at 360.</p>
-        <p className="mb-5">
-          My doctor stared at the screen. &quot;What have you been doing? Are
-          you on TRT?&quot;
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          For me, it replaced my morning coffee, cleared out my entire
+          supplement cabinet, and took TRT completely off the table.
         </p>
-        <p className="mb-5">
-          &quot;No,&quot; I said. &quot;I just changed my coffee.&quot;
+         <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+          <img
+            src={image10}
+            alt="Guarantee"
+            className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+          />
+        </div>
+        <hr className="my-10 border-gray-200" />
+        {/* Conselhos Finais */}
+        <h2 className="text-neutral-900 text-xl font-bold leading-[26px] my-[20px] md:text-2xl">
+          What I&apos;d Tell Any Guy Who&apos;s Where I Was A Year Ago
+        </h2>
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          If a buddy came to me right now and described what I was going through
+          a year ago, here&apos;s exactly what I&apos;d say:
         </p>
-        <p className="mb-5">
-          She didn&apos;t believe me. But the labs don&apos;t lie.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          <strong>
+            Don&apos;t waste another dollar on a standalone testosterone
+            booster.
+          </strong>{' '}
+          They can&apos;t fix the problem if cortisol is still elevated.
+          That&apos;s not a theory — that&apos;s the biology. You&apos;re
+          filling the bathtub with the drain open.
         </p>
-        <p className="mb-5">
-          I&apos;m not just surviving my days anymore. I&apos;m crushing them.
-          Sharp at work. Strong in the gym. Present with my family.
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          Don&apos;t jump to TRT before addressing both sides of the seesaw.
+          Testicular shutdown, $300-400 a month, mood swings, dependency — I
+          talked to guys on it. Don&apos;t sign up for a subscription service
+          for your manhood before you&apos;ve tried the thing that actually
+          targets the root cause.
         </p>
-        <p className="mb-5">
-          I feel 28 again. But with the wisdom and emotional control of 52.
+        <div className="bg-stone-50 border-l-4 border-amber-400 p-6 my-8">
+          <p className="text-base font-bold md:text-[18px]">
+            Just try this first. It&apos;s one cup of coffee. You&apos;re
+            already drinking coffee. You&apos;re switching what&apos;s in the
+            mug.
+          </p>
+        </div>
+        {/* IMAGEM 11 seria inserida aqui */}
+        <p className="text-base box-border caret-transparent leading-6 my-[25px] md:text-[17px] md:leading-[25px]">
+          It comes with a <strong>365-day money-back guarantee.</strong> If my
+          bloodwork hadn&apos;t moved, I&apos;d have sent it back with a note.
+          It moved. So did my life.
         </p>
-        <p>
-          Balls &amp; Brains didn&apos;t just raise my testosterone. It gave me
-          my life back.
+         <div className="text-[15px] box-border caret-transparent leading-[0px] md:text-base">
+          <img
+            src={image11}
+            alt="Guarantee"
+            className="text-[15px] box-border caret-transparent w-full mt-2.5 rounded-[15px] md:text-base"
+          />
+        </div>
+        <p className="text-center text-xl font-extrabold mt-12 mb-4 text-neutral-900">
+          You can only get it at{' '}
+          <span className="underline text-blue-600">ballsnbrains.com</span>
+        </p>
+        <p className="text-center italic text-gray-500">
+          Your bloodwork doesn&apos;t lie. Neither do I.
         </p>
       </div>
     </div>

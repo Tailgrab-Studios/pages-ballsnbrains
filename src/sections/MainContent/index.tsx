@@ -1,12 +1,12 @@
-import { ArticleSection } from "@/sections/ArticleSection";
-import { TestimonialSection } from "@/sections/TestimonialSection";
-import { ImageGallery } from "@/sections/ImageGallery";
-import { ProductShowcase } from "@/sections/ProductShowcase";
-import { CommentsSection } from "@/sections/CommentsSection";
-import { StickyButton } from "@/components/StickyButton";
-import { MobileReviewsSidebar } from "@/sections/ArticleSection/components/MobileReviewsSidebar";
-import imageMichael from "@/assets/images/depoiments/depoiment1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
-import imageDavid from "@/assets/images/depoiments/depoiment2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+import { ArticleSection } from '@/sections/ArticleSection';
+// import { TestimonialSection } from "@/sections/TestimonialSection";
+// import { ImageGallery } from "@/sections/ImageGallery";
+// import { ProductShowcase } from "@/sections/ProductShowcase";
+// import { CommentsSection } from "@/sections/CommentsSection";
+import { StickyButton } from '@/components/StickyButton';
+import { MobileReviewsSidebar } from '@/sections/ArticleSection/components/MobileReviewsSidebar';
+// import imageMichael from "@/assets/images/depoiments/depoiment1.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
+// import imageDavid from "@/assets/images/depoiments/depoiment2.webp?fit=inside&format=webp&quality=50&withoutEnlargement&imagetools";
 
 export const MainContent = () => {
   return (
@@ -16,7 +16,7 @@ export const MainContent = () => {
     >
       <ArticleSection />
 
-      <TestimonialSection
+      {/* <TestimonialSection
         title="Here's What Michael, 62, Says About His Experience With Balls & Brains"
         imageUrl={imageMichael}
         testimonialContent={
@@ -123,36 +123,13 @@ export const MainContent = () => {
             </p>
           </>
         }
-      />
+      /> */}
 
-      <ImageGallery />
+      {/* <ImageGallery /> */}
 
-      <div className="text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-        <div className="text-black text-[15px] box-border caret-transparent leading-[27px] md:text-base md:leading-[28.8px]">
-          <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
-            <div className="text-[15px] box-border caret-transparent flex leading-[27px] md:text-base md:leading-[28.8px]">
-              <div className="text-[15px] box-border caret-transparent leading-[27px] w-full md:text-base md:leading-[28.8px] md:w-9/12">
-                <div className="text-base bg-white box-border caret-transparent tracking-[normal] leading-6 md:text-[17px] md:leading-[25px]">
-                  <p className="text-base box-border caret-transparent leading-6 md:text-[17px] md:leading-[25px]">
-                    <strong>P.S.</strong> - If you&apos;re still reading this,
-                    you&apos;re still suffering: low energy, brain fog, and
-                    declining testosterone. The definition of insanity is
-                    drinking the same coffee every day and expecting your
-                    hormones to improve. Try something different. With our
-                    guarantee, the only risk is staying stuck.
-                    <br />
-                    <br />
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <ProductShowcase />
+      {/* <ProductShowcase /> */}
       <MobileReviewsSidebar />
-      <CommentsSection />
+      {/* <CommentsSection /> */}
       <StickyButton />
     </main>
   );
