@@ -1,4 +1,4 @@
-import Logo from "@/assets/images/logo-balls.svg";
+import Logo from '@/assets/images/logo-balls.svg';
 
 const Footer = () => {
   return (
@@ -9,24 +9,17 @@ const Footer = () => {
             <img src={Logo} alt="Logo" />
           </div>
           <p className="text-gray-400 text-lg mb-6">
-            Still have questions? Email us at{" "}
+            Still have questions? Email us at{' '}
             <a
               href="mailto:support@ballsnbrains.com"
               className="text-[#C49A43] hover:underline"
             >
               support@ballsnbrains.com
-            </a>{" "}
-            or Call:{" "}
-            <a
-              href="tel:+18883571447"
-              className="text-[#C49A43] hover:underline"
-            >
-              +18883571447
-            </a>
+            </a>{' '}
           </p>
         </div>
         <p className="text-gray-400">
-          {" "}
+          {' '}
           © {new Date().getFullYear()} Balls and Brains | All Rights Reserved
         </p>
 

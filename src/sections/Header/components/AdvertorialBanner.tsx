@@ -1,11 +1,15 @@
 export const AdvertorialBanner = () => {
   return (
-    <div className="text-white text-[15px] bg-neutral-700 box-border caret-transparent leading-[27px] text-center py-[5px] md:text-base md:leading-[28.8px]">
-      <div className="text-[15px] box-border caret-transparent leading-[27px] max-w-[1400px] mx-auto px-[15px] md:text-base md:leading-[28.8px] md:px-[50px]">
-        <div className="text-sm box-border caret-transparent leading-[25.2px]">
+    <header className="bg-[#1a2e3d] text-white">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-12 flex items-center justify-between py-3">
+        <div className="text-base md:text-lg font-bold tracking-tight">
+          The Testosterone Magazine
+          <sup className="text-[10px] align-super">™</sup>
+        </div>
+        <div className="text-[10px] md:text-xs tracking-widest text-gray-400 uppercase font-light">
           Advertorial
         </div>
       </div>
-    </div>
+    </header>
   );
 };
