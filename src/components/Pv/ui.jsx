@@ -124,7 +124,7 @@ const splitForSide = (items) => {
 };
 
 export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
-  const heading = (
+  const heading = title && (
     <h2 id={id} className="mb-4 text-[1.5rem] leading-[1.25] capitalize text-balance desk:text-[1.875rem]">
       {num && <span className="text-pv-orange">{num}. </span>}
       {title}
@@ -132,7 +132,7 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
   );
   if (!img) {
     return (
-      <section className="mx-auto mt-14 max-w-[62.5rem] desk:mt-16">
+      <section className={`mx-auto max-w-[62.5rem] ${title ? 'mt-14 desk:mt-16' : 'mt-6'}`}>
         {heading}
         <Blocks items={items} />
       </section>
@@ -140,7 +140,7 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
   }
   const [side, rest] = splitForSide(items);
   return (
-    <section className="mt-14 desk:mt-16">
+    <section className={title ? 'mt-14 desk:mt-16' : 'mt-6'}>
       <div className="grid items-center gap-6 desk:grid-cols-2 desk:gap-12">
         <div className={flip ? 'desk:order-2' : ''}>
           <Img img={img} className="aspect-square w-full rounded-[0.625rem] object-cover" />
@@ -305,7 +305,7 @@ export const CompareTable = ({ ours, theirs, rows }) => (
                 {r.pill}
               </span>
             )}
-            <span className="font-medium">{r.ours}</span>
+            <span className="font-medium">{rich(r.ours)}</span>
           </span>
           <span className="flex items-center justify-center border-t border-white/10 px-2.5 py-3 text-center text-[#a5a5a5] desk:px-4">
             {r.theirs}
@@ -407,7 +407,7 @@ export const LabeledImage = ({ img, label }) => (
 );
 
 // ── Oferta ─────────────────────────────────────────────────────────────────
-export const OfferBox = ({ tag, title, sub, perks, cta, note, children }) => (
+export const OfferBox = ({ tag, title, sub, save, perksTitle, perks, cta, note, children }) => (
   <section id="offer" className="mx-auto my-12 max-w-[50rem] rounded-[0.625rem] border border-[#262626] bg-black px-5 py-9 text-center desk:px-10 desk:py-11">
     {tag && <p className="mb-4 text-[0.875rem] font-bold uppercase tracking-[0.18em] text-pv-orange desk:text-[0.9375rem]">{tag}</p>}
     <img src={pouch} alt="Balls N'Brains Mushroom Coffee For Men" width={546} height={681} loading="lazy" className="mx-auto mb-4 h-auto w-[10rem] desk:w-[11.25rem]" />
@@ -417,15 +417,22 @@ export const OfferBox = ({ tag, title, sub, perks, cta, note, children }) => (
       <s className="text-[1.375rem] text-[#666]">{PRICE.was}</s>
       <span className="text-[3rem] font-bold leading-none text-pv-orange desk:text-[3.875rem]">{PRICE.now}</span>
     </p>
+    {save && <p className="mt-3 text-[1rem] font-bold text-[#2ecc71] desk:text-[1.0625rem]">{rich(save)}</p>}
     {perks && (
-      <ul className="mx-auto my-6 max-w-[28rem] space-y-3 text-left">
-        {perks.map((p) => (
-          <li key={p} className="flex gap-3 text-[1.0625rem] leading-[1.45] text-[#ddd]">
-            <Icon name="check" size={20} className="mt-0.5 shrink-0 text-[#2ecc71]" />
-            <span>{rich(p)}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="mx-auto my-6 max-w-[28rem] text-left">
+        {perksTitle && <p className="mb-3 text-[1.0625rem] font-bold">{perksTitle}</p>}
+        <ul className="space-y-3">
+          {perks.map((p) => {
+            const [icon, text] = Array.isArray(p) ? p : ['check', p];
+            return (
+              <li key={text} className="flex gap-3 text-[1.0625rem] leading-[1.45] text-[#ddd]">
+                <Icon name={icon} size={20} className={`mt-0.5 shrink-0 ${icon === 'check' ? 'text-[#2ecc71]' : 'text-pv-orange'}`} />
+                <span>{rich(text)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     )}
     {children}
     <CtaButton className="mt-2">{cta}</CtaButton>

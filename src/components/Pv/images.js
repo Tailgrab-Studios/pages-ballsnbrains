@@ -19,7 +19,8 @@ export const photo = (name, alt, w, h) => {
   const url = (size) => advFiles[`../../assets/adv12/${name}-${size}.webp`];
   return {
     src: url(960),
-    srcSet: [640, 960].map((size) => `${url(size)} ${size}w`).join(', '),
+    // O arquivo -960 de foto retrato tem a largura original (896): descritor com a largura real.
+    srcSet: [640, 960].map((size) => `${url(size)} ${Math.min(size, w)}w`).join(', '),
     w,
     h,
     alt,

@@ -1,5 +1,5 @@
-import Adv12V1 from './components/Adv12V1/Adv12V1';
+import Adv12V3 from './components/Adv12V3/Adv12V3';
 
 export default function App() {
-  return <Adv12V1 />;
+  return <Adv12V3 />;
 }
