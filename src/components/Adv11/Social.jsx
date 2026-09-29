@@ -85,26 +85,28 @@ const Comment = ({ c, reply = false }) => {
   );
 };
 
-const commentCount = comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
-
-export const Comments = () => (
-  <section id="comments" className="cv-auto mt-14">
-    <h3 className="flex items-center justify-between border-b border-bb-line pb-3 text-[0.9375rem] font-bold text-[#65676b]">
-      <span>Comments ({commentCount})</span>
-    </h3>
-    <div className="mt-5 space-y-6">
-      {comments.map((c) => (
-        <div key={c.name} className="space-y-4">
-          <Comment c={c} />
-          {c.replies && (
-            <div className="ml-[3.125rem] space-y-4">
-              {c.replies.map((r) => (
-                <Comment key={r.name} c={r} reply />
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  </section>
-);
+// `list`: comentários de outra página (default: os do ADV11).
+export const Comments = ({ list = comments }) => {
+  const commentCount = list.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
+  return (
+    <section id="comments" className="cv-auto mt-14">
+      <h3 className="flex items-center justify-between border-b border-bb-line pb-3 text-[0.9375rem] font-bold text-[#65676b]">
+        <span>Comments ({commentCount})</span>
+      </h3>
+      <div className="mt-5 space-y-6">
+        {list.map((c) => (
+          <div key={c.name} className="space-y-4">
+            <Comment c={c} />
+            {c.replies && (
+              <div className="ml-[3.125rem] space-y-4">
+                {c.replies.map((r) => (
+                  <Comment key={r.name} c={r} reply />
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
