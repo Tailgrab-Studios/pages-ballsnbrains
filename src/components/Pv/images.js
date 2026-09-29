@@ -1,0 +1,27 @@
+// Imagens responsivas (640/800/960/1280). PV-XX: artes do ADV11 (quadradas, 1280×1280).
+const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
+
+export const pv = (name, alt) => {
+  const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
+  return {
+    src: url(960),
+    srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '),
+    w: 1280,
+    h: 1280,
+    alt,
+  };
+};
+
+// Fotos das páginas antigas (src/assets/images) reduzidas pra 640/960 em src/assets/adv12.
+const advFiles = import.meta.glob('../../assets/adv12/*.webp', { eager: true, import: 'default' });
+
+export const photo = (name, alt, w, h) => {
+  const url = (size) => advFiles[`../../assets/adv12/${name}-${size}.webp`];
+  return {
+    src: url(960),
+    srcSet: [640, 960].map((size) => `${url(size)} ${size}w`).join(', '),
+    w,
+    h,
+    alt,
+  };
+};
