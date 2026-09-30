@@ -35,7 +35,7 @@ export const rich = (text) =>
 
 // Container: coluna útil de ~1120px como no original; blocos de texto corrido em ~1000px (2.5).
 export const Wrap = ({ children, className = '' }) => (
-  <div className={`mx-auto w-full max-w-[62rem] px-4 sm:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-[78rem] px-4 sm:px-6 ${className}`}>{children}</div>
 );
 
 export const Prose = ({ children, className = '' }) => (
