@@ -89,7 +89,7 @@ const NegRow = () => (
   <ul className="my-6 grid grid-cols-4 gap-x-2 gap-y-5 rounded-xl p-5 text-center font-sans sm:grid-cols-8" style={{ background: SAND }}>
     {negatives.map(([icon, text]) => (
       <li key={text} className="flex flex-col items-center gap-2" style={{ color: '#7d5d2c' }}>
-        <NegIcon name={icon} size={34} />
+        <NegIcon name={icon} size={44} />
         <span className="text-[10px] font-bold uppercase leading-tight tracking-wider text-gray-800">
           No
           <br />
