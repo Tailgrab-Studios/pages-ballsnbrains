@@ -92,7 +92,7 @@ export const Kicker = ({ children, className = '' }) => (
 );
 
 // ── Imagens ────────────────────────────────────────────────────────────────
-export const Img = ({ img, className = '', sizes = '(min-width: 900px) 520px, 92vw', eager = false }) => (
+export const Img = ({ img, className = '', sizes = '(min-width: 900px) 480px, 92vw', eager = false }) => (
   <img
     src={img.src}
     srcSet={img.srcSet}
@@ -142,7 +142,8 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
   const [side, rest] = splitForSide(items);
   return (
     <section className={title ? 'mt-10 desk:mt-12' : 'mt-6'}>
-      <div className="grid items-center gap-6 desk:grid-cols-2 desk:gap-12">
+      {/* imagem em 40% da largura, texto em 60% */}
+      <div className={`grid items-center gap-6 desk:gap-12 ${flip ? 'desk:grid-cols-[3fr_2fr]' : 'desk:grid-cols-[2fr_3fr]'}`}>
         <div className={flip ? 'desk:order-2' : ''}>
           <Img img={img} className="aspect-square w-full rounded-[0.625rem] object-cover" />
         </div>
