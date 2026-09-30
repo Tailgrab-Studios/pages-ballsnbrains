@@ -6,6 +6,7 @@ import footerLogo from '../../assets/adv11/footer-logo.svg';
 import pouch from '../../assets/adv11/pouch.webp';
 import { Icon, IconThumb } from '../Adv11/icons';
 import { withCurrentParams } from '../../utils/withCurrentParams';
+import { useInView } from '../Adv11/ui';
 import { pad, useCountdown } from './countdown';
 import { NegIcon } from './negIcons';
 
@@ -34,11 +35,11 @@ export const rich = (text) =>
 
 // Container: coluna útil de ~1120px como no original; blocos de texto corrido em ~1000px (2.5).
 export const Wrap = ({ children, className = '' }) => (
-  <div className={`mx-auto w-full max-w-[70rem] px-4 sm:px-10 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-[62rem] px-4 sm:px-8 ${className}`}>{children}</div>
 );
 
 export const Prose = ({ children, className = '' }) => (
-  <div className={`mx-auto max-w-[62.5rem] ${className}`}>{children}</div>
+  <div className={`mx-auto max-w-none ${className}`}>{children}</div>
 );
 
 export const P = ({ children, className = '' }) => (
@@ -68,7 +69,7 @@ export const SectionTitle = ({ children, mark, id, className = '' }) => {
   return (
     <h2
       id={id}
-      className={`mx-auto mt-14 mb-4 max-w-[62.5rem] text-center text-[1.75rem] leading-[1.28] capitalize text-balance desk:mt-16 desk:text-[2.8125rem] desk:leading-[1.3] ${className}`}
+      className={`mx-auto mt-11 mb-4 max-w-none text-center text-[1.75rem] leading-[1.28] capitalize text-balance desk:mt-14 desk:text-[2.8125rem] desk:leading-[1.3] ${className}`}
     >
       {before}
       {mark && (
@@ -132,7 +133,7 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
   );
   if (!img) {
     return (
-      <section className={`mx-auto max-w-[62.5rem] ${title ? 'mt-14 desk:mt-16' : 'mt-6'}`}>
+      <section className={`mx-auto max-w-none ${title ? 'mt-10 desk:mt-12' : 'mt-6'}`}>
         {heading}
         <Blocks items={items} />
       </section>
@@ -140,7 +141,7 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
   }
   const [side, rest] = splitForSide(items);
   return (
-    <section className={title ? 'mt-14 desk:mt-16' : 'mt-6'}>
+    <section className={title ? 'mt-10 desk:mt-12' : 'mt-6'}>
       <div className="grid items-center gap-6 desk:grid-cols-2 desk:gap-12">
         <div className={flip ? 'desk:order-2' : ''}>
           <Img img={img} className="aspect-square w-full rounded-[0.625rem] object-cover" />
@@ -200,10 +201,10 @@ export const ArticleHeader = ({ eyebrow, h1, stamp, dek, author, pull }) => (
         {eyebrow}
       </p>
     )}
-    <h1 className="mx-auto mb-4 max-w-[62.5rem] text-center text-[1.875rem] leading-[1.25] capitalize text-balance desk:text-[2.8125rem] desk:leading-[1.3]">
+    <h1 className="mx-auto mb-4 max-w-none text-center text-[1.875rem] leading-[1.25] capitalize text-balance desk:text-[2.8125rem] desk:leading-[1.3]">
       {h1}
     </h1>
-    <div className="mx-auto max-w-[62.5rem]">
+    <div className="mx-auto max-w-none">
       <p className="mb-4 text-[1rem] text-pv-muted desk:text-[1.125rem]">{stamp}</p>
       {dek.map((d) => (
         <P key={d}>{d}</P>
@@ -211,7 +212,8 @@ export const ArticleHeader = ({ eyebrow, h1, stamp, dek, author, pull }) => (
       <div className="mb-5 flex items-center gap-3">
         {/* TODO: avatar IA do autor (regra da casa) — por enquanto iniciais */}
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2a2a2a] text-[0.8125rem] font-bold text-pv-orange"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[0.875rem] font-black text-bb-dark ring-2 ring-bb-gold ring-offset-2 ring-offset-pv-bg"
+          style={{ background: 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)' }}
           aria-hidden
         >
           {author.initials}
@@ -230,12 +232,12 @@ export const ArticleHeader = ({ eyebrow, h1, stamp, dek, author, pull }) => (
 
 // 2.4 — painel claro que ocupa a largura da coluna.
 export const LightPanel = ({ children, className = '' }) => (
-  <figure className={`my-6 rounded-[0.625rem] bg-pv-panel p-5 text-[#1a1a1a] desk:p-8 ${className}`}>{children}</figure>
+  <figure className={`my-6 rounded-2xl bg-pv-panel p-4 sm:p-5 text-[#1a1a1a] desk:p-8 ${className}`}>{children}</figure>
 );
 
 // ── 2.6 Faixa rolante de garantia (borda a borda) ──────────────────────────
 export const Marquee = ({ text }) => (
-  <div className="my-11 overflow-hidden bg-pv-marquee py-3.5 text-black [margin-inline:calc(50%-50vw)]" aria-label={text}>
+  <div className="my-10 overflow-hidden bg-pv-marquee py-3.5 text-black [margin-inline:calc(50%-50vw)]" aria-label={text}>
     <div className="flex w-max animate-marquee" aria-hidden>
       {Array.from({ length: 12 }, (_, i) => (
         <span key={i} className="px-8 text-[0.9375rem] font-bold uppercase tracking-[0.2em] whitespace-nowrap">
@@ -247,12 +249,16 @@ export const Marquee = ({ text }) => (
 );
 
 // ── 2.8 Bloco de CTA: linha pequena + botão laranja largo + "DEAL ENDING IN" ───
+// Botão da V2 (.btn-cta dourado, borda animada, glow), largo como no Primal Viking.
 export const CtaButton = ({ children, className = '' }) => {
   const href = useCheckoutHref();
+  const [ref, anim] = useInView();
   return (
     <a
+      ref={ref}
+      data-anim={anim}
       href={href}
-      className={`inline-flex w-full max-w-[37.5rem] items-center justify-center gap-2.5 rounded-[5px] bg-pv-orange p-4 text-center text-[1.375rem] font-medium uppercase leading-[1.15] tracking-[0.02em] text-pv-btn transition-[filter,transform] duration-300 hover:brightness-110 active:translate-y-px desk:p-5 desk:text-[1.875rem] ${className}`}
+      className={`btn-cta inline-flex w-full max-w-[34rem] items-center justify-center gap-2.5 px-6 py-4 text-[1.125rem] font-bold leading-tight desk:py-[1.125rem] desk:text-[1.3125rem] ${className}`}
     >
       {children}
     </a>
@@ -269,7 +275,7 @@ export const DealTimer = () => {
 };
 
 export const CtaStack = ({ product, tag, label }) => (
-  <aside className="my-12 text-center">
+  <aside className="my-10 text-center">
     <p className="mb-3 text-[1.125rem] desk:text-[1.25rem]">
       {product} <span className="font-bold text-pv-hot">{tag}</span>
     </p>
@@ -328,7 +334,7 @@ export const ThumbsTable = ({ columns, rows }) => (
               key={c}
               scope="col"
               className={`px-1.5 py-3 text-[0.6875rem] font-bold uppercase leading-tight tracking-[0.06em] desk:px-3 desk:text-[0.875rem] ${
-                i === 0 ? 'rounded-t-lg bg-pv-orange text-white' : 'text-[#1a1a1a]'
+                i === 0 ? 'rounded-t-lg bg-pv-orange text-pv-btn' : 'text-[#1a1a1a]'
               }`}
             >
               {c}
@@ -380,7 +386,7 @@ export const Stars = ({ className = '' }) => (
 );
 
 export const ReviewCard = ({ title, text, name, place }) => (
-  <article className="rounded-[0.625rem] bg-pv-card p-6 desk:p-[2.1875rem]">
+  <article className="rounded-2xl bg-pv-card p-5 desk:p-7">
     <Stars className="text-[1.375rem]" />
     <h3 className="mt-2.5 mb-3 text-[1.25rem] uppercase leading-[1.3] desk:text-[1.5rem]">“{title}”</h3>
     <p className="mb-4 text-[1.0625rem] leading-[1.5] text-[#e2e2e2] desk:text-[1.125rem]">{text}</p>
@@ -408,7 +414,7 @@ export const LabeledImage = ({ img, label }) => (
 
 // ── Oferta ─────────────────────────────────────────────────────────────────
 export const OfferBox = ({ tag, title, sub, save, perksTitle, perks, cta, note, children }) => (
-  <section id="offer" className="mx-auto my-12 max-w-[50rem] rounded-[0.625rem] border border-[#262626] bg-black px-5 py-9 text-center desk:px-10 desk:py-11">
+  <section id="offer" className="mx-auto my-10 max-w-[46rem] rounded-2xl border border-bb-gold/30 bg-black px-5 py-8 text-center desk:px-10 desk:py-11">
     {tag && <p className="mb-4 text-[0.875rem] font-bold uppercase tracking-[0.18em] text-pv-orange desk:text-[0.9375rem]">{tag}</p>}
     <img src={pouch} alt="Balls N'Brains Mushroom Coffee For Men" width={546} height={681} loading="lazy" className="mx-auto mb-4 h-auto w-[10rem] desk:w-[11.25rem]" />
     <h2 className="mb-2 text-[1.5rem] leading-[1.25] text-balance desk:text-[1.875rem]">{title}</h2>
@@ -462,7 +468,7 @@ export const MobileBar = ({ label }) => {
         <span aria-hidden>·</span>
         <strong className="text-[1.125rem] text-white">{PRICE.now}</strong>
       </p>
-      <a href={href} className="rounded-[5px] bg-pv-orange px-5 py-3 text-[0.9375rem] font-bold uppercase tracking-[0.02em] whitespace-nowrap text-pv-btn">
+      <a href={href} data-anim="on" className="btn-cta btn-cta-sm whitespace-nowrap">
         {label}
       </a>
     </div>

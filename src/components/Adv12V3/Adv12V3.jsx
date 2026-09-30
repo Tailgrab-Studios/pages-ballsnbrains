@@ -62,7 +62,7 @@ const HeroInfographic = () => (
         <path
           d="M40 222 C60 208 72 96 96 84 S132 108 152 102 S186 70 206 72 S242 104 262 98 S300 60 322 64 S358 100 380 94 S416 66 438 70 S472 98 492 92 S528 76 546 80"
           fill="none"
-          stroke="#b0510e"
+          stroke="#c08a3c"
           strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -74,7 +74,7 @@ const HeroInfographic = () => (
           strokeWidth="3.5"
           strokeLinecap="round"
         />
-        <text x="214" y="50" className="fill-[#b0510e] text-[22px] font-bold">
+        <text x="214" y="50" className="fill-[#c08a3c] text-[22px] font-bold">
           {hero.spiked}
         </text>
         <text x="420" y="250" className="fill-[#111] text-[20px] font-bold">
