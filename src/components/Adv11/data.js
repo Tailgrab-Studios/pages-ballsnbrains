@@ -46,7 +46,7 @@ export const comparison = {
   rows: [
     ['Jitter-free', true, true, false],
     ['Reduces cortisol', true, false, false],
-    ['Increases T‑levels', true, false, false],
+    ['Increases T-levels', true, false, false],
     ['Improves libido', true, false, false],
     ['Improves muscle gain', true, false, false],
     ['Provides more energy', true, true, false],

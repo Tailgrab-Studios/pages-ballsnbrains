@@ -218,10 +218,10 @@ const Testimonials = () => (
           <StarsGold size={14} />
           <p className="mt-2 font-bold text-gray-900">{t.title}</p>
           <blockquote className="mt-2 text-[15px] leading-relaxed text-gray-700">{t.text}</blockquote>
-          <figcaption className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-            <strong className="text-gray-900">— {t.name}</strong>
-            <span className="text-green-700">· Verified Buyer</span>
-            {t.place && <span className="text-gray-500">· {t.place}</span>}
+          {/* assinatura como no doc: "— Nome, Verified Buyer · Cidade" */}
+          <figcaption className="mt-3 text-sm text-gray-500">
+            — <strong className="text-gray-900">{t.name}</strong>, <span className="text-green-700">Verified Buyer</span>
+            {t.place && ` · ${t.place}`}
           </figcaption>
         </figure>
       ))}
