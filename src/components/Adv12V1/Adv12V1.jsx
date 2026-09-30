@@ -50,7 +50,7 @@ const Reasons = () => {
 
 const Social = () => (
   <section id="reviews">
-    <p className="mt-14 text-center text-[1.125rem] desk:mt-16">
+    <p className="mt-11 text-center text-[1.125rem] desk:mt-14">
       <Stars className="text-[1.5rem]" /> <strong className="ml-1">{RATING}</strong>
     </p>
     <SectionTitle className="!mt-2">{social.title}</SectionTitle>
@@ -75,7 +75,7 @@ export default function Adv12V1() {
           <p className="text-[0.8125rem] text-[#6a6a6a]">{footer.legal}</p>
         </Footer>
       }
-      mobileBar={<MobileBar label="Try It Now" />}
+      mobileBar={<MobileBar label="TRY IT NOW ➤" />}
     >
       <article>
         <ArticleHeader {...header} />

@@ -254,17 +254,17 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Layout Primal Viking (ADV12 V1/V3) ─────────────────────────────────────
    Valores da spec do doc ADV12 (medidos em primalviking.com/pages/cortisol, 1366px):
-   fundo #111, texto branco, laranja #b0510e (botões/números), vermelho #ff0017 (urgência),
-   faixa rolante #71a2cc, card de depoimento rgba(230,220,204,.1), painel claro #f7efe9.
+   fundo #111, texto branco, vermelho #ff0017 (urgência), card de depoimento rgba(230,220,204,.1), painel claro #f7efe9.
    Fonte: PP Mori/Westmount são comerciais → Satoshi (mesma família de métricas da
    General Sans que o doc sugere como substituta). */
 @theme {
   --color-pv-bg: #111111;
   --color-pv-muted: #686868;
-  --color-pv-orange: #b0510e;
-  --color-pv-btn: #f7f7f7;
+  /* Acento dourado da marca (o mesmo da V2), no lugar do laranja #b0510e do Primal Viking. */
+  --color-pv-orange: #cf9947;
+  --color-pv-btn: #0a0908;
   --color-pv-hot: #ff0017;
-  --color-pv-marquee: #71a2cc;
+  --color-pv-marquee: #d3ae79;
   --color-pv-card: rgba(230, 220, 204, 0.1);
   --color-pv-panel: #f7efe9;
   --color-pv-brown: #2a1f1c;
@@ -288,8 +288,8 @@ body:has(.pv) {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(56rem 32rem at 10% 20%, rgba(176, 81, 14, 0.16), transparent 62%),
-    radial-gradient(51rem 30rem at 90% 74%, rgba(176, 81, 14, 0.12), transparent 62%);
+    radial-gradient(56rem 32rem at 10% 20%, rgba(207, 153, 71, 0.13), transparent 62%),
+    radial-gradient(51rem 30rem at 90% 74%, rgba(207, 153, 71, 0.1), transparent 62%);
 }
 /* Títulos do Primal Viking: sans pesada, sem a Mona Sans expandida do DS. */
 .pv h1, .pv h2, .pv h3, .pv h4 {
