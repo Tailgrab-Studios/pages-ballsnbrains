@@ -13,9 +13,11 @@ import avRaj from '../../assets/testimonials/person-2-comment.webp';
 import avJames from '../../assets/testimonials/person-12-comment.webp';
 
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
+// PV-01/03/04/07/10 vieram em 4:3 (new-assets): `wide` faz o quadro seguir a proporção, sem corte.
+const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 const pv = (name, alt) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
-  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt };
+  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, wide: PV_WIDE.has(name) };
 };
 // Fotos das páginas antigas reduzidas pra 640/960 (o -960 de foto retrato tem 896 de largura).
 const advFiles = import.meta.glob('../../assets/adv12/*.webp', { eager: true, import: 'default' });
