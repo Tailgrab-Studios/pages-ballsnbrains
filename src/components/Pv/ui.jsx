@@ -145,7 +145,8 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
       {/* imagem em 40% da largura, texto em 60% */}
       <div className={`grid items-center gap-6 desk:gap-12 ${flip ? 'desk:grid-cols-[3fr_2fr]' : 'desk:grid-cols-[2fr_3fr]'}`}>
         <div className={flip ? 'desk:order-2' : ''}>
-          <Img img={img} className="aspect-square w-full rounded-[0.625rem] object-cover" />
+          {/* imagens paisagem (PV novas, 4:3) aparecem inteiras; o resto segue no corte quadrado */}
+          <Img img={img} className={`${img.w > img.h ? 'aspect-[4/3]' : 'aspect-square'} w-full rounded-[0.625rem] object-cover`} />
         </div>
         <div className={flip ? 'desk:order-1' : ''}>
           {heading}
