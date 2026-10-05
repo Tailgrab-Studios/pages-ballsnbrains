@@ -3,9 +3,12 @@
 // Marcação só de formato: **negrito** e *itálico* (o doc usa *softer* pra itálico).
 
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
+// PV-01/03/04/07/10 vieram em 4:3 (new-assets); as demais seguem quadradas.
+const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 const pv = (name, alt) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
-  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt };
+  const height = PV_WIDE.has(name) ? 768 : 1024;
+  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, width: 1024, height };
 };
 
 export const header = {

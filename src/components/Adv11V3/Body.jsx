@@ -60,9 +60,9 @@ const Figure = ({ b }) => (
       alt={b.alt}
       loading="lazy"
       decoding="async"
-      width={1024}
-      height={1024}
-      className="aspect-square w-full rounded-2xl bg-[#f4f3f0] object-cover"
+      width={b.width}
+      height={b.height}
+      className="block h-auto w-full rounded-2xl bg-[#f4f3f0]"
     />
   </figure>
 );
