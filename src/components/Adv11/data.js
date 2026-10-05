@@ -9,7 +9,7 @@ import avTom from '../../assets/testimonials/person-5-comment.webp';
 import avRaj from '../../assets/testimonials/person-2-comment.webp';
 import avJames from '../../assets/testimonials/person-12-comment.webp';
 
-// PV-XX em 640/800/960/1280 (gerado a partir de assets/images/PV-XX.webp).
+// PV-XX em 640/800/960/1280 (gerado a partir de assets/new-assets/PV-XX.png, 4:3).
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
 const pv = (name) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
