@@ -469,8 +469,8 @@ const Section = ({ blocks, imgIndex, last }) => {
       return (
         <section className="cv-auto px-8 py-12">
           <H2 text={h2.text} />
-          <div className="mx-auto my-6 aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-gray-100">
-            <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 768px) 384px, calc(100vw - 4rem)" alt={img.alt} loading="lazy" decoding="async" width={384} height={384} className="h-full w-full object-cover" />
+          <div className="mx-auto my-6 w-full max-w-sm overflow-hidden rounded-2xl bg-gray-100">
+            <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 768px) 384px, calc(100vw - 4rem)" alt={img.alt} loading="lazy" decoding="async" width={img.width} height={img.height} className="block h-auto w-full" />
           </div>
           {below.map((b, i) => (
             <Block key={i} b={b} />
@@ -484,7 +484,7 @@ const Section = ({ blocks, imgIndex, last }) => {
       <section className="cv-auto px-8 py-12">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
           <div className={`flex justify-center ${left ? 'md:order-1' : 'md:order-2'}`}>
-            <div className="aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-gray-100">
+            <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-gray-100">
               <img
                 src={img.src}
                 srcSet={img.srcSet}
@@ -492,9 +492,9 @@ const Section = ({ blocks, imgIndex, last }) => {
                 alt={img.alt}
                 loading="lazy"
                 decoding="async"
-                width={384}
-                height={384}
-                className="h-full w-full object-cover"
+                width={img.width}
+                height={img.height}
+                className="block h-auto w-full"
               />
             </div>
           </div>
