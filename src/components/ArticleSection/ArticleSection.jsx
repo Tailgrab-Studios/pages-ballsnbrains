@@ -3,14 +3,13 @@ import image01 from '../../assets/images/PV-01.webp';
 import image02 from '../../assets/images/PV-02.webp';
 import image03 from '../../assets/images/PV-03.webp';
 import image04 from '../../assets/images/PV-04.webp';
-import image05 from '../../assets/images/PV-05.webp';
+import image05 from '../../assets/images/PV-05-02.webp';
 import image06 from '../../assets/images/PV-06.webp';
 import image07 from '../../assets/images/PV-07.webp';
 import image08 from '../../assets/images/PV-08.webp';
 import image09 from '../../assets/images/PV-09.webp';
 import image10 from '../../assets/images/PV-10.webp';
 import product from '../../assets/products/1kit-with-bg.webp';
-import doctor from '../../assets/testimonials/man1.webp';
 
 // ── Comparison table data ──────────────────────────────────────────────────
 const compRows = [
@@ -233,7 +232,7 @@ export default function ArticleSection() {
                 textTransform: 'uppercase',
               }}
             >
-              ADVERTORIAL
+              Balls N'Brains
             </span>
             <span
               style={{
@@ -284,43 +283,6 @@ export default function ArticleSection() {
               </p>
             </div>
 
-            {/* Doctor bio */}
-            <div className="flex items-start gap-4 mb-2">
-              <div
-                style={{
-                  width: 56,
-                  height: 56,
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  flexShrink: 0,
-                }}
-              >
-                <img
-                  src={doctor}
-                  alt="Dr. Ben Palmer"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div>
-                <p
-                  style={{
-                    fontWeight: 700,
-                    fontSize: 16,
-                    fontFamily: 'sans-serif',
-                  }}
-                >
-                  Dr. Ben Palmer, PhD, MS
-                </p>
-                <p className="text-gray-500 text-sm font-sans">
-                  Medicine & Urology, University of Oxford;
-                  <br />
-                  Biotechnology, Columbia University.
-                </p>
-                <p className="text-gray-400 text-xs font-sans mt-1">
-                  Last Updated: March 20, 2026
-                </p>
-              </div>
-            </div>
           </FadeIn>
         </section>
 
@@ -529,7 +491,7 @@ export default function ArticleSection() {
                   style={{
                     background: '#1a1a1a',
                     borderRadius: 12,
-                    padding: 20,
+                    padding: 24,
                     marginTop: 20,
                   }}
                 >
@@ -538,37 +500,12 @@ export default function ArticleSection() {
                     natural, has no side effects, and you'll likely notice
                     changes within the first few days."
                   </p>
-                  <div className="flex items-center gap-3 mt-3">
-                    <div
-                      style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: '50%',
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <img
-                        src={doctor}
-                        alt="Dr. Ben Palmer"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-sm font-sans">
-                        Dr. Ben Palmer
-                      </p>
-                      <p className="text-orange-400 text-xs font-sans tracking-wider">
-                        MEDICINE & UROLOGY, OXFORD
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 {/* CTA */}
 
                 <a
-                  href="https://lp.vitavaulthealth.com/preclick"
+                  href="https://lp.ballsnbrains.com/preclick"
                   style={{
                     width: '100%',
                     marginTop: 24,
@@ -651,6 +588,17 @@ export default function ArticleSection() {
           <div className="flex items-center justify-center gap-2 mb-4">
             <span
               style={{
+                fontFamily: 'monospace',
+                fontWeight: 900,
+                fontSize: 18,
+                letterSpacing: 4,
+                textTransform: 'uppercase',
+              }}
+            >
+              Balls N'Brains
+            </span>
+            <span
+              style={{
                 width: 10,
                 height: 10,
                 borderRadius: '50%',
@@ -662,7 +610,7 @@ export default function ArticleSection() {
           <p className="text-gray-500 text-sm font-sans mb-1">
             Terms of Service | Privacy Policy
           </p>
-          <p className="text-gray-600 text-sm font-sans mb-6">© 2026</p>
+          <p className="text-gray-600 text-sm font-sans mb-6">BNB Health Inc. 2026</p>
           <p className="text-gray-600 text-xs font-sans max-w-xl mx-auto leading-relaxed">
             *Statements have not been evaluated by the Food and Drug
             Administration. These products are not intended to diagnose, treat,
