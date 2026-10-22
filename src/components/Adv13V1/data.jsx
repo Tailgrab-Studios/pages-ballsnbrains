@@ -25,14 +25,17 @@ export const images = {
   pouch: img('pouch', [160, 400], 400, 400, 'Balls N’Brains'),
 };
 
-// Mosaico: 28 fotos de lifestyle do pouch (6 cenas repetidas).
-const mosImgs = [1, 2, 3, 4, 5, 6].map((n) => img(`mos${n}`, [240, 480], 1045, 1400, 'Balls N’Brains lifestyle'));
-export const mosaic = Array.from({ length: 28 }, (_, i) => mosImgs[i % 6]);
+// Fotos de lifestyle do pouch: mos1–mos6 vieram do pacote; mos7–mos13 são recortes 3:4 das fotos
+// reais do PDF de correções.
+const mos = (n) => img(`mos${n}`, [240, 480], 1045, 1400, 'Balls N’Brains lifestyle');
+// Mosaico: 10 fotos, nenhuma repetida (eram 28 com 6 cenas se repetindo) e nenhuma igual às da
+// linha do tempo (mos1/mos4/mos5).
+export const mosaic = [8, 2, 10, 3, 12, 6, 9, 11, 7, 13].map(mos);
 
 export const topbar = { line1: 'End Of Fall Sale 🍂', line2: 'Save up to 44% today only' };
 
 export const hero = {
-  stars: 'Join 61,028+ Men',
+  stars: 'Join 2,847+ Men',
   h1: (
     <>
       “Three Months In, My <mark>Morning Drive Is Back</mark> To Where It Was In My Early Thirties”
@@ -49,7 +52,7 @@ export const hero = {
 };
 
 export const press = [
-  ['61,028', 'Verified reviews, 4.9 average'],
+  ['2,847', 'Verified reviews, 4.9 average'],
   ['365 DAYS', 'To decide — every dollar back'],
   ['12 IN 1', 'Clinical-dose ingredients in one scoop'],
   ['ZERO', 'Turkey tail, shiitake or king trumpet'],
@@ -145,7 +148,7 @@ export const timeline = {
         initials: 'DR',
         name: 'Daniel R. (Austin, TX)',
         text: 'The 3pm crash is just gone. I swapped my morning cup about six weeks ago and the first thing I noticed was I stopped hitting a wall after lunch.',
-        img: mosImgs[0],
+        img: mos(1),
       },
     },
     {
@@ -159,7 +162,7 @@ export const timeline = {
         initials: 'EM',
         name: 'Eric M. (Denver, CO)',
         text: 'This one is just my coffee so I never skip it. I’m down a notch on the belt and the gym sessions feel the way they used to.',
-        img: mosImgs[3],
+        img: mos(4),
       },
     },
     {
@@ -173,7 +176,7 @@ export const timeline = {
         initials: 'MT',
         name: 'Marcus T. (Verified Buyer)',
         text: 'Three months in and the morning drive is back to where it was in my early thirties. The clinic can wait.',
-        img: mosImgs[4],
+        img: mos(5),
       },
     },
   ],
@@ -187,7 +190,7 @@ export const quoteTitle = {
       Just Gone”
     </>
   ),
-  caps: '61,028+ men have transformed their mornings with Balls N’Brains',
+  caps: '2,847+ men have transformed their mornings with Balls N’Brains',
 };
 
 export const why = {
@@ -248,7 +251,7 @@ export const table = {
 
 export const offer = {
   last: ['Last Chance', 'Secret Sale'],
-  banner: { reviews: '61,028', rating: '4.9★', small: '365-day risk-free trial' },
+  banner: { reviews: '2,847', rating: '4.9★', small: '365-day risk-free trial' },
   badges: ['1 Scoop A Day', 'Tastes Like Coffee', 'Made In The USA'],
   review: {
     initials: 'MT',
