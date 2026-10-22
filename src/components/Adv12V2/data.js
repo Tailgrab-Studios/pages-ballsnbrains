@@ -2,7 +2,8 @@
 // Fonte: ref/ADV12/ADV12 l V2 l copy NOVA x layout BNB l 23.09.26.docx
 // Sem faixa rolante, sem blocos alternados do Primal Viking, sem infográfico em painel claro;
 // COM a tabela 👍👎 do ADV8 no ponto marcado. Marcação: **negrito**.
-// Imagens: só as que não mostram a marca do concorrente (a copy nunca diz o nome dele).
+// Imagens: só as que não mostram a marca do concorrente (a copy nunca diz o nome dele) — exceto o
+// print real da página do NAD, pedido no PDF de correções. Fotos reais no lugar das de IA.
 import avGary from '../../assets/testimonials/person-14-comment.webp';
 import avNick from '../../assets/testimonials/person-3-comment.webp';
 import avSteve from '../../assets/testimonials/person-17-comment.webp';
@@ -14,16 +15,12 @@ import avJames from '../../assets/testimonials/person-12-comment.webp';
 
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
 // PV-01/03/04/07/10 vieram em 4:3 (new-assets): `wide` faz o quadro seguir a proporção, sem corte.
+// As fotos reais do PDF de correções (real-*, cortisol-exam, nad-ryze — sem o prefixo PV-) também são 4:3.
 const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 const pv = (name, alt) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
-  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, wide: PV_WIDE.has(name) };
-};
-// Fotos das páginas antigas reduzidas pra 640/960 (o -960 de foto retrato tem 896 de largura).
-const advFiles = import.meta.glob('../../assets/adv12/*.webp', { eager: true, import: 'default' });
-const photo = (name, alt, w = 960) => {
-  const url = (size) => advFiles[`../../assets/adv12/${name}-${size}.webp`];
-  return { src: url(960), srcSet: [640, 960].map((size) => `${url(size)} ${Math.min(size, w)}w`).join(', '), alt };
+  const wide = PV_WIDE.has(name) || !name.startsWith('PV-');
+  return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, wide };
 };
 
 export const header = {
@@ -36,30 +33,30 @@ export const header = {
 };
 
 // Corpo, na ordem do doc. 'img' logo depois de um h2 = seção com imagem (grid do controle).
-// Tipos: p, h2, kicker, h3, img, cta, negatives, thumbs, compare, weeks, testimonials, label,
-// offer, faq, rating, ps.
+// Tipos: p, h2, kicker, h3, img, cta, negatives, thumbs, compare, weeks, testimonials, offer,
+// faq, rating, ps.
 export const body = [
   { t: 'h2', text: 'The Cortisol Problem Nobody Puts On The Label (And It Starts Before 8 A.M.)' },
-  { t: 'img', ...photo('adv-img-02', 'Doctor showing a man his hormone results') },
+  { t: 'img', ...pv('cortisol-exam', 'Lab report with a cortisol blood test result') },
   { t: 'kicker', text: 'THE HIDDEN ROOT CAUSE OF **THE SOFT CHEST, THE BELT NOTCH AND LOW T**' },
   { t: 'p', text: "Cortisol isn't a disease. It's a signal. It tells the body that threat is constant and energy is scarce, so the body holds fat, holds water, and shuts down anything it considers optional. Testosterone is the first thing it considers optional." },
   { t: 'p', text: 'And there is one thing almost every man over 35 does, every single morning, before he has eaten anything, that pushes that signal up and keeps it there: he drinks a large, high-caffeine coffee on an empty stomach.' },
   { t: 'p', text: "A Starbucks Pike Place runs about **310mg of caffeine**. A regular home cup, about **200mg**. That's not energy. That's a stress signal delivered on an empty tank, seven days a week, for years." },
 
   { t: 'h2', text: "They Sell You The Thing That's Doing It" },
-  { t: 'img', ...photo('adv-img-03', 'A cup of coffee steaming next to an open wallet', 896) },
+  { t: 'img', ...pv('real-mug', 'A black mug of coffee on a dark table') },
   { t: 'p', text: '**$5 a cup. Twice a day. Every day.** Nobody in that transaction has any reason to tell you what it does to your hormones after 35.' },
   { t: 'p', text: "You're told the weight after 35 and the flat drive are age. Age is real. But age is not what puts fat on a man's chest in eighteen months while nothing else in his life changed." },
   { t: 'p', text: 'The true root cause is a cortisol baseline that never comes down. And unlike age, that one can be fixed.' },
 
   { t: 'h2', text: 'Exercise And Diet Will Fail You Until You Fix The Morning' },
-  { t: 'img', ...photo('adv-img-08', 'Man over 40 running on a trail at sunrise', 896) },
+  { t: 'img', ...pv('real-runner', 'Man running on a wooded trail') },
   { t: 'p', text: 'This is the part that makes men quit.' },
   { t: 'p', text: 'The 5 a.m. fasted session. The pre-workout on top of the coffee. The cut. All of it stacks **stimulant on top of stimulant on top of an already elevated cortisol baseline.** The body reads the whole program as more threat, and holds on tighter.' },
   { t: 'p', text: 'Your body is in permanent threat mode, where fat and water sit on the waist and the chest. Until the morning spike is gone, the training is working against the hormone that would make the training pay.' },
 
   { t: 'h2', text: "The Ritual Is Already In Your Hands. The Only Question Is What's In It." },
-  { t: 'img', ...photo('adv-img-10-1', 'Hands around a morning cup of coffee on a wooden table', 896) },
+  { t: 'img', ...pv('real-frother', "Frothing a morning cup of Balls N'Brains at the table") },
   { t: 'kicker', text: "THEIR SECRET WASN'T A PILL. IT WAS **THE CUP THEY WERE ALREADY DRINKING.**" },
   { t: 'p', text: "Here's what makes this different from every supplement a man over 35 has already tried and quit." },
   { t: 'p', text: 'A cabinet full of bottles fails for one reason that has nothing to do with the ingredients: by Wednesday, nobody takes them. Ashwagandha on Monday, nothing on Thursday, a guilty look at the shelf on Sunday.' },
@@ -87,7 +84,7 @@ export const body = [
   { t: 'cta' },
 
   { t: 'h2', text: 'The Mushroom Coffee Trap (Three Of Them Make This Worse)' },
-  { t: 'img', ...pv('PV-08', "Balls N'Brains bag with high-quality seals") },
+  { t: 'img', ...pv('real-pouch-hand', "Hand holding a bag of Balls N'Brains Mushroom Coffee") },
   { t: 'p', text: "Here's the part that should make you check your own kitchen." },
   { t: 'p', text: 'A lot of men over 35 already switched to mushroom coffee to fix exactly this. Lower caffeine, "calm energy," adaptogens. The instinct was right.' },
   { t: 'p', text: 'The bag was wrong.' },
@@ -98,7 +95,7 @@ export const body = [
   { t: 'cta' },
 
   { t: 'h2', text: 'The Investigation Nobody In The Category Talks About' },
-  { t: 'img', ...photo('adv-img-01', 'Man examining documents with a magnifying glass', 896) },
+  { t: 'img', ...pv('nad-ryze', "National Advertising Division case summary on BBB National Programs' website") },
   { t: 'p', text: 'In **September 2025** the National Advertising Division opened an investigation into the biggest mushroom coffee brand in the country. The brand voluntarily withdrew its health claims.' },
   { t: 'p', text: "That's not a rumor and it's not a competitor's talking point. It's a public record." },
   { t: 'p', text: 'Search the same brand\'s name plus the word "subscription" on Reddit and you\'ll find the second half of the story: men charged without clear authorization, and told there was nothing the company could do to stop that month\'s shipment.' },
@@ -136,10 +133,9 @@ export const body = [
   { t: 'p', text: "This isn't a spike. It's a new baseline.", strong: true },
   { t: 'cta' },
 
-  { t: 'h2', text: '61,028 Men Have Already Swapped The Cup' },
+  { t: 'h2', text: '2,847 Men Have Already Swapped The Cup' },
   { t: 'kicker', text: 'FROM STRESSED DADS AND 5 A.M. LIFTERS TO MEN WHO WERE **ONE WEEK AWAY FROM BOOKING A CLINIC**' },
   { t: 'testimonials' },
-  { t: 'label' },
   { t: 'offer' },
   { t: 'faq' },
 
@@ -201,11 +197,6 @@ export const testimonials = [
 export const caseStudy =
   '**Case study — one reader\'s bloodwork.** Total testosterone at 512 the year before. After a year of doing everything "right" and switching to a popular mushroom coffee: **421**. His doctor called it normal range. Ninety days after swapping the cup: **588.** The only thing he changed was the coffee.';
 
-export const label = {
-  text: 'ONE SCOOP. ONE COFFEE.',
-  img: photo('adv-img-06', "Man drinking Balls N'Brains coffee at his desk next to the bag"),
-};
-
 export const offer = {
   name: "BALLS N'BRAINS™ Mushroom Coffee For Men",
   tagline: 'Your entire testosterone stack. One scoop. One coffee.',
@@ -255,35 +246,36 @@ export const faq = {
 };
 
 // Comentários do doc; tempos como no HTML do pacote.
+// Tom de homem mais velho escrevendo (PDF de correções).
 export const comments = [
   {
     name: 'Gary H.',
     avatar: avGary,
-    text: 'Anyone else here switch to mushroom coffee to fix this and end up worse? Second bag and this article is describing me exactly.',
+    text: 'Anybody else switch over to the mushroom coffee to fix this and end up WORSE?? On my second bag and this article is describing me exactly. 64 years old.',
     time: '1d',
     replies: [
-      { name: 'Nick R.', avatar: avNick, text: "Month 3. The energy isn't wired, it's just on. Wife noticed the gym thing before I said anything.", time: '1d' },
-      { name: 'Steve M.', avatar: avSteve, text: 'Was on TRT a year, hated the clinic visits. Not saying this replaces it, but the cortisol side is way better and I actually sleep now.', time: '5h' },
+      { name: 'Nick R.', avatar: avNick, text: "Gary I'm on month 3 now. The energy is not the wired kind, it is just there. My wife noticed I was back at the gym before I said anything to her.", time: '1d' },
+      { name: 'Steve M.', avatar: avSteve, text: 'Was on TRT for a year and hated all the clinic visits. Not saying this replaces it but the cortisol side is way better and I actually SLEEP through the night now.', time: '5h' },
     ],
   },
   {
     name: 'Dave L.',
     avatar: avDave,
-    text: 'The 310mg number got me. I was doing a venti before breakfast every day for like six years.',
+    text: 'That 310mg number got me... I have been getting a large Starbucks before breakfast every morning for 6 years now.',
     time: '1d',
-    replies: [{ name: 'Mike C.', avatar: avMike, text: 'Same. Three days of headache coming down and then it was just better.', time: '1d' }],
+    replies: [{ name: 'Mike C.', avatar: avMike, text: 'Same here Dave. Had a headache for about 3 days coming off the regular stuff and then it was just better. Wish I did it sooner.', time: '1d' }],
   },
-  { name: 'Tom P.', avatar: avTom, text: "365 days is the whole reason I'm ordering. No way to lose on that.", time: '2d' },
+  { name: 'Tom P.', avatar: avTom, text: "The 365 days is the whole reason I am ordering. At my age you learn to read the fine print... no way to lose on this one.", time: '2d' },
   {
     name: 'Raj H.',
     avatar: avRaj,
-    text: '42. Same "normal range" story as the guy in the article. 10 weeks in and the drive is back. Didn\'t think I\'d type that in a comment section.',
+    text: 'I am 61. Got the same "normal range" story from my Dr. as the fella in the article. 10 weeks in and the drive is back. Never thought I would type that in a comment section!',
     time: '2d',
   },
   {
     name: 'James F.',
     avatar: avJames,
-    text: 'Cancelled the other one after reading about the NAD thing. Took three emails and a phone call. This one has the cancel button right in the account.',
+    text: 'Cancelled the other brand after I read about the NAD business. Took me 3 emails and a phone call!! This one has the cancel button right there in your account. Good enough for me.',
     time: '5h',
   },
 ];

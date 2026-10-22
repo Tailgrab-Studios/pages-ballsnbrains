@@ -4,18 +4,21 @@
 // marcado. Mesmo visual do ADV11 V2 (Georgia, container 900px, seções com imagem, faixa de oferta bege,
 // rodapé preto, com as cores e os botões dourados da V1).
 import { useId, useState } from 'react';
+import footerLogo from '../../assets/adv11/footer-logo.svg';
+import logoDark from '../../assets/adv11/logo-font-dark.svg';
 import product from '../../assets/products/1kit-with-bg.webp';
+import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
 import { comparison } from '../Adv11/data';
 import { Icon, IconThumb } from '../Adv11/icons';
 import { Icon3D } from '../Adv11/icons3d';
 import { Comments } from '../Adv11/Social';
 import { CtaButton } from '../Adv11/ui';
 import { NegIcon } from '../Pv/negIcons';
-import { body, caseStudy, comments, CTA_LABEL, faq, header, label, negatives, offer, testimonials } from './data';
+import { body, caseStudy, comments, CTA_LABEL, faq, header, negatives, offer, testimonials } from './data';
 
 const GOLD = '#cf9947';
 const SAND = '#f8f1e4';
-const GOLD_GRADIENT = 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)';
+const GOLD_LINE = 'linear-gradient(90deg, #D09439 0%, #FED9A5 50%, #D09439 100%)';
 const sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 const rich = (text) =>
@@ -110,29 +113,6 @@ const Weeks = ({ items }) => (
       </li>
     ))}
   </ol>
-);
-
-// Label "ONE SCOOP. ONE COFFEE." sobre a imagem.
-const LabeledImage = () => (
-  <figure className="relative my-6 overflow-hidden rounded-2xl">
-    <img
-      src={label.img.src}
-      srcSet={label.img.srcSet}
-      sizes="(min-width: 900px) 836px, calc(100vw - 4rem)"
-      alt={label.img.alt}
-      loading="lazy"
-      decoding="async"
-      width={836}
-      height={470}
-      className="aspect-[16/9] w-full object-cover"
-    />
-    <figcaption
-      className="absolute inset-x-4 bottom-4 rounded-lg px-4 py-3 text-center font-sans text-base font-black tracking-[0.12em] text-bb-dark sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:px-8"
-      style={{ background: GOLD_GRADIENT }}
-    >
-      {label.text}
-    </figcaption>
-  </figure>
 );
 
 // Tabela da copy validada — mesmo componente visual do controle (cabeçalho preto, BNB em laranja).
@@ -237,7 +217,7 @@ const RatingStrip = () => (
     <span className="flex items-center gap-1.5">
       <StarsGold size={14} /> <strong>4.9</strong>
     </span>
-    <span className="font-semibold">61,028 Reviews</span>
+    <span className="font-semibold">2,847 Reviews</span>
     <span className="flex items-center gap-1.5">
       <Icon name="gift" size={15} style={{ color: GOLD }} /> 44% Off For Life
     </span>
@@ -358,7 +338,7 @@ const OfferBand = () => (
 );
 
 // ── Seções ─────────────────────────────────────────────────────────────────
-const WIDE = new Set(['cta', 'thumbs', 'compare', 'negatives', 'weeks', 'testimonials', 'label', 'rating', 'ps']);
+const WIDE = new Set(['cta', 'thumbs', 'compare', 'negatives', 'weeks', 'testimonials', 'rating', 'ps']);
 
 const Block = ({ b }) => {
   switch (b.t) {
@@ -382,8 +362,6 @@ const Block = ({ b }) => {
       return <NegRow />;
     case 'weeks':
       return <Weeks items={b.items} />;
-    case 'label':
-      return <LabeledImage />;
     case 'testimonials':
       return <Testimonials />;
     case 'rating':
@@ -503,15 +481,19 @@ export default function Adv12V2() {
 
   return (
     <div style={{ fontFamily: "'Georgia', serif", background: '#fff', color: '#111' }}>
+      {/* filete dourado da marca, de ponta a ponta */}
+      <div aria-hidden style={{ height: 4, background: GOLD_LINE }} />
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
-        {/* ── HEADER (igual ao controle) ── */}
-        <header className="flex items-center justify-center border-b border-gray-200 px-8 pt-6 pb-2">
-          <div className="flex items-center gap-2">
-            <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: 22, letterSpacing: 4, textTransform: 'uppercase' }}>
-              Balls N'Brains
-            </span>
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: GOLD, display: 'inline-block' }} />
-          </div>
+        {/* ── HEADER: logo da marca (gold + grafite) no lugar do texto em monospace ── */}
+        <header className="border-b border-gray-200 px-8 pt-6 pb-5">
+          <img
+            src={logoDark}
+            alt="Balls N'Brains"
+            width={1015}
+            height={346}
+            fetchPriority="high"
+            className="mx-auto block h-11 w-auto md:h-14"
+          />
         </header>
 
         {/* ── HERO: H1, data, dek, autor + editoria, pull quote (só o que o doc traz) ── */}
@@ -522,13 +504,13 @@ export default function Adv12V2() {
           <p className="mt-3 font-sans text-sm text-gray-400">{header.date}</p>
           <p className="mt-4 font-sans text-base leading-relaxed text-gray-700 md:text-lg">{header.dek}</p>
           <div className="mt-6 flex items-center gap-4">
-            <span
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-sans text-lg font-black text-bb-dark ring-2 ring-bb-gold ring-offset-2"
-              style={{ background: GOLD_GRADIENT }}
-              aria-hidden
-            >
-              MS
-            </span>
+            <img
+              src={authorPhoto}
+              alt="Mark Sullivan"
+              width={56}
+              height={56}
+              className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-bb-gold ring-offset-2"
+            />
             <div className="font-sans">
               <p className="text-base font-bold text-gray-900">{header.byline}</p>
               <p className="text-xs text-gray-400">{header.beat}</p>
@@ -565,12 +547,7 @@ export default function Adv12V2() {
       {/* ── FOOTER (igual ao controle, com o texto do doc) ── */}
       <footer style={{ background: '#111', color: '#fff', width: '100%', padding: '48px 0', textAlign: 'center' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 32px' }}>
-          <div className="mb-2 flex items-center justify-center gap-2">
-            <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: 18, letterSpacing: 4, textTransform: 'uppercase' }}>
-              Balls N'Brains
-            </span>
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: GOLD, display: 'inline-block' }} />
-          </div>
+          <img src={footerLogo} alt="Balls N'Brains" width={254} height={57} loading="lazy" className="mx-auto mb-3 h-10 w-auto" />
           <p className="mb-4 font-sans text-sm text-gray-400">Your Entire Testosterone Stack. One Scoop. One Coffee.</p>
           <p className="mb-6 font-sans text-sm text-gray-500">
             <a href="#" className="hover:text-white">Terms of Service</a> |{' '}
