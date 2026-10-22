@@ -12,7 +12,7 @@ import avTom from '../../assets/testimonials/person-5-comment.webp';
 import avRaj from '../../assets/testimonials/person-2-comment.webp';
 import avJames from '../../assets/testimonials/person-12-comment.webp';
 import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
-import { pv } from '../Pv/images';
+import { print, pv } from '../Pv/images';
 
 export const topbar = { line1: '44% Off For Life', line2: 'Ends Today' };
 
@@ -129,7 +129,7 @@ export const body = [
     t: 'mech',
     num: 4,
     title: 'Lower Cortisol Drops Aromatase. Aromatase Is What Takes The Chest.',
-    img: pv('cortisol-exam', 'Lab report with a cortisol blood test result'),
+    print: print('cortisol-exam', 'Lab report with a cortisol blood test result', [720, 366]),
     items: [
       'This is the chain that explains the mirror:',
       '**Cortisol falls → the body stops holding abdominal fat → abdominal fat is where aromatase lives → aromatase is the enzyme that converts testosterone into estradiol → less aromatase means testosterone stays testosterone.**',
@@ -154,7 +154,7 @@ export const body = [
   {
     t: 'authority',
     title: 'The Investigation Nobody In The Category Talks About',
-    img: pv('nad-ryze', "National Advertising Division case summary on BBB National Programs' website"),
+    print: print('nad-ryze', "National Advertising Division case summary on BBB National Programs' website", [1000, 640], [390, 868]),
     items: [
       'In **September 2025** the National Advertising Division opened an investigation into the biggest mushroom coffee brand in the country. The brand voluntarily withdrew its health claims.',
       "That's not a rumor and it's not a competitor's talking point. It's a public record.",

@@ -1,6 +1,6 @@
 // Imagens responsivas (640/800/960/1280). PV-XX: artes do ADV11 — PV-01/03/04/07/10 vieram
 // em 4:3 (1280×960, new-assets); as demais seguem quadradas (1280×1280). As fotos reais do PDF
-// de correções (real-*, aromatase-meter, cortisol-exam, nad-ryze — sem o prefixo PV-) também são 4:3.
+// de correções (real-*, aromatase-meter — sem o prefixo PV-) também são 4:3.
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
 const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 
@@ -29,3 +29,18 @@ export const photo = (name, alt, w, h) => {
     alt,
   };
 };
+
+// Prints (exame, página do NAD): webp na largura em que aparecem (1x) e em 2x, sem moldura nem corte,
+// pra dar pra ler. `mobile` = captura da versão mobile da página (texto legível no celular), em 1x–3x.
+const printFiles = import.meta.glob('../../assets/prints/*.webp', { eager: true, import: 'default' });
+const printSet = (name, w, scales) =>
+  scales.map((x) => `${printFiles[`../../assets/prints/${name}-${w * x}.webp`]} ${w * x}w`).join(', ');
+
+export const print = (name, alt, [w, h], mobile) => ({
+  src: printFiles[`../../assets/prints/${name}-${w}.webp`],
+  srcSet: printSet(name, w, [1, 2]),
+  w,
+  h,
+  alt,
+  mobile: mobile && { srcSet: printSet(`${name}-m`, mobile[0], [1, 2, 3]), w: mobile[0], h: mobile[1] },
+});

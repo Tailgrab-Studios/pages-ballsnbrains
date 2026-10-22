@@ -106,6 +106,29 @@ export const Img = ({ img, className = '', sizes = '(min-width: 900px) 480px, 92
   />
 );
 
+// Print (exame, página do NAD): inteiro, sem corte nem moldura, na largura em que dá pra ler (até 46rem).
+// O do NAD troca, no celular, pela captura da versão mobile da página.
+export const Print = ({ img }) => {
+  const width = Math.min(img.w, 736);
+  return (
+    <picture className="block">
+      {img.mobile && <source media="(max-width: 767px)" srcSet={img.mobile.srcSet} sizes="92vw" width={img.mobile.w} height={img.mobile.h} />}
+      <img
+        src={img.src}
+        srcSet={img.srcSet}
+        sizes={`(min-width: 800px) ${width}px, 92vw`}
+        alt={img.alt}
+        width={img.w}
+        height={img.h}
+        loading="lazy"
+        decoding="async"
+        className="mx-auto my-6 block h-auto w-full rounded-[0.625rem]"
+        style={{ maxWidth: width }}
+      />
+    </picture>
+  );
+};
+
 // 2.5/2.7 — bloco alternado: texto de um lado, imagem quadrada do outro (inverte a cada bloco).
 // Ao lado da imagem só o texto que cabe na altura dela (~700 caracteres); o resto segue em
 // largura total embaixo. No mobile a imagem vai pra cima do texto (2.16).
@@ -124,7 +147,8 @@ const splitForSide = (items) => {
   return [items.slice(0, cut), items.slice(cut)];
 };
 
-export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
+// `print`: em vez da imagem ao lado, um print em largura total entre o título e o texto (pra ser lido).
+export const AltBlock = ({ num, title, id, items, img, print, flip = false }) => {
   const heading = title && (
     <h2 id={id} className="mb-4 text-[1.5rem] leading-[1.25] capitalize text-balance desk:text-[1.875rem]">
       {num && <span className="text-pv-orange">{num}. </span>}
@@ -135,6 +159,7 @@ export const AltBlock = ({ num, title, id, items, img, flip = false }) => {
     return (
       <section className={`mx-auto max-w-none ${title ? 'mt-10 desk:mt-12' : 'mt-6'}`}>
         {heading}
+        {print && <Print img={print} />}
         <Blocks items={items} />
       </section>
     );

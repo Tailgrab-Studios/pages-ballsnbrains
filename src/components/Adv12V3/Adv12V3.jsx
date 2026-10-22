@@ -11,7 +11,6 @@ import {
   CtaButton,
   CtaStack,
   Footer,
-  Img,
   Kicker,
   LightPanel,
   Marquee,
@@ -21,6 +20,7 @@ import {
   P,
   Page,
   Photo,
+  Print,
   Prose,
   RATING,
   ReviewCard,
@@ -112,16 +112,12 @@ const Section = ({ b, flip }) => (
   </section>
 );
 
-// 2.10 — autoridade: H2 + print real da página do NAD (inteiro e em cor, pra ser lido como print)
-// + parágrafos curtos.
+// 2.10 — autoridade: H2 + print real da página do NAD (inteiro e nítido; no celular, a captura da
+// versão mobile da página) + parágrafos curtos.
 const Authority = ({ b }) => (
   <section>
     <SectionTitle id={slug(b.title)}>{b.title}</SectionTitle>
-    <Img
-      img={b.img}
-      sizes="(min-width: 800px) 736px, 92vw"
-      className="mx-auto my-6 block h-auto w-full max-w-[46rem] rounded-[0.625rem] border border-[#2a2a2a]"
-    />
+    <Print img={b.print} />
     <Prose>
       <Blocks items={b.items} />
     </Prose>
@@ -292,7 +288,7 @@ const Body = () => {
           </SectionTitle>
         );
       case 'mech':
-        return <AltBlock key={i} num={b.num} id={`mechanism-${b.num}`} title={b.title} items={b.items} img={b.img} flip={nextFlip()} />;
+        return <AltBlock key={i} num={b.num} id={`mechanism-${b.num}`} title={b.title} items={b.items} img={b.img} print={b.print} flip={nextFlip()} />;
       case 'cta':
         return <CtaStack key={i} product={cta.product} tag={cta.tag} label={ctaLabel} />;
       case 'negatives':
