@@ -3,11 +3,12 @@
 // Marcação só de formato: **negrito** e *itálico* (o doc usa *softer* pra itálico).
 
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
-// PV-01/03/04/07/10 vieram em 4:3 (new-assets); as demais seguem quadradas.
+// PV-01/03/04/07/10 vieram em 4:3 (new-assets); as demais PV seguem quadradas.
+// As fotos reais do PDF de correções (real-*, sem o prefixo PV-) também são 4:3.
 const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 const pv = (name, alt) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
-  const height = PV_WIDE.has(name) ? 768 : 1024;
+  const height = PV_WIDE.has(name) || !name.startsWith('PV-') ? 768 : 1024;
   return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, width: 1024, height };
 };
 
@@ -29,7 +30,7 @@ export const body = [
   { t: 'p', text: "I thought the same thing. So in January I went the budget route — the popular route — and spent five months and three bags finding out. Here's what I learned, in the order I learned it, so you can skip the part where you feel worse and don't know why." },
 
   { t: 'h2', text: 'The caffeine problem nobody admits' },
-  { t: 'img', ...pv('PV-01', 'Ryze 48mg of caffeine versus Balls N\'Brains 100mg') },
+  { t: 'img', ...pv('aromatase-meter', "Aromatase meter: Balls N'Brains reads low, Ryze reads high") },
   { t: 'p', text: "The first thing you notice with the popular mushroom coffee is that you're still tired." },
   { t: 'p', text: 'Ryze has about 48mg of caffeine per serving. Half a regular cup. The marketing calls it "calm energy." My body called it decaf. By week two I was drinking a regular coffee alongside it — so now I had two morning drinks, two crashes, and the cortisol spike I\'d switched coffees to avoid.' },
   { t: 'p', text: 'I\'m not the only one. Read the reviews: men who "don\'t feel enough" and end up back on regular coffee, defeating the whole point. That was $45 for a bag I was chasing with a $5 Starbucks.' },
@@ -46,7 +47,7 @@ export const body = [
   { t: 'p', text: "I was drinking a wellness product and expecting it to fix a man's problem." },
 
   { t: 'h2', text: 'The "mycelium on grain" trick' },
-  { t: 'img', ...pv('PV-08', "Balls N'Brains fruiting body mushrooms and their active compounds") },
+  { t: 'img', ...pv('real-pouch-notes', "A bag of Balls N'Brains next to a handwritten list of its ingredients") },
   { t: 'p', text: 'Fourth thing, which I learned from a guy on a supplement forum and then confirmed for myself.' },
   { t: 'p', text: 'Most cheap mushroom coffees use "mycelium on grain." That\'s the mushroom\'s root system grown on rice, then ground up with the rice. The resulting powder can be 50–70% grain starch. You think you\'re drinking mushrooms. You\'re drinking ground rice at supplement prices. It\'s why the bag is so cheap.' },
   { t: 'p', text: "On top of that, mushroom cell walls are made of chitin. Without a dual-extraction process to break that wall, the active compounds pass straight through you. Doesn't matter what's on the label if your body can't get at it." },
@@ -158,7 +159,7 @@ export const body = [
   },
 
   { t: 'h2', text: 'My personal choice' },
-  { t: 'img', ...pv('PV-06', "Balls N'Brains 365-day money-back guarantee, cancel anytime in one click") },
+  { t: 'img', ...pv('real-pouch-hand', "Hand holding a bag of Balls N'Brains Mushroom Coffee") },
   { t: 'p', text: "Balls N'Brains ticks every box on that list, which is why it's the only one I'd put my name on." },
   { t: 'p', text: 'Twelve ingredients built around the male hormonal axis. Fruiting body, dual extraction. Zero hormone-negative mushrooms. And a company that lets you cancel in one click and refunds every penny for a full year.' },
   { t: 'p', text: "They're currently doing 44% off, locked in for life, with free shipping." },

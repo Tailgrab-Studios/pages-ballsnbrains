@@ -1,6 +1,7 @@
 // ADV11 V3 — copy nova × layout Erodus (clone da fórmula inteira).
 // Doc: "ADV11 l V3 l copy nova x layout ERODUS l 18.09.26". Sem tabela 👍👎; com referências e comentários.
 // Topbar, card lateral, Trusted by, FAQ, referências, comentários, rodapé e barra mobile são os da V1 (mesma spec).
+import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
 import { TrustedBy } from '../Adv11/Article';
 import { Footer, References } from '../Adv11/Closing';
 import { MobileBar, SidebarCard } from '../Adv11/Offer';
@@ -29,14 +30,13 @@ const ArticleHeader = () => (
     <p className="mt-3 text-[1rem] text-bb-muted">{header.byline}</p>
     <TrustedBy />
     <div className="flex items-center gap-4 border-y border-bb-line py-4">
-      {/* TODO: avatar IA do Mark Sullivan (regra da casa) — por enquanto iniciais */}
-      <span
-        className="flex h-[3.75rem] w-[3.75rem] shrink-0 items-center justify-center rounded-full font-mona text-[1.125rem] font-semibold text-bb-dark ring-2 ring-bb-gold ring-offset-2"
-        style={{ background: 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)' }}
-        aria-hidden
-      >
-        MS
-      </span>
+      <img
+        src={authorPhoto}
+        alt="Mark Sullivan"
+        width={60}
+        height={60}
+        className="h-[3.75rem] w-[3.75rem] shrink-0 rounded-full object-cover ring-2 ring-bb-gold ring-offset-2"
+      />
       <div>
         <p className="text-[1rem] font-bold text-bb-text-dark">{header.byline.replace(/^By /, '')}</p>
         <p className="text-[0.8125rem] text-bb-muted">
