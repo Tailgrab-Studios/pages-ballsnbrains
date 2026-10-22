@@ -10,12 +10,14 @@ import avRaj from '../../assets/testimonials/person-2-comment.webp';
 import avJames from '../../assets/testimonials/person-12-comment.webp';
 
 // PV-XX em 640/800/960/1280 (gerado a partir de assets/new-assets/PV-XX.png, 4:3).
+// aromatase-meter: a balança "animada 3D" do PDF de correções (ADV11_V1_balança), no lugar da
+// PV-01 (a balança de laboratório "AROMATASE").
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
 const pv = (name) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
   return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', ') };
 };
-const imgCrash = pv('PV-01');
+const imgCrash = pv('aromatase-meter');
 const imgMushrooms = pv('PV-03');
 const imgAromatase = pv('PV-04');
 const imgLabel = pv('PV-07');
@@ -25,10 +27,10 @@ export const CHECKOUT_URL = 'https://lp.vitavaulthealth.com/preclick';
 
 export const PRICE = { was: '$105', now: '$59', per: '/month', perDay: '$1.30' };
 
-export const RATING = { score: '4.9', reviews: '61,028' };
+export const RATING = { score: '4.9', reviews: '2,847' };
 
 export const trustedBy = [
-  { icon: 'star', label: '61,028 Verified Reviews' },
+  { icon: 'star', label: '2,847 Verified Reviews' },
   { icon: 'shield', label: '365-Day Guarantee' },
   { icon: 'leaf', label: 'Fruiting Body' },
   { icon: 'flask', label: 'Dual-Extracted' },
@@ -61,7 +63,7 @@ export const reasons = [
     title: 'Ryze Isn\'t Very Effective at Preventing the "Afternoon Crash"',
     image: {
       ...imgCrash,
-      alt: '48mg vs. 100mg of caffeine — and what 3pm looks like on each.',
+      alt: "Aromatase meter: Balls N'Brains reads low, Ryze reads high.",
     },
     body: [
       "Ryze contains about 48mg of caffeine per serving — half of a regular cup of coffee. Many men report they simply don't feel enough energy and end up drinking regular coffee alongside it, defeating the entire purpose.",
@@ -290,23 +292,24 @@ export const references = [
   },
 ];
 
+// Comentários no tom de homem mais velho escrevendo (pedido no PDF de correções).
 export const comments = [
   {
     name: 'Gary H.',
     avatar: avGary,
-    text: 'Anyone actually tried this? I\'m on my second bag of Ryze and this article is describing me. "Softer" is the word.',
+    text: 'Has anybody actually tried this?? On my 2nd bag of Ryze and this article is describing me to a T. "Softer" is the right word for it... I am 63.',
     time: '1d',
     replies: [
       {
         name: 'Nick R.',
         avatar: avNick,
-        text: "Month 3. Energy isn't wired, it's just… on. Wife noticed the gym thing before I said anything.",
+        text: "Gary I'm on month 3. The energy is not the jittery kind, it is just there all day. My wife noticed I was back at the gym before I ever said a word.",
         time: '1d',
       },
       {
         name: 'Steve M.',
         avatar: avSteve,
-        text: 'Was on TRT a year, hated the clinic. Not saying this replaces it, but the cortisol side is way better and I sleep now.',
+        text: 'Was on TRT for a year and hated every visit to that clinic. Not saying this replaces it but the cortisol side is a lot better and I SLEEP now. At 66 that is worth a lot.',
         time: '5h',
       },
     ],
@@ -314,13 +317,13 @@ export const comments = [
   {
     name: 'Dave L.',
     avatar: avDave,
-    text: 'Does it actually taste like coffee or is that marketing? Ryze tasted like a wet basement.',
+    text: 'Does it really taste like coffee or is that just advertising? The Ryze tasted like a wet basement to me.',
     time: '1d',
     replies: [
       {
         name: 'Mike C.',
         avatar: avMike,
-        text: "Medium roast. Put it in front of my brother-in-law without telling him. He didn't blink.",
+        text: 'Dave it is a medium roast. Made my brother in law a cup Sunday and did not tell him what it was. He drank the whole thing and never said a word. Ha!',
         time: '1d',
       },
     ],
@@ -328,19 +331,19 @@ export const comments = [
   {
     name: 'Tom P.',
     avatar: avTom,
-    text: "365 days is insane. Ordering because there's literally no way to lose on that.",
+    text: "365 days to get your money back?? Never seen that in all my years. Ordering, there's no way to lose on that.",
     time: '2d',
   },
   {
     name: 'Raj H.',
     avatar: avRaj,
-    text: '42. Same "normal range" story. 10 weeks in, drive is back. Didn\'t think I\'d type that in a comment section.',
+    text: 'I am 61 and got the same "normal range" speech from my Dr. 10 weeks in and the drive is back. Never thought I would type that on the internet.',
     time: '2d',
   },
   {
     name: 'James F.',
     avatar: avJames,
-    text: 'Cancelled Ryze after the NAD thing. Took three emails and a phone call. Ordered this and the cancel button is right there in the account. That alone.',
+    text: 'Cancelled my Ryze after reading about the NAD business. Took me 3 emails and a phone call to get it done!! Ordered this one and the cancel button is right there in the account. That alone sold me.',
     time: '5h',
   },
 ];
