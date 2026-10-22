@@ -11,6 +11,7 @@ import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
 import { comparison, faqs } from '../Adv11/data';
 import { Icon, IconThumb } from '../Adv11/icons';
 import { Icon3D } from '../Adv11/icons3d';
+import SignsChecklist from '../Adv11/SignsChecklist';
 import { Comments } from '../Adv11/Social';
 import { CtaButton } from '../Adv11/ui';
 import { body, caseStudy, header, offer, testimonials } from './data';
@@ -29,7 +30,11 @@ const rich = (text) =>
   });
 
 // ── Botão da V1 (.btn-cta dourado, borda animada, repassa utm/fbclid) ──────
-const GoldButton = ({ children, size = 'md' }) => <CtaButton size={size}>{children}</CtaButton>;
+const GoldButton = ({ children, size = 'md', className = '' }) => (
+  <CtaButton size={size} className={className}>
+    {children}
+  </CtaButton>
+);
 
 const Note = ({ children }) => (
   <p className="mt-3 flex items-center justify-center gap-1.5 text-center font-sans text-sm text-gray-500">
@@ -106,22 +111,22 @@ const Steps = ({ items }) => (
   </ol>
 );
 
+// Checklist interativo: a barra de progresso enche conforme marca; com tudo marcado abre o pop-up de compra.
 const Checklist = ({ items }) => (
-  <ul className="mb-4 space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-5">
-    {items.map((item) => (
-      <li key={item} className="flex gap-3 font-sans text-base text-gray-800">
-        <span className="mt-1 h-4 w-4 shrink-0 rounded-[3px] border-2 border-gray-800" aria-hidden />
-        <span>{item}</span>
-      </li>
-    ))}
-  </ul>
+  <SignsChecklist
+    items={items}
+    boxClass="mb-4 rounded-xl border border-gray-200 bg-gray-50 p-3 font-sans"
+    textClass="text-base text-gray-800"
+    titleClass="font-black"
+  />
 );
 
 const InlineCta = ({ b }) => (
   <div className="my-8 text-center">
     {b.title && <p className="mb-4 font-sans text-lg font-bold text-gray-900">{b.title}</p>}
-    <div className="mx-auto max-w-[460px]">
-      <GoldButton size={b.final ? 'lg' : 'md'}>
+    {/* o último CTA cabe numa linha só a partir de 640px (mais largo, sem quebra) */}
+    <div className={`mx-auto ${b.final ? 'max-w-[560px]' : 'max-w-[460px]'}`}>
+      <GoldButton size={b.final ? 'lg' : 'md'} className={b.final ? 'sm:whitespace-nowrap' : ''}>
         {b.icon && <Icon3D name={b.icon} size={26} className="-my-1" />}
         {b.label}
       </GoldButton>

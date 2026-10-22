@@ -226,7 +226,7 @@ export const body = [
   { t: 'p', text: 'Path 1. Close this tab. Finish the bag. Buy another one, because it\'s $45 and it\'s "healthy." Get bloodwork in twelve months and hear "still in normal range" again. Keep telling yourself it\'s age.', lead: 'Path 1.' },
   { t: 'p', text: "Path 2. Order Balls N'Brains tonight. Drink it tomorrow instead of the bag. Give it 90 days. If your energy, your focus and your drive aren't different, email them and get every dollar back — any time in the next 365 days.", lead: 'Path 2.' },
   { t: 'p', text: "One path costs you a year. The other costs you nothing if I'm wrong." },
-  { t: 'cta', label: "Try Balls N'Brains — 365-Day Guarantee", icon: 'right', final: true },
+  { t: 'cta', label: "Try Balls N'Brains — 365-Day Guarantee", final: true },
   { t: 'rating' },
 
   { t: 'ps', items: [
