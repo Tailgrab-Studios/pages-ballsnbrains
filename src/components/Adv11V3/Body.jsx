@@ -1,6 +1,7 @@
 import { Faq } from '../Adv11/Closing';
 import { Icon, Stars } from '../Adv11/icons';
 import { Icon3D } from '../Adv11/icons3d';
+import SignsChecklist from '../Adv11/SignsChecklist';
 import { CheckGold, CtaButton, RatingStrip } from '../Adv11/ui';
 import { body, caseStudy, testimonials } from './data';
 import OfferBox from './Offer';
@@ -102,15 +103,14 @@ const Steps = ({ items }) => (
   </ol>
 );
 
+// Checklist interativo: a barra de progresso enche conforme marca; com tudo marcado abre o pop-up de compra.
 const Checklist = ({ items }) => (
-  <ul className="mb-6 space-y-2.5 rounded-2xl border border-bb-sand-line bg-bb-sand p-5 desk:p-6">
-    {items.map((item) => (
-      <li key={item} className="flex gap-3 text-[1rem] leading-[1.55] text-bb-text-dark">
-        <span className="mt-[0.2rem] h-[1.05rem] w-[1.05rem] shrink-0 rounded-[0.25rem] border-2 border-bb-text-dark" aria-hidden />
-        <span>{item}</span>
-      </li>
-    ))}
-  </ul>
+  <SignsChecklist
+    items={items}
+    boxClass="mb-6 rounded-2xl border border-bb-sand-line bg-bb-sand p-3 desk:p-4"
+    textClass="text-[1rem] leading-[1.55] text-bb-text-dark"
+    titleClass="font-mona font-semibold"
+  />
 );
 
 const Maths = ({ b }) => (
