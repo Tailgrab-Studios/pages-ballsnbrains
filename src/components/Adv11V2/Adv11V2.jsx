@@ -4,7 +4,10 @@
 // (Georgia, container 900px, seções com imagem alternando lado, faixa de oferta), com as cores e os botões
 // da V1 (dourado bb-*, .btn-cta com borda animada).
 import { useId, useState } from 'react';
+import footerLogo from '../../assets/adv11/footer-logo.svg';
+import logoDark from '../../assets/adv11/logo-font-dark.svg';
 import product from '../../assets/products/1kit-with-bg.webp';
+import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
 import { comparison, faqs } from '../Adv11/data';
 import { Icon, IconThumb } from '../Adv11/icons';
 import { Icon3D } from '../Adv11/icons3d';
@@ -15,6 +18,7 @@ import { body, caseStudy, header, offer, testimonials } from './data';
 const GOLD = '#cf9947';
 const SAND = '#f8f1e4';
 const GOLD_GRADIENT = 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)';
+const GOLD_LINE = 'linear-gradient(90deg, #D09439 0%, #FED9A5 50%, #D09439 100%)';
 const sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 const rich = (text) =>
@@ -267,7 +271,7 @@ const RatingStrip = () => (
     <span className="flex items-center gap-1.5">
       <StarsGold size={14} /> <strong>4.9</strong>
     </span>
-    <span className="font-semibold">61,028 Reviews</span>
+    <span className="font-semibold">2,847 Reviews</span>
     <span className="flex items-center gap-1.5">
       <Icon name="gift" size={15} style={{ color: GOLD }} /> 44% Off For Life
     </span>
@@ -537,15 +541,19 @@ export default function Adv11V2() {
 
   return (
     <div style={{ fontFamily: "'Georgia', serif", background: '#fff', color: '#111' }}>
+      {/* filete dourado da marca, de ponta a ponta */}
+      <div aria-hidden style={{ height: 4, background: GOLD_LINE }} />
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
-        {/* ── HEADER (igual ao controle) ── */}
-        <header className="flex items-center justify-center border-b border-gray-200 px-8 pt-6 pb-2">
-          <div className="flex items-center gap-2">
-            <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: 22, letterSpacing: 4, textTransform: 'uppercase' }}>
-              Balls N'Brains
-            </span>
-            <span style={{ width: 12, height: 12, borderRadius: '50%', background: GOLD, display: 'inline-block' }} />
-          </div>
+        {/* ── HEADER: logo da marca (gold + grafite) no lugar do texto em monospace ── */}
+        <header className="border-b border-gray-200 px-8 pt-6 pb-5">
+          <img
+            src={logoDark}
+            alt="Balls N'Brains"
+            width={1015}
+            height={346}
+            fetchPriority="high"
+            className="mx-auto block h-11 w-auto md:h-14"
+          />
         </header>
 
         {/* ── HERO ── */}
@@ -558,13 +566,13 @@ export default function Adv11V2() {
             {header.h1}
           </h1>
           <div className="mt-6 flex items-center gap-4">
-            <span
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-sans text-lg font-black text-bb-dark ring-2 ring-bb-gold ring-offset-2"
-              style={{ background: GOLD_GRADIENT }}
-              aria-hidden
-            >
-              MS
-            </span>
+            <img
+              src={authorPhoto}
+              alt="Mark Sullivan"
+              width={56}
+              height={56}
+              className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-bb-gold ring-offset-2"
+            />
             <div className="font-sans">
               <p className="text-base font-bold text-gray-900">{header.byline}</p>
               <p className="text-xs text-gray-400">
@@ -574,7 +582,7 @@ export default function Adv11V2() {
           </div>
           <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm text-gray-500">
             <strong className="text-gray-700">TRUSTED BY:</strong>
-            {['61,028 Verified Reviews', '365-Day Guarantee', 'Fruiting Body', 'Dual-Extracted', 'Made in USA'].map((t, i) => (
+            {['2,847 Verified Reviews', '365-Day Guarantee', 'Fruiting Body', 'Dual-Extracted', 'Made in USA'].map((t, i) => (
               <span key={t} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden>·</span>}
                 {t}
@@ -616,12 +624,7 @@ export default function Adv11V2() {
       {/* ── FOOTER (igual ao controle, com o texto do doc) ── */}
       <footer style={{ background: '#111', color: '#fff', width: '100%', padding: '48px 0', textAlign: 'center' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 32px' }}>
-          <div className="mb-2 flex items-center justify-center gap-2">
-            <span style={{ fontFamily: 'monospace', fontWeight: 900, fontSize: 18, letterSpacing: 4, textTransform: 'uppercase' }}>
-              Balls N'Brains
-            </span>
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: GOLD, display: 'inline-block' }} />
-          </div>
+          <img src={footerLogo} alt="Balls N'Brains" width={254} height={57} loading="lazy" className="mx-auto mb-3 h-10 w-auto" />
           <p className="mb-4 font-sans text-sm text-gray-400">Your Entire Testosterone Stack. One Scoop. One Coffee.</p>
           <p className="mb-6 font-sans text-sm text-gray-500">
             <a href="#" className="hover:text-white">Terms of Service</a> |{' '}

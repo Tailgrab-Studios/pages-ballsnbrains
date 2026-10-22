@@ -121,7 +121,7 @@ export const OfferBox = () => (
 );
 
 // ── 2.3 Card lateral fixo ──────────────────────────────────────────────────
-const sidebarSeals = ['365 Days', '61k Reviews', 'Fruiting Body', 'Made in USA'];
+const sidebarSeals = ['365 Days', '2.8k Reviews', 'Fruiting Body', 'Made in USA'];
 const sidebarChecks = [
   'Save $250/month vs. buying 7 separate supplements',
   '12 clinical-dose ingredients in one scoop',
