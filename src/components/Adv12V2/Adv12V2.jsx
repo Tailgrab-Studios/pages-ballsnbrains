@@ -115,6 +115,33 @@ const Weeks = ({ items }) => (
   </ol>
 );
 
+// Print (exame, página do NAD): na largura da coluna, sem corte nem moldura, pra ser lido. No celular o
+// do NAD troca pela captura da versão mobile da página.
+const Print = ({ b }) => {
+  const width = Math.min(b.w, 836);
+  return (
+    <figure className="my-6">
+      <picture className="block">
+        {b.mobile && (
+          <source media="(max-width: 767px)" srcSet={b.mobile.srcSet} sizes="calc(100vw - 4rem)" width={b.mobile.w} height={b.mobile.h} />
+        )}
+        <img
+          src={b.src}
+          srcSet={b.srcSet}
+          sizes={`(min-width: 900px) ${width}px, calc(100vw - 4rem)`}
+          alt={b.alt}
+          loading="lazy"
+          decoding="async"
+          width={b.w}
+          height={b.h}
+          className="mx-auto block h-auto w-full rounded-lg border border-gray-200 shadow-sm"
+          style={{ maxWidth: width }}
+        />
+      </picture>
+    </figure>
+  );
+};
+
 // Tabela da copy validada — mesmo componente visual do controle (cabeçalho preto, BNB em laranja).
 const ThumbsTable = () => (
   <div className="my-6" style={{ border: '1.5px solid #e5e7eb', borderRadius: 12, overflow: 'hidden' }}>
@@ -338,7 +365,7 @@ const OfferBand = () => (
 );
 
 // ── Seções ─────────────────────────────────────────────────────────────────
-const WIDE = new Set(['cta', 'thumbs', 'compare', 'negatives', 'weeks', 'testimonials', 'rating', 'ps']);
+const WIDE = new Set(['cta', 'print', 'thumbs', 'compare', 'negatives', 'weeks', 'testimonials', 'rating', 'ps']);
 
 const Block = ({ b }) => {
   switch (b.t) {
@@ -354,6 +381,8 @@ const Block = ({ b }) => {
       return <Kicker text={b.text} />;
     case 'cta':
       return <InlineCta b={b} />;
+    case 'print':
+      return <Print b={b} />;
     case 'thumbs':
       return <ThumbsTable />;
     case 'compare':

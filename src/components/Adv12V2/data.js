@@ -15,13 +15,27 @@ import avJames from '../../assets/testimonials/person-12-comment.webp';
 
 const pvFiles = import.meta.glob('../../assets/adv11/pv/*.webp', { eager: true, import: 'default' });
 // PV-01/03/04/07/10 vieram em 4:3 (new-assets): `wide` faz o quadro seguir a proporção, sem corte.
-// As fotos reais do PDF de correções (real-*, cortisol-exam, nad-ryze — sem o prefixo PV-) também são 4:3.
+// As fotos reais do PDF de correções (real-*, sem o prefixo PV-) também são 4:3.
 const PV_WIDE = new Set(['PV-01', 'PV-03', 'PV-04', 'PV-07', 'PV-10']);
 const pv = (name, alt) => {
   const url = (w) => pvFiles[`../../assets/adv11/pv/${name}-${w}.webp`];
   const wide = PV_WIDE.has(name) || !name.startsWith('PV-');
   return { src: url(960), srcSet: [640, 800, 960, 1280].map((w) => `${url(w)} ${w}w`).join(', '), alt, wide };
 };
+
+// Prints (exame, página do NAD): webp na largura em que aparecem (1x) e em 2x, sem moldura nem corte,
+// pra dar pra ler. `mobile` = captura da versão mobile da página (texto legível no celular), em 1x–3x.
+const printFiles = import.meta.glob('../../assets/prints/*.webp', { eager: true, import: 'default' });
+const printSet = (name, w, scales) =>
+  scales.map((x) => `${printFiles[`../../assets/prints/${name}-${w * x}.webp`]} ${w * x}w`).join(', ');
+const print = (name, alt, [w, h], mobile) => ({
+  src: printFiles[`../../assets/prints/${name}-${w}.webp`],
+  srcSet: printSet(name, w, [1, 2]),
+  w,
+  h,
+  alt,
+  mobile: mobile && { srcSet: printSet(`${name}-m`, mobile[0], [1, 2, 3]), w: mobile[0], h: mobile[1] },
+});
 
 export const header = {
   h1: "You're Not Getting Older. You're Getting Cortisol-Flooded At 7 A.M. Every Single Day.",
@@ -32,13 +46,14 @@ export const header = {
   pull: '"Soft chest or belt notch? Read this BEFORE you change your diet or book a testosterone clinic."',
 };
 
-// Corpo, na ordem do doc. 'img' logo depois de um h2 = seção com imagem (grid do controle).
-// Tipos: p, h2, kicker, h3, img, cta, negatives, thumbs, compare, weeks, testimonials, offer,
+// Corpo, na ordem do doc. 'img' logo depois de um h2 = seção com imagem (grid do controle);
+// 'print' = print em largura total (exame, página do NAD), fora do grid pra ficar legível.
+// Tipos: p, h2, kicker, h3, img, print, cta, negatives, thumbs, compare, weeks, testimonials, offer,
 // faq, rating, ps.
 export const body = [
   { t: 'h2', text: 'The Cortisol Problem Nobody Puts On The Label (And It Starts Before 8 A.M.)' },
-  { t: 'img', ...pv('cortisol-exam', 'Lab report with a cortisol blood test result') },
   { t: 'kicker', text: 'THE HIDDEN ROOT CAUSE OF **THE SOFT CHEST, THE BELT NOTCH AND LOW T**' },
+  { t: 'print', ...print('cortisol-exam', 'Lab report with a cortisol blood test result', [720, 366]) },
   { t: 'p', text: "Cortisol isn't a disease. It's a signal. It tells the body that threat is constant and energy is scarce, so the body holds fat, holds water, and shuts down anything it considers optional. Testosterone is the first thing it considers optional." },
   { t: 'p', text: 'And there is one thing almost every man over 35 does, every single morning, before he has eaten anything, that pushes that signal up and keeps it there: he drinks a large, high-caffeine coffee on an empty stomach.' },
   { t: 'p', text: "A Starbucks Pike Place runs about **310mg of caffeine**. A regular home cup, about **200mg**. That's not energy. That's a stress signal delivered on an empty tank, seven days a week, for years." },
@@ -95,7 +110,10 @@ export const body = [
   { t: 'cta' },
 
   { t: 'h2', text: 'The Investigation Nobody In The Category Talks About' },
-  { t: 'img', ...pv('nad-ryze', "National Advertising Division case summary on BBB National Programs' website") },
+  {
+    t: 'print',
+    ...print('nad-ryze', "National Advertising Division case summary on BBB National Programs' website", [1000, 640], [390, 868]),
+  },
   { t: 'p', text: 'In **September 2025** the National Advertising Division opened an investigation into the biggest mushroom coffee brand in the country. The brand voluntarily withdrew its health claims.' },
   { t: 'p', text: "That's not a rumor and it's not a competitor's talking point. It's a public record." },
   { t: 'p', text: 'Search the same brand\'s name plus the word "subscription" on Reddit and you\'ll find the second half of the story: men charged without clear authorization, and told there was nothing the company could do to stop that month\'s shipment.' },
