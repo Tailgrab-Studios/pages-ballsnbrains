@@ -1,7 +1,8 @@
 // ADV12 V3 — copy nova × layout Primal Viking (clone da fórmula inteira).
 // Fonte: ref/ADV12/ADV12 l V3 l copy NOVA x layout PRIMAL VIKING l 23.09.26.docx
 // Sem a tabela 👍👎 do ADV8 (o doc manda substituir pela tabela de multiplicadores + infográfico).
-// Imagens: só as que não mostram a marca do concorrente (a copy nunca diz o nome dele).
+// Imagens: só as que não mostram a marca do concorrente (a copy nunca diz o nome dele) — exceto o
+// print real da página do NAD, pedido no PDF de correções. Fotos reais no lugar das de IA.
 import avGary from '../../assets/testimonials/person-14-comment.webp';
 import avNick from '../../assets/testimonials/person-3-comment.webp';
 import avSteve from '../../assets/testimonials/person-17-comment.webp';
@@ -10,7 +11,8 @@ import avMike from '../../assets/testimonials/person-13-comment.webp';
 import avTom from '../../assets/testimonials/person-5-comment.webp';
 import avRaj from '../../assets/testimonials/person-2-comment.webp';
 import avJames from '../../assets/testimonials/person-12-comment.webp';
-import { photo, pv } from '../Pv/images';
+import authorPhoto from '../../assets/testimonials/author-mark-sullivan.webp';
+import { pv } from '../Pv/images';
 
 export const topbar = { line1: '44% Off For Life', line2: 'Ends Today' };
 
@@ -26,7 +28,7 @@ export const header = {
   dek: [
     "Cortisol is the overlooked reason for the soft chest, the extra belt notch and the flat drive in men 35 to 60. Picture two men the same age, the same height, the same gym, the same diet, the same beers on Friday. One is lean with energy that lasts until bedtime. The other carries the belly and the chest and falls asleep on the couch at nine. The difference is not discipline. It's what's in the cup at 7 a.m.",
   ],
-  author: { initials: 'MS', name: 'By Mark Sullivan', beat: 'Health, Performance & Nutrition' },
+  author: { initials: 'MS', photo: authorPhoto, name: 'By Mark Sullivan', beat: 'Health, Performance & Nutrition' },
   pull: '"Soft chest or belt notch? Read this BEFORE you change your diet or book a testosterone clinic."',
 };
 
@@ -55,7 +57,7 @@ export const body = [
   {
     t: 'section',
     title: "They Sell You The Thing That's Doing It",
-    img: photo('adv-img-03', 'A cup of coffee steaming next to an open wallet', 896, 1200),
+    img: pv('real-mug', 'A black mug of coffee on a dark table'),
     items: [
       '**$5 a cup. Twice a day. Every day.** Nobody in that transaction has any reason to tell you what it does to your hormones after 35.',
       "You're told the weight after 35 and the flat drive are age. Age is real. But age is not what puts fat on a man's chest in eighteen months while nothing else in his life changed.",
@@ -65,7 +67,7 @@ export const body = [
   {
     t: 'section',
     title: 'Exercise And Diet Will Fail You Until You Fix The Morning',
-    img: photo('adv-img-08', 'Man over 40 running on a trail at sunrise', 896, 1200),
+    img: pv('real-runner', 'Man running on a wooded trail'),
     items: [
       'This is the part that makes men quit.',
       'The 5 a.m. fasted session. The pre-workout on top of the coffee. The cut. All of it stacks **stimulant on top of stimulant on top of an already elevated cortisol baseline.** The body reads the whole program as more threat, and holds on tighter.',
@@ -76,7 +78,7 @@ export const body = [
     t: 'section',
     title: "The Ritual Is Already In Your Hands. The Only Question Is What's In It.",
     kicker: "THEIR SECRET WASN'T A PILL. IT WAS **THE CUP THEY WERE ALREADY DRINKING.**",
-    img: photo('adv-img-10-1', 'Hands around a morning cup of coffee on a wooden table', 896, 1200),
+    img: pv('real-frother', "Frothing a morning cup of Balls N'Brains at the table"),
     items: [
       "Here's what makes this different from every supplement a man over 35 has already tried and quit.",
       'A cabinet full of bottles fails for one reason that has nothing to do with the ingredients: by Wednesday, nobody takes them. Ashwagandha on Monday, nothing on Thursday, a guilty look at the shelf on Sunday.',
@@ -105,7 +107,7 @@ export const body = [
     t: 'mech',
     num: 2,
     title: 'It Removes The Spike Instead Of Treating It Later',
-    img: photo('adv-img-07', "Man calmly drinking Balls N'Brains coffee: more stress and more spent on one side, less stress and more saved on the other", 960, 960),
+    img: pv('real-pouch-hand', "Hand holding a bag of Balls N'Brains Mushroom Coffee"),
     items: [
       'Every other product on the shelf asks you to keep the cortisol spike and then buy something to fix the damage.',
       "This one removes the spike. **100mg of caffeine** — half a regular cup, a third of a Starbucks — paired with **100mg of L-Theanine**, which flattens the peak and stretches the curve. You feel the energy. The body doesn't read it as threat.",
@@ -116,7 +118,7 @@ export const body = [
     t: 'mech',
     num: 3,
     title: 'Ashwagandha At The Dose That Actually Moved Cortisol',
-    img: pv('PV-08', "Balls N'Brains bag with high-quality seals"),
+    img: pv('real-pouch-notes', "A bag of Balls N'Brains next to a handwritten list of its ingredients"),
     items: [
       "Ashwagandha is the part of the formula that works on the stress side, and it's the reason this is a ninety-day story instead of a one-week one.",
       'It sits at **300mg** — the dose from the trials, where cortisol came down **27.9% over 60 days**. Most products put it on the label at 100mg. A third of the dose does not do a third of the job.',
@@ -127,7 +129,7 @@ export const body = [
     t: 'mech',
     num: 4,
     title: 'Lower Cortisol Drops Aromatase. Aromatase Is What Takes The Chest.',
-    img: photo('adv-img-02', 'Doctor showing a man his testosterone and estrogen results', 960, 960),
+    img: pv('cortisol-exam', 'Lab report with a cortisol blood test result'),
     items: [
       'This is the chain that explains the mirror:',
       '**Cortisol falls → the body stops holding abdominal fat → abdominal fat is where aromatase lives → aromatase is the enzyme that converts testosterone into estradiol → less aromatase means testosterone stays testosterone.**',
@@ -152,7 +154,7 @@ export const body = [
   {
     t: 'authority',
     title: 'The Investigation Nobody In The Category Talks About',
-    img: photo('adv-img-01', 'Man examining documents with a magnifying glass', 896, 1200),
+    img: pv('nad-ryze', "National Advertising Division case summary on BBB National Programs' website"),
     items: [
       'In **September 2025** the National Advertising Division opened an investigation into the biggest mushroom coffee brand in the country. The brand voluntarily withdrew its health claims.',
       "That's not a rumor and it's not a competitor's talking point. It's a public record.",
@@ -221,7 +223,7 @@ export const weeks = {
 };
 
 export const social = {
-  title: '61,028 Men Have Already Swapped The Cup',
+  title: '2,847 Men Have Already Swapped The Cup',
   kicker: 'FROM STRESSED DADS AND 5 A.M. LIFTERS TO MEN WHO WERE **ONE WEEK AWAY FROM BOOKING A CLINIC**',
   reviews: [
     {
@@ -249,8 +251,8 @@ export const social = {
   ],
   caseStudy:
     '**Case study — one reader\'s bloodwork.** Total testosterone at 512 the year before. After a year of doing everything "right" and switching to a popular mushroom coffee: **421**. His doctor called it normal range. Ninety days after swapping the cup: **588.** The only thing he changed was the coffee.',
-  label: 'ONE SCOOP. ONE COFFEE.',
-  labelImg: photo('adv-img-06', "Man drinking Balls N'Brains coffee at his desk next to the bag", 960, 960),
+  // foto real fechando a seção, sem o label "ONE SCOOP. ONE COFFEE." (PDF de correções)
+  photo: pv('real-desk', "Man drinking Balls N'Brains coffee at his desk next to the bag"),
 };
 
 export const offer = {
@@ -323,23 +325,24 @@ export const closing = {
 };
 
 // Comentários do doc; tempos como no HTML do pacote.
+// Tom de homem mais velho escrevendo (PDF de correções).
 export const comments = [
   {
     name: 'Gary H.',
     avatar: avGary,
-    text: 'Anyone else here switch to mushroom coffee to fix this and end up worse? Second bag and this article is describing me exactly.',
+    text: 'Anybody else switch over to the mushroom coffee to fix this and end up WORSE?? On my second bag and this article is describing me exactly. 64 years old.',
     time: '1d',
     replies: [
       {
         name: 'Nick R.',
         avatar: avNick,
-        text: "Month 3. The energy isn't wired, it's just on. Wife noticed the gym thing before I said anything.",
+        text: "Gary I'm on month 3 now. The energy is not the wired kind, it is just there. My wife noticed I was back at the gym before I said anything to her.",
         time: '1d',
       },
       {
         name: 'Steve M.',
         avatar: avSteve,
-        text: "Was on TRT a year, hated the clinic visits. Not saying this replaces it, but the cortisol side is way better and I actually sleep now.",
+        text: "Was on TRT for a year and hated all the clinic visits. Not saying this replaces it but the cortisol side is way better and I actually SLEEP through the night now.",
         time: '5h',
       },
     ],
@@ -347,28 +350,28 @@ export const comments = [
   {
     name: 'Dave L.',
     avatar: avDave,
-    text: 'The 310mg number got me. I was doing a venti before breakfast every day for like six years.',
+    text: 'That 310mg number got me... I have been getting a large Starbucks before breakfast every morning for 6 years now.',
     time: '1d',
     replies: [
       {
         name: 'Mike C.',
         avatar: avMike,
-        text: 'Same. Three days of headache coming down and then it was just better.',
+        text: 'Same here Dave. Had a headache for about 3 days coming off the regular stuff and then it was just better. Wish I did it sooner.',
         time: '1d',
       },
     ],
   },
-  { name: 'Tom P.', avatar: avTom, text: "365 days is the whole reason I'm ordering. No way to lose on that.", time: '2d' },
+  { name: 'Tom P.', avatar: avTom, text: "The 365 days is the whole reason I am ordering. At my age you learn to read the fine print... no way to lose on this one.", time: '2d' },
   {
     name: 'Raj H.',
     avatar: avRaj,
-    text: '42. Same "normal range" story as the guy in the article. 10 weeks in and the drive is back. Didn\'t think I\'d type that in a comment section.',
+    text: 'I am 61. Got the same "normal range" story from my Dr. as the fella in the article. 10 weeks in and the drive is back. Never thought I would type that in a comment section!',
     time: '2d',
   },
   {
     name: 'James F.',
     avatar: avJames,
-    text: 'Cancelled the other one after reading about the NAD thing. Took three emails and a phone call. This one has the cancel button right in the account.',
+    text: 'Cancelled the other brand after I read about the NAD business. Took me 3 emails and a phone call!! This one has the cancel button right there in your account. Good enough for me.',
     time: '5h',
   },
 ];

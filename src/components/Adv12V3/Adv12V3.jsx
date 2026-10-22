@@ -1,7 +1,7 @@
 // ADV12 V3 — copy nova × layout Primal Viking (clone da fórmula inteira).
 // Doc: "ADV12 l V3 l copy NOVA x layout PRIMAL VIKING l 23.09.26". Mesmo layout da V1 (src/components/Pv),
 // com os blocos que a copy nova pede: infográfico herói, seção de mecanismo numerada com marca-texto,
-// autoridade (NAD) com imagem P&B larga, tabela de multiplicadores, semana a semana, FAQ, P.S. e comentários.
+// autoridade (NAD) com o print real da página do NAD, tabela de multiplicadores, semana a semana, FAQ, P.S. e comentários.
 import { Icon } from '../Adv11/icons';
 import {
   AltBlock,
@@ -13,7 +13,6 @@ import {
   Footer,
   Img,
   Kicker,
-  LabeledImage,
   LightPanel,
   Marquee,
   MobileBar,
@@ -21,6 +20,7 @@ import {
   OfferBox,
   P,
   Page,
+  Photo,
   Prose,
   RATING,
   ReviewCard,
@@ -112,14 +112,15 @@ const Section = ({ b, flip }) => (
   </section>
 );
 
-// 2.10 — autoridade: H2 + imagem P&B de largura total + parágrafos curtos.
+// 2.10 — autoridade: H2 + print real da página do NAD (inteiro e em cor, pra ser lido como print)
+// + parágrafos curtos.
 const Authority = ({ b }) => (
   <section>
     <SectionTitle id={slug(b.title)}>{b.title}</SectionTitle>
     <Img
       img={b.img}
-      sizes="(min-width: 1120px) 1040px, 92vw"
-      className="my-6 aspect-[16/9] w-full rounded-[0.625rem] object-cover object-[50%_30%] grayscale"
+      sizes="(min-width: 800px) 736px, 92vw"
+      className="mx-auto my-6 block h-auto w-full max-w-[46rem] rounded-[0.625rem] border border-[#2a2a2a]"
     />
     <Prose>
       <Blocks items={b.items} />
@@ -157,7 +158,7 @@ const Social = () => (
     <p className="mt-5 rounded-[0.625rem] bg-pv-card p-6 text-[1.0625rem] leading-[1.55] text-[#e8ded8] desk:p-[2.1875rem] desk:text-[1.125rem] [&_strong]:text-white">
       {rich(social.caseStudy)}
     </p>
-    <LabeledImage img={social.labelImg} label={social.label} />
+    <Photo img={social.photo} />
   </section>
 );
 
@@ -208,7 +209,7 @@ const Faq = () => (
         <span className="flex items-center gap-1.5">
           <Stars /> <strong className="text-white">{RATING}</strong>
         </span>
-        <span>61,028 Reviews</span>
+        <span>2,847 Reviews</span>
         {faq.stats.map(([icon, label]) => (
           <span key={label} className="flex items-center gap-1.5">
             <Icon name={icon} size={16} className="text-pv-orange" /> {label}

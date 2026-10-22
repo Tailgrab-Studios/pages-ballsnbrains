@@ -212,14 +212,24 @@ export const ArticleHeader = ({ eyebrow, h1, stamp, dek, author, pull }) => (
         <P key={d}>{d}</P>
       ))}
       <div className="mb-5 flex items-center gap-3">
-        {/* TODO: avatar IA do autor (regra da casa) — por enquanto iniciais */}
-        <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[0.875rem] font-black text-bb-dark ring-2 ring-bb-gold ring-offset-2 ring-offset-pv-bg"
-          style={{ background: 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)' }}
-          aria-hidden
-        >
-          {author.initials}
-        </span>
+        {author.photo ? (
+          <img
+            src={author.photo}
+            alt={author.name.replace(/^By /, '')}
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-bb-gold ring-offset-2 ring-offset-pv-bg"
+          />
+        ) : (
+          // TODO: avatar IA do autor (regra da casa) — sem foto no data.js, ficam as iniciais
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[0.875rem] font-black text-bb-dark ring-2 ring-bb-gold ring-offset-2 ring-offset-pv-bg"
+            style={{ background: 'radial-gradient(143% 71% at 38% -10%, #FED9A5 0%, #D09439 100%)' }}
+            aria-hidden
+          >
+            {author.initials}
+          </span>
+        )}
         <div className="leading-[1.3]">
           <p className="text-[1rem] font-bold">{author.name}</p>
           <p className="text-[0.875rem] text-pv-muted">{author.beat}</p>
@@ -404,13 +414,11 @@ export const ReviewCard = ({ title, text, name, place }) => (
   </article>
 );
 
-// 2.14 — label laranja sobre a imagem.
-export const LabeledImage = ({ img, label }) => (
-  <figure className="relative my-8 overflow-hidden rounded-[0.625rem]">
-    <Img img={img} sizes="(min-width: 1120px) 1040px, 92vw" className="aspect-[16/10] w-full object-cover desk:aspect-[16/8]" />
-    <figcaption className="absolute inset-x-4 bottom-4 rounded-[5px] bg-pv-orange px-4 py-3 text-center text-[1.0625rem] font-bold uppercase tracking-[0.12em] text-pv-btn desk:inset-x-auto desk:left-1/2 desk:-translate-x-1/2 desk:px-8 desk:text-[1.25rem]">
-      {label}
-    </figcaption>
+// 2.14 — foto real fechando a prova social, inteira em 4:3. Sem o label "ONE SCOOP. ONE COFFEE."
+// por cima (PDF de correções).
+export const Photo = ({ img }) => (
+  <figure className="mx-auto my-8 max-w-[46rem] overflow-hidden rounded-[0.625rem]">
+    <Img img={img} sizes="(min-width: 800px) 736px, 92vw" className="aspect-[4/3] w-full object-cover" />
   </figure>
 );
 
