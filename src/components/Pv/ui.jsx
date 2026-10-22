@@ -404,13 +404,11 @@ export const ReviewCard = ({ title, text, name, place }) => (
   </article>
 );
 
-// 2.14 — label laranja sobre a imagem.
-export const LabeledImage = ({ img, label }) => (
-  <figure className="relative my-8 overflow-hidden rounded-[0.625rem]">
-    <Img img={img} sizes="(min-width: 1120px) 1040px, 92vw" className="aspect-[16/10] w-full object-cover desk:aspect-[16/8]" />
-    <figcaption className="absolute inset-x-4 bottom-4 rounded-[5px] bg-pv-orange px-4 py-3 text-center text-[1.0625rem] font-bold uppercase tracking-[0.12em] text-pv-btn desk:inset-x-auto desk:left-1/2 desk:-translate-x-1/2 desk:px-8 desk:text-[1.25rem]">
-      {label}
-    </figcaption>
+// 2.14 — foto real fechando a prova social, inteira em 4:3. Sem o label "ONE SCOOP. ONE COFFEE."
+// por cima (PDF de correções).
+export const Photo = ({ img }) => (
+  <figure className="mx-auto my-8 max-w-[46rem] overflow-hidden rounded-[0.625rem]">
+    <Img img={img} sizes="(min-width: 800px) 736px, 92vw" className="aspect-[4/3] w-full object-cover" />
   </figure>
 );
 

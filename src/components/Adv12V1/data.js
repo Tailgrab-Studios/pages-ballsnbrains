@@ -1,7 +1,7 @@
 // ADV12 V1 — copy do ADV8 (verbatim, sem Fadogia) × layout Primal Viking. Testa só layout.
 // Fonte: ref/ADV12/ADV12 l V1 l copy ADV8 x layout PRIMAL VIKING l 23.09.26.docx
 // Títulos #01–#10 em Title Case (mesmas palavras; só a caixa muda, como no ADV11 V1).
-import { photo, pv } from '../Pv/images';
+import { pv } from '../Pv/images';
 
 export const topbar = { line1: '44% Off For Life', line2: 'Ends Today' };
 
@@ -44,7 +44,7 @@ export const reasons = [
   {
     num: '01',
     title: 'Ryze Isn\'t Very Effective at Preventing the "Afternoon Crash"',
-    img: pv('PV-01', "Ryze 48mg of caffeine versus Balls N'Brains 100mg"),
+    img: pv('aromatase-meter', "Aromatase meter: Balls N'Brains reads low, Ryze reads high"),
     items: [
       "Ryze contains about 48mg of caffeine per serving — half of a regular cup of coffee. Many men report they simply don't feel enough energy and end up drinking regular coffee alongside it, defeating the entire purpose.",
       "Balls N'Brains contains 100mg of caffeine — double what Ryze offers, but still half of traditional coffee. The difference is that those 100mg are paired with 100mg of L-Theanine, which smooths the caffeine peak, extends the energy curve, and eliminates crash and jitters.",
@@ -54,7 +54,7 @@ export const reasons = [
   {
     num: '02',
     title: 'Ryze Has an "Earthy" Taste That\'s Nothing Like Coffee',
-    img: pv('PV-02', "A cup of Ryze next to a cup of Balls N'Brains coffee"),
+    img: pv('real-cups', "A cup of Ryze next to a cup of Balls N'Brains coffee on a kitchen counter"),
     items: [
       'One of the biggest barriers I see with my patients is the fear of taste. And for good reason. Ryze has a flavor that many people describe as "earthy," "different," and even "unpleasant." Some Reddit reviews are pretty blunt: "it tastes and smells like vomit."',
       "Balls N'Brains was formulated to taste like coffee — not like mushrooms, not like dirt, not like a supplement. Most users report that the taste is virtually indistinguishable from conventional coffee.",
@@ -85,7 +85,7 @@ export const reasons = [
   {
     num: '05',
     title: 'Ryze (and Other Mushroom Coffees) Were Made for Women — Not for Men',
-    img: pv('PV-05', "Ryze marketed for wellness next to Balls N'Brains made for men"),
+    img: pv('real-kitchen', "A woman drinking Ryze next to a man drinking Balls N'Brains"),
     items: [
       'Ryze, Four Sigmatic, Everyday Dose, MUD\\WTR — all of them were formulated for "wellness." Energy, focus, immunity. No gender specificity. No hormonal targeting. Not a single one contains an ingredient that addresses testosterone or modulates cortisol specifically for the male body.',
       "Balls N'Brains was built around the male hormonal axis:",
@@ -103,7 +103,7 @@ export const reasons = [
   {
     num: '06',
     title: 'Ryze Is Extremely Hard to Cancel (and Was Investigated by the NAD)',
-    img: pv('PV-06', "Balls N'Brains 365-day money-back guarantee, cancel anytime in one click"),
+    img: pv('real-pouch-hand', "Hand holding a bag of Balls N'Brains Mushroom Coffee"),
     items: [
       'Search "Ryze subscription" on Reddit. You\'ll find reports from people who were automatically charged without clear authorization, who tried to cancel and were told by the company that "there\'s nothing we can do to stop this month\'s shipment."',
       "Ryze was investigated by the NAD (National Advertising Division) in September 2025 and voluntarily withdrew its health claims. I don't recommend any product from a company with that track record to my patients.",
@@ -124,7 +124,7 @@ export const reasons = [
   {
     num: '08',
     title: 'Ryze May Be "Rice Powder" Disguised as Mushroom Coffee',
-    img: pv('PV-08', "Balls N'Brains fruiting body mushrooms and their active compounds"),
+    img: pv('real-pouch-notes', "A bag of Balls N'Brains next to a handwritten list of its ingredients"),
     items: [
       'Ryze likely uses "mycelium on grain" — which explains why it\'s so cheap.',
       'Mycelium on grain is essentially the root of the mushroom grown on rice, then ground up together with the rice. The result is a powder that can be 50-70% grain starch. You think you\'re taking mushrooms. In reality, you\'re taking ground rice at supplement prices.',
@@ -191,11 +191,11 @@ export const compare = {
   ],
 };
 
-// 2.9 / 2.14 — as 4 reviews da home, "61,028 Reviews" e o label "ONE SCOOP. ONE COFFEE."
+// 2.9 / 2.14 — as 4 reviews da home e o total de reviews; a foto real fecha a seção, sem o label
+// "ONE SCOOP. ONE COFFEE." (PDF de correções).
 export const social = {
-  title: '61,028 Reviews',
-  label: 'ONE SCOOP. ONE COFFEE.',
-  labelImg: photo('adv-img-06', "Man drinking Balls N'Brains coffee at his desk next to the bag", 960, 960),
+  title: '2,847 Reviews',
+  photo: pv('real-desk', "Man drinking Balls N'Brains coffee at his desk next to the bag"),
   reviews: [
     {
       title: 'The 3pm crash is just gone.',

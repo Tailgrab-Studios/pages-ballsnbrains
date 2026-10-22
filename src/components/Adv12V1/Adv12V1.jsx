@@ -9,13 +9,13 @@ import {
   CompareTable,
   CtaStack,
   Footer,
-  LabeledImage,
   LightPanel,
   Marquee,
   MobileBar,
   NegRow,
   OfferBox,
   Page,
+  Photo,
   RATING,
   ReviewCard,
   SectionTitle,
@@ -59,7 +59,7 @@ const Social = () => (
         <ReviewCard key={r.name} {...r} />
       ))}
     </div>
-    <LabeledImage img={social.labelImg} label={social.label} />
+    <Photo img={social.photo} />
   </section>
 );
 
