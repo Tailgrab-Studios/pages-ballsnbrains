@@ -5,7 +5,7 @@ import fourImg from '../../assets/images/four.webp';
 import everydayDoseImg from '../../assets/images/everyday dose.webp';
 import mudImg from '../../assets/images/mud.webp';
 
-const CTA_URL = 'https://lp.vitavaulthealth.com/preclick';
+const CTA_URL = 'https://lp.ballsnbrains.com/preclick';
 
 const s = {
   titleColor: '#1a5c47',
