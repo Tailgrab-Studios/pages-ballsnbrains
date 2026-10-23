@@ -7,7 +7,7 @@
     <meta name="countdown-date" content="2026-02-15T00:00:00" />
 
     <!-- Conexões antecipadas: tracker/checkout (RedTrack), Meta Pixel e GA -->
-    <link rel="preconnect" href="https://lp.vitavaulthealth.com" crossorigin />
+    <link rel="preconnect" href="https://lp.ballsnbrains.com" crossorigin />
     <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <link rel="dns-prefetch" href="https://www.clarity.ms" />
@@ -150,17 +150,12 @@
 
     <meta name="upsell-popup-enabled" content="false" />
 
-    <!-- RedTrack: defer mantém a ordem (pretrack → track) e roda antes do DOMContentLoaded,
-         sem bloquear a renderização do HTML pré-renderizado. -->
+    <!-- RedTrack da B&B (igual ao index publicado com a config certa: só o pretrack, CTAs no
+         lp.ballsnbrains.com/preclick). defer roda antes do DOMContentLoaded e do app, sem
+         bloquear a renderização do HTML pré-renderizado. -->
     <script
       type="text/javascript"
-      src="https://lp.vitavaulthealth.com/pretrack.js"
-      defer
-    ></script>
-
-    <script
-      type="text/javascript"
-      src="https://lp.vitavaulthealth.com/track.js?rtkcmpid=69c70590a5c225a8e6f7c363"
+      src="https://lp.ballsnbrains.com/pretrack.js"
       defer
     ></script>
 
