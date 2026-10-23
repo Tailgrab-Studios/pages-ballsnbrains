@@ -698,7 +698,7 @@ export default function ArticleSection() {
 
                 {/* CTA */}
                 <a
-                  href="https://lp.vitavaulthealth.com/preclick"
+                  href="https://lp.ballsnbrains.com/preclick"
                   style={{
                     width: '100%',
                     marginTop: 24,
@@ -798,7 +798,7 @@ export default function ArticleSection() {
 
             {/* Final CTA */}
             <a
-              href="https://lp.vitavaulthealth.com/preclick"
+              href="https://lp.ballsnbrains.com/preclick"
               style={{
                 display: 'block',
                 width: '100%',
