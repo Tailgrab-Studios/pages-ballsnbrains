@@ -10,7 +10,7 @@ import { useInView } from '../Adv11/ui';
 import { pad, useCountdown } from './countdown';
 import { NegIcon } from './negIcons';
 
-export const CHECKOUT_URL = 'https://lp.vitavaulthealth.com/preclick';
+export const CHECKOUT_URL = 'https://lp.ballsnbrains.com/preclick';
 export const PRICE = { was: '$105', now: '$59' };
 export const RATING = '4.9';
 

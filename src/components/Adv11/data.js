@@ -21,7 +21,7 @@ const imgAromatase = pv('PV-04');
 const imgLabel = pv('PV-07');
 const imgVersus = pv('PV-10');
 
-export const CHECKOUT_URL = 'https://lp.vitavaulthealth.com/preclick';
+export const CHECKOUT_URL = 'https://lp.ballsnbrains.com/preclick';
 
 export const PRICE = { was: '$105', now: '$59', per: '/month', perDay: '$1.30' };
 

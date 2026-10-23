@@ -100,7 +100,7 @@ const TrustBadge = ({ icon, children }) => (
 // ── CTA button ─────────────────────────────────────────────────────────────
 const CtaButton = ({ children, marginTop = 24 }) => (
   <a
-    href="https://lp.vitavaulthealth.com/preclick"
+    href="https://lp.ballsnbrains.com/preclick"
     className="group transition duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:brightness-95"
     style={{
       display: 'flex',
