@@ -134,7 +134,7 @@ export const body = [
       ['Mushroom source', 'Fruiting body, dual-extracted', 'Likely mycelium grown on rice'],
       ['Cancel', 'One click', 'See Reddit'],
       ['Guarantee', '**365 days**', '30 days'],
-      ['Price', '$59/month', '$45/month, plus the second coffee you still buy'],
+      ['Price', '$49/month', '$45/month, plus the second coffee you still buy'],
     ],
   },
   { t: 'cta' },
@@ -218,8 +218,8 @@ export const caseStudy =
 export const offer = {
   name: "BALLS N'BRAINS™ Mushroom Coffee For Men",
   tagline: 'Your entire testosterone stack. One scoop. One coffee.',
-  was: '$105',
-  now: '$59',
+  was: '$88',
+  now: '$49',
   label: '44% OFF FOR LIFE — NO CODE NEEDED',
   includedTitle: 'Included:',
   included: [
