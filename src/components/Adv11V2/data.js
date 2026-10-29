@@ -95,7 +95,7 @@ export const body = [
 
   { t: 'h2', text: "Why I'm telling you this" },
   { t: 'p', text: 'Because Dr. Palmer had a bag of something called Balls N\'Brains on his shelf. Not a sample — his own. "It\'s the only mushroom coffee I drink, and the only one I recommend to men," he said.' },
-  { t: 'p', text: 'I was skeptical. It\'s $59. Fourteen dollars more than the bag that had just cost me 91 points of testosterone. But the guarantee is 365 days — they literally call it the "It Was The Bag" Guarantee — so I genuinely had nothing to lose, and I ordered it that night.' },
+  { t: 'p', text: 'I was skeptical. It\'s $49. Four dollars more than the bag that had just cost me 91 points of testosterone. But the guarantee is 365 days — they literally call it the "It Was The Bag" Guarantee — so I genuinely had nothing to lose, and I ordered it that night.' },
   { t: 'p', text: 'He explained it as a three-step protocol, which is the only reason I remembered it:' },
   {
     t: 'steps',
@@ -141,7 +141,7 @@ export const body = [
     },
     after: {
       label: 'What he recommended:',
-      items: ["Balls N'Brains: $59/month — all seven of those, at the studied doses, in one scoop, minus the three mushrooms working against me"],
+      items: ["Balls N'Brains: $49/month — all seven of those, at the studied doses, in one scoop, minus the three mushrooms working against me"],
     },
   },
   { t: 'p', text: '$1.30 a day. Less than the Ryze + Starbucks morning I was already paying for.' },
@@ -187,7 +187,7 @@ export const body = [
   {
     t: 'list',
     items: [
-      ["It's $14 more than Ryze.", "$59 vs $45. If you're only comparing bags, it loses. If you're comparing it to the bag plus the coffee you drink to make up for the bag plus the pills you buy to fix what the bag does, it's the cheapest thing in your kitchen."],
+      ["It's $4 more than Ryze.", "$49 vs $45. If you're only comparing bags, it loses. If you're comparing it to the bag plus the coffee you drink to make up for the bag plus the pills you buy to fix what the bag does, it's the cheapest thing in your kitchen."],
       ['One flavor.', 'Coffee. No mocha, no "golden turmeric latte." If you want a dessert drink, this isn\'t it.'],
       ['Week one is subtle.', "The crash disappears and that's it. The stuff you actually care about — sleep, belt, drive, bloodwork — is a 30-to-90-day story. That's the whole reason the guarantee is a year and not a month."],
     ],
@@ -254,8 +254,8 @@ export const caseStudy = {
 export const offer = {
   name: "BALLS N'BRAINS™ Mushroom Coffee For Men",
   tagline: 'Your entire testosterone stack. One scoop. One coffee.',
-  was: '$105',
-  now: '$59',
+  was: '$88',
+  now: '$49',
   label: '44% OFF FOR LIFE — NO CODE NEEDED',
   includedTitle: 'Included:',
   included: [
