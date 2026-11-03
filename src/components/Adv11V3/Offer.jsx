@@ -33,6 +33,7 @@ export default function OfferBox() {
               {offer.was}
             </span>
             <span className="font-mona text-[3.25rem] leading-none font-semibold text-bb-text-dark">{offer.now}</span>
+            <span className="pb-1.5 text-[0.9375rem] text-bb-muted">{offer.per}</span>
           </div>
           <p className="mt-3 inline-block rounded-md bg-bb-red px-2.5 py-1 text-[0.75rem] font-bold text-white">
             {offer.label}
