@@ -358,6 +358,7 @@ const OfferBand = () => (
           <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <s className="text-xl text-gray-400">{offer.was}</s>
             <span style={{ fontSize: 44, fontWeight: 900, color: '#111', lineHeight: 1 }}>{offer.now}</span>
+            <span className="text-gray-600">{offer.per}</span>
             <span className="rounded-md px-2 py-1 text-xs font-bold text-white" style={{ background: '#dc2626' }}>
               {offer.label}
             </span>
