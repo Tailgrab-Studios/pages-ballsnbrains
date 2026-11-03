@@ -203,7 +203,10 @@ export const MobileBar = () => {
             <p className="flex items-center gap-1 text-[0.75rem] text-bb-text-dim">
               <Stars size={11} /> {RATING.score}
             </p>
-            <p className="font-mona text-[1.125rem] font-semibold text-white">{PRICE.now}</p>
+            <p className="font-mona text-[1.125rem] font-semibold text-white">
+              {PRICE.now}
+              <span className="text-[0.75rem] font-normal text-bb-text-dim">{PRICE.per}</span>
+            </p>
           </div>
         </div>
         <a href={href} data-anim="on" className="btn-cta btn-cta-sm shrink-0 whitespace-nowrap">
