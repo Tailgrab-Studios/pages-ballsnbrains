@@ -39,8 +39,9 @@ export default function OptimizeSection() {
               <p>
                 Drinking Balls &amp; Brains Testosterone Coffee each morning rebalances the Hormonal
                 Seesaw—lowering cortisol by up to 27.9% while amplifying testosterone production by
-                15–46%—using the combined power of clinical-dose Tongkat Ali, Ashwagandha, Fadogia,
+                15–46%—using the combined power of clinical-dose Tongkat Ali, Ashwagandha,
                 and functional mushrooms.
+                {/* Original: "...Tongkat Ali, Ashwagandha, Fadogia, and functional mushrooms." */}
               </p>
               <p>
                 This stops the testosterone-to-estrogen conversion and restores your natural

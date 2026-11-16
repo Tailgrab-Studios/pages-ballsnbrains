@@ -1,4 +1,5 @@
 node_modules/
 dist/
+p2-v2/
 .env
 .env.local

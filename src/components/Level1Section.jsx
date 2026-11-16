@@ -42,7 +42,7 @@ export default function Level1Section() {
                   The Solution:
                 </strong>{' '}
                 Balls &amp; Brains uses just 100mg of caffeine (1/3 of regular
-                coffee) combined with L-Theanine (100mg) and MCT Oil Powder
+                coffee) combined with L-Theanine (200mg) and MCT Oil Powder
                 (2000mg).
               </p>
               <p>

@@ -314,3 +314,38 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(1.05);
   }
 }
+
+/* ── Black Friday ─────────────────────────────── */
+@keyframes bfShimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes bfPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(207, 153, 71, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(207, 153, 71, 0); }
+}
+.bf-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.bf-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 230, 180, 0.28), transparent);
+  animation: bfShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.bf-pulse { animation: bfPulse 2s ease-out infinite; }
+.bf-gold-text {
+  background: linear-gradient(90deg, #FED9A5 0%, #D09439 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-shimmer::after, .bf-pulse { animation: none; }
+}

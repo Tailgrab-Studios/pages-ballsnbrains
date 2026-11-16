@@ -1,30 +1,16 @@
 import { useState } from 'react';
-import dep1 from '@assets/videos/depoiments/dep1.mp4';
-import dep2 from '@assets/videos/depoiments/dep2.mp4';
-import dep3 from '@assets/videos/depoiments/dep3.mp4';
-import dep4 from '@assets/videos/depoiments/dep4.mp4';
-import dep5 from '@assets/videos/depoiments/dep5.mp4';
-import dep6 from '@assets/videos/depoiments/dep6.mp4';
-import dep7 from '@assets/videos/depoiments/dep7.mp4';
-import dep8 from '@assets/videos/depoiments/dep8.mp4';
-import thumb1 from '@assets/videos/depoiments/thumbs/dep1.webp';
-import thumb2 from '@assets/videos/depoiments/thumbs/dep2.webp';
-import thumb3 from '@assets/videos/depoiments/thumbs/dep3.webp';
-import thumb4 from '@assets/videos/depoiments/thumbs/dep4.webp';
-import thumb5 from '@assets/videos/depoiments/thumbs/dep5.webp';
-import thumb6 from '@assets/videos/depoiments/thumbs/dep6.webp';
-import thumb7 from '@assets/videos/depoiments/thumbs/dep7.webp';
-import thumb8 from '@assets/videos/depoiments/thumbs/dep8.webp';
+import vid1 from '@assets/videos/depoiments/comp_UGC1.mp4';
+import vid2 from '@assets/videos/depoiments/comp_UGC2.mp4';
+import vid3 from '@assets/videos/depoiments/comp_UGC3.mp4';
+import vid5 from '@assets/videos/depoiments/comp_UGC5.mp4';
+import vid6 from '@assets/videos/depoiments/comp_UGC6.mp4';
 
 const VIDEOS = [
-  { id: 1, src: dep1, thumb: thumb1 },
-  { id: 2, src: dep2, thumb: thumb2 },
-  { id: 3, src: dep3, thumb: thumb3 },
-  { id: 4, src: dep4, thumb: thumb4 },
-  { id: 5, src: dep5, thumb: thumb5 },
-  { id: 6, src: dep6, thumb: thumb6 },
-  { id: 7, src: dep7, thumb: thumb7 },
-  { id: 8, src: dep8, thumb: thumb8 },
+  { id: 1, src: vid1 },
+  { id: 2, src: vid2 },
+  { id: 3, src: vid3 },
+  { id: 4, src: vid5 },
+  { id: 5, src: vid6 },
 ];
 
 export default function ReviewsWidget() {
@@ -56,13 +42,14 @@ export default function ReviewsWidget() {
                 }}
               >
                 <div className="w-full h-full rounded-full overflow-hidden bg-black">
-                  <img
-                    src={video.thumb}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
+                  <video
+                    src={video.src}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    onLoadedMetadata={e => { e.target.currentTime = 0.5; }}
                     className="w-full h-full object-cover"
+                    aria-hidden="true"
                   />
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -78,9 +65,6 @@ export default function ReviewsWidget() {
                   </div>
                 </div>
               </div>
-              <p className="text-white/60 text-[0.625rem] text-center mt-1.5 leading-tight">
-                {video.label}
-              </p>
             </button>
           ))}
         </div>

@@ -1,12 +1,13 @@
 import kitImg from '@assets/products/3kits-us.webp';
+import { withPageParams } from '@/utils/checkoutUrl';
 
-const EXIT_URL = 'https://ballsnbrains.com/shp/backredirect/us/01/';
+const EXIT_URL = withPageParams('https://ballsnbrains.com/shp/backredirect/us/01/');
 
 export default function ExitIntentPopup({ onClose }) {
   return (
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center p-5 bg-black/80 backdrop-blur-sm"
-      onClick={onClose}
+      onPointerDown={onClose}
     >
       <div
         className="relative w-full max-w-[22rem] rounded-2xl overflow-hidden"
@@ -14,26 +15,13 @@ export default function ExitIntentPopup({ onClose }) {
           background: '#0d0b08',
           boxShadow: '0 0 0 1.5px #c49b43, 0 0 60px 0 rgba(207,153,71,0.25), 0 24px 64px rgba(0,0,0,0.7)',
         }}
-        onClick={(e) => e.stopPropagation()}
+        onPointerDown={(e) => e.stopPropagation()}
       >
         {/* Gold top line */}
         <div
           className="h-[3px] w-full"
           style={{ background: 'linear-gradient(90deg, transparent 0%, #FED9A5 40%, #D09439 70%, transparent 100%)' }}
         />
-
-        {/* Close */}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute top-3 right-3 z-10 w-7 h-7 rounded-full flex items-center justify-center text-white/40 hover:text-white/80 transition-colors cursor-pointer"
-          style={{ background: 'rgba(255,255,255,0.06)' }}
-        >
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
 
         {/* Product image */}
         <div
@@ -106,8 +94,8 @@ export default function ExitIntentPopup({ onClose }) {
 
           <button
             type="button"
-            onClick={onClose}
-            className="text-white/25 hover:text-white/50 text-xs font-medium transition-colors cursor-pointer"
+            onPointerDown={onClose}
+            className="w-full py-2.5 text-white/55 hover:text-white/80 text-sm font-semibold underline underline-offset-2 transition-colors cursor-pointer"
             style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}
           >
             No thanks, I&apos;ll stick with coffee

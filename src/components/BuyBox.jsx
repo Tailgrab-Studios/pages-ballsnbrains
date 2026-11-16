@@ -5,17 +5,20 @@ import bonusManhood from '@assets/bonuses/manhood.webp';
 import bonusBoost from '@assets/bonuses/boost.webp';
 import bonusBed from '@assets/bonuses/bed.webp';
 import bonusEnergy from '@assets/bonuses/energy.webp';
-import { withReferrer } from '@/utils/referrer';
+import { withPageParams } from '@/utils/checkoutUrl';
+import useBlackFriday from '@/utils/useBlackFriday';
 import StarRating from './shared/StarRating';
 import CartIcon from './shared/CartIcon';
 import Accordion from './shared/Accordion';
 import ReviewsWidget from './ReviewsWidget';
+import BlackFridayBanner from './BlackFridayBanner';
 import {
   PLANS_DATA,
   BONUSES_DATA,
   INGREDIENTS,
   TRUST_DATA,
   CHECKOUT,
+  BLACK_FRIDAY,
 } from '@/data/constants';
 
 const KIT_IMAGES = [kit1, kit2, kit3];
@@ -79,9 +82,15 @@ function TrustIcon({ id }) {
 }
 
 export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
-  const plan = PLANS[qty];
-  const offer = plan[mode];
-  const checkoutUrl = withReferrer(CHECKOUT[mode][qty]);
+  const bf = useBlackFriday();
+  // Flatten to one card per bundle: BF pricing while active, otherwise the current tab's pricing.
+  const cards = PLANS.map((p, i) =>
+    bf.active
+      ? { ...BLACK_FRIDAY.plans[i], image: p.image }
+      : { name: p.name, image: p.image, ...p[mode] },
+  );
+  const offer = cards[qty];
+  const checkoutUrl = withPageParams(CHECKOUT[mode][qty]);
 
   function handleAddToCart() {
     if (qty === 0) {
@@ -93,6 +102,8 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
 
   return (
     <div className="min-w-0">
+      {bf.active && <BlackFridayBanner bf={bf} />}
+
       <StarRating />
 
       <h1 className="text-[1.5rem] md:text-[1.75rem] font-bold! leading-tight tracking-tight my-4">
@@ -114,18 +125,22 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
             {offer.old}
           </span>
         )}
-        <span className="bg-[#008236] text-white text-[0.6875rem] font-bold px-2.5 py-0.5 rounded uppercase tracking-wide">
-          {offer.save}
+        <span
+          className={`text-[0.6875rem] font-bold px-2.5 py-0.5 rounded uppercase tracking-wide ${
+            bf.active ? 'bg-black text-bb-gold border border-bb-gold-mid' : 'bg-[#008236] text-white'
+          }`}
+        >
+          {bf.active ? `Black Friday · ${offer.save}` : offer.save}
         </span>
       </div>
 
       <p className="text-white/65 text-[0.9375rem] leading-relaxed mb-3">
-        Naturally{' '}
+        Support{' '}
         <strong className="text-white font-semibold">
-          optimize testosterone
-        </strong>{' '}
-        in weeks, and eliminate brain fog, dead libido, low energy, and dad bod
-        — all with your morning coffee ritual.
+          natural male vitality
+        </strong>
+        , unlock laser focus, and fuel clean, all-day energy, all with your
+        morning coffee ritual.
       </p>
 
       {/* Mode tabs */}
@@ -157,9 +172,8 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
       </p>
 
       {/* Bundle cards */}
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        {PLANS.map((p, i) => {
-          const o = p[mode];
+      <div className={`grid grid-cols-3 gap-2 mb-4 ${bf.active ? 'mt-6' : ''}`}>
+        {cards.map((o, i) => {
           const active = qty === i;
           return (
             <button
@@ -168,20 +182,35 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
               onClick={() => setQty(i)}
               className={`relative text-center rounded-xl border-2 p-2.5 pt-5 transition-colors cursor-pointer ${
                 active
-                  ? 'border-bb-gold-mid bg-[#261F16]'
+                  ? `border-bb-gold-mid bg-[#261F16] ${bf.active ? 'bf-pulse' : ''}`
                   : 'border-bb-separator bg-[#181818] hover:border-white/30'
               }`}
             >
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-bb-gold-mid text-bb-text-dark text-[0.625rem] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+              {o.ribbon && (
+                <span className="absolute -top-6 inset-x-0 text-bb-gold text-[0.5625rem] font-extrabold uppercase tracking-[0.15em] whitespace-nowrap">
+                  {o.ribbon === 'Best Value' ? '★ ' : ''}
+                  {o.ribbon}
+                </span>
+              )}
+              <span
+                className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[0.625rem] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+                  bf.active
+                    ? 'bg-black text-bb-gold border border-bb-gold-mid'
+                    : 'bg-bb-gold-mid text-bb-text-dark'
+                }`}
+              >
                 {o.save}
               </span>
-              <img
-                src={p.image}
-                alt=""
-                className="w-10 h-10 mx-auto object-contain mb-2"
-              />
+              <div className="relative w-10 h-10 mx-auto mb-2">
+                <img src={o.image} alt="" className="w-full h-full object-contain" />
+                {o.free && (
+                  <span className="absolute -right-5 -bottom-1 bg-[#008236] text-white text-[0.5rem] font-black px-1.5 py-0.5 rounded whitespace-nowrap">
+                    {o.free}
+                  </span>
+                )}
+              </div>
               <p className="text-white text-[0.8125rem] font-bold leading-tight">
-                {p.name}
+                {o.name}
               </p>
               {o.old && (
                 <p className="text-white/35 text-[0.6875rem] line-through">
@@ -211,11 +240,22 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
       <button
         type="button"
         onClick={handleAddToCart}
-        className="flex items-center justify-center gap-2.5 w-full h-14 bg-[#008236] hover:brightness-110 text-white text-[0.875rem] font-extrabold tracking-widest uppercase rounded-lg transition-all cursor-pointer mb-4"
+        className={`flex items-center justify-center gap-2.5 w-full h-14 bg-[#008236] hover:brightness-110 text-white text-[0.875rem] font-extrabold tracking-widest uppercase rounded-lg transition-all cursor-pointer mb-4 ${
+          bf.active ? 'bf-shimmer' : ''
+        }`}
       >
-        <CartIcon className="w-4 h-4" />
-        Add to Cart — {offer.cartTotal}
+        <CartIcon className="relative z-[2] w-4 h-4" />
+        <span className="relative z-[2]">
+          {bf.active ? 'Claim Black Friday Deal' : 'Add to Cart'} — {offer.cartTotal}
+        </span>
       </button>
+
+      {bf.active && (
+        <p className="text-center text-[0.8125rem] -mt-2 mb-4">
+          <span className="text-bb-green-light font-bold">You save {offer.youSave} today</span>
+          <span className="text-white/45"> · Price goes back up after Cyber Monday</span>
+        </p>
+      )}
 
       <div className="flex items-center gap-3 flex-wrap mb-5">
         <div className="flex items-center gap-2 text-white/65 text-[0.875rem]">
@@ -264,7 +304,10 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
 
       {/* Bonuses */}
       <p className="text-white/75 text-[0.875rem] mb-3">
-        <strong className="text-white">Exclusive Offer!</strong> Order today for
+        <strong className="text-white">
+          {bf.active ? 'Black Friday Exclusive!' : 'Exclusive Offer!'}
+        </strong>{' '}
+        Order today for
         free bonuses:
       </p>
       <div className="grid grid-cols-4 gap-2 mb-6">

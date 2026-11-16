@@ -2,7 +2,7 @@ import footerLogo from '@assets/utils/footer-logo.svg';
 
 export default function Footer() {
   return (
-    <footer className="bg-bb-dark border-t border-white/10 px-4 py-12 md:py-16 text-center">
+    <footer className="bg-bb-dark px-4 py-12 md:py-16 text-center">
       <div className="max-w-[60rem] mx-auto flex flex-col items-center gap-5">
         <img src={footerLogo} alt="Balls & Brains" className="h-9 md:h-11 object-contain" />
         <p className="text-white text-[0.9375rem] md:text-[1.0625rem]">

@@ -1,11 +1,11 @@
 import kit2 from '@assets/products/2kits.webp';
 import CartIcon from './shared/CartIcon';
 import { CART_POPUP, CHECKOUT } from '@/data/constants';
-import { withReferrer } from '@/utils/referrer';
+import { withPageParams } from '@/utils/checkoutUrl';
 
 export default function CartUpsellPopup({ mode, onClose }) {
   const cfg = CART_POPUP[mode] ?? CART_POPUP.one;
-  const fallbackUrl = withReferrer(CHECKOUT.one[0]);
+  const fallbackUrl = withPageParams(CHECKOUT[mode]?.[0] ?? CHECKOUT.one[0]);
 
   return (
     <div
@@ -113,7 +113,7 @@ export default function CartUpsellPopup({ mode, onClose }) {
         {/* CTA */}
         <div className="px-6 pb-6 space-y-2">
           <a
-            href={withReferrer(cfg.purchaseLink)}
+            href={withPageParams(cfg.purchaseLink)}
             className="flex items-center justify-center gap-2 w-full py-4 bg-[#c49b43] hover:bg-[#d4aa52] text-[#0f0f0f] font-black text-sm rounded-xl transition-all hover:-translate-y-0.5 active:scale-[0.98] no-underline"
           >
             <CartIcon className="w-4 h-4" />

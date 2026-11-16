@@ -67,7 +67,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-bb-dark text-white overflow-x-hidden">
+    <div className="min-h-screen w-full bg-bb-dark text-white overflow-x-clip">
       <AnnouncementBar />
       <Navbar onCartClick={() => setPopupOpen(true)} />
       <HeroSection mode={mode} qty={qty} setMode={setMode} setQty={setQty} onOpenPopup={() => setPopupOpen(true)} />
