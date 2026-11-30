@@ -53,12 +53,12 @@ const Deal = ({ className = 'cta-timer' }) => {
   const { text } = useClock();
   return (
     <p className={className}>
-      BLACK FRIDAY ENDS IN: <span className="red">{text}</span>
+      CYBER MONDAY ENDS IN: <span className="red">{text}</span>
     </p>
   );
 };
 
-// Faixa Black Friday fixa no topo (sticky): tag dourada, oferta e contador, como na referência.
+// Faixa Cyber Monday fixa no topo (sticky): tag dourada, oferta e contador, como na referência.
 const TopBar = () => {
   const { hrs, min, sec } = useClock();
   return (

@@ -348,7 +348,7 @@
 .a13 .why .wide-img{order:-1;margin:10px 0 26px}
 }
 
-/* ---- Black Friday (branch 13-v1-bf): faixa fixa no topo, selo no hero e pílula da oferta ---- */
+/* ---- Cyber Monday (branch 13-v1-cm; mesmas classes bf-* da versão Black Friday): faixa fixa no topo, selo no hero e pílula da oferta ---- */
 .a13 .bf-tag{display:inline-block;background:var(--btn);color:var(--btn-ink);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:3px;white-space:nowrap}
 .a13 .topbar{gap:16px;border-bottom:1px solid rgba(207,153,71,.35)}
 .a13 .topbar-txt{display:flex;align-items:center;gap:14px}

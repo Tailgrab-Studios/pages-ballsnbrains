@@ -38,8 +38,8 @@ export const reels = [
   [8, 9, 10, 11, 12, 13, 14].map(ba),
 ];
 
-// Versão Black Friday: faixa fixa no topo com a tag, a oferta e o contador (o mesmo das CTAs).
-export const topbar = { tag: 'Black Friday', line: 'Up to 44% off · today only', ends: 'Ends in' };
+// Versão Cyber Monday: faixa fixa no topo com a tag, a oferta e o contador (o mesmo das CTAs).
+export const topbar = { tag: 'Cyber Monday', line: 'Up to 44% off · today only', ends: 'Ends in' };
 
 export const hero = {
   bf: 'Biggest sale of the year — 44% off',
@@ -56,7 +56,7 @@ export const hero = {
       mushrooms in the scoop. The clinic can wait. ☕
     </>
   ),
-  cta: 'Black Friday - save 44%',
+  cta: 'Cyber Monday - save 44%',
 };
 
 export const press = [
@@ -68,7 +68,7 @@ export const press = [
 
 export const strip = ['Testosterone skyrocketing', 'Man boobs melting', 'Beer belly gone'];
 
-export const cta = { product: "Balls N'Brains Mushroom Coffee", tag: 'BLACK FRIDAY SALE', label: 'Claim Black Friday Deal' };
+export const cta = { product: "Balls N'Brains Mushroom Coffee", tag: 'CYBER MONDAY SALE', label: 'Claim Cyber Monday Deal' };
 
 export const intro = {
   h2: (
@@ -121,7 +121,7 @@ export const mech3 = {
   close: 'That’s the difference between a mushroom coffee made for everybody and one made for men over 35.',
 };
 
-export const marquee = 'Black Friday · 44% off · 365 days to decide';
+export const marquee = 'Cyber Monday · 44% off · 365 days to decide';
 
 export const timeline = {
   h2: (
@@ -246,16 +246,16 @@ export const table = {
 };
 
 export const offer = {
-  last: ['Black Friday', 'Last Chance'],
-  banner: { reviews: '2,847', rating: '4.9★', small: 'Black Friday · 365-day risk-free trial' },
+  last: ['Cyber Monday', 'Last Chance'],
+  banner: { reviews: '2,847', rating: '4.9★', small: 'Cyber Monday · 365-day risk-free trial' },
   badges: ['1 Scoop A Day', 'Tastes Like Coffee', 'Made In The USA'],
   review: {
     img: avMarcus,
     name: 'Marcus T., 65',
     text: 'I’ve been drinking the same coffee for 35 years. My daughter sent me this in January and said, “Dad, just try it for a month.” My T doubled in 3 months.',
   },
-  pill: 'Black Friday sale',
-  h: ['Black Friday:', '44% off today only!'],
+  pill: 'Cyber Monday sale',
+  h: ['Cyber Monday:', '44% off today only!'],
   sub: 'The discount locks at today’s price for as long as you stay subscribed.',
   cta: 'Claim 44% off →',
   price: { now: '$39/POUCH', was: '$88' },
