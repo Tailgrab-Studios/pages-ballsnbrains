@@ -2,15 +2,21 @@ import { useEffect, useState } from 'react';
 import { BLACK_FRIDAY } from '@/data/constants';
 
 const END = new Date(BLACK_FRIDAY.endsAt).getTime();
+const DAY = 86400000;
 
+/* Evergreen: the sale never turns off. Once endsAt passes, the countdown
+   rolls over to the same time on the next day (end of day, US Eastern). */
 function getRemaining() {
-  return Math.max(0, END - Date.now());
+  const now = Date.now();
+  if (now < END) return END - now;
+  const target = END + Math.ceil((now - END + 1) / DAY) * DAY;
+  return target - now;
 }
 
 /** Returns { active, days, hours, minutes, seconds } and ticks every second while active. */
 export default function useBlackFriday() {
   const [ms, setMs] = useState(getRemaining);
-  const active = BLACK_FRIDAY.enabled && ms > 0;
+  const active = BLACK_FRIDAY.enabled;
 
   useEffect(() => {
     if (!active) return undefined;

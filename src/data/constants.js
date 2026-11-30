@@ -1,9 +1,9 @@
 const _cfg = (typeof window !== 'undefined' && window.__BB_CONFIG__) || {};
 
-/* Black Friday campaign. Everything BF-related turns off automatically after endsAt. */
+/* Cyber Monday campaign. Always on: after endsAt the countdown restarts daily (see useBlackFriday). */
 export const BLACK_FRIDAY = {
   enabled: true,
-  endsAt: '2026-11-30T23:59:59-05:00', // end of Cyber Monday, US Eastern
+  endsAt: '2026-11-30T23:59:59-05:00', // first deadline; afterwards it rolls to end of each day, US Eastern
   headline: 'Cyber Monday Sale',
   maxDiscount: '61%',
   /* BF pricing replaces PLANS_DATA on the Subscribe & Save tab while the sale is active (One-Time keeps regular prices). */
