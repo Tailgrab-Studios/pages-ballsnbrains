@@ -68,33 +68,12 @@
 .a13 .mech>h3{grid-area:title;align-self:end}
 .a13 .mech-media{grid-area:media;align-self:center}
 .a13 .mech-body{grid-area:body;align-self:start}
-.a13 .mech-media img{width:496px;height:496px;object-fit:cover;border-radius:6px}
+.a13 .mech-media img{width:496px;height:auto;border-radius:6px}
 .a13 .mech h3{font-size:30px;font-weight:600!important;line-height:39px;margin-bottom:14px}
 .a13 .mech p{font-size:20px;line-height:26px;margin-bottom:24px}
 .a13 .chain{list-style:none;margin:0 0 24px}
 .a13 .chain li{font-size:20px;line-height:30px;display:flex;gap:10px;align-items:center}
 .a13 .chain li::before{content:'';width:14px;height:14px;border-radius:3px;border:1.5px solid var(--gold);flex-shrink:0}
-.a13 .chart{background:#16161a;border-radius:10px;padding:26px 24px;width:496px}
-.a13 .chart-t{font-size:22px;margin-bottom:22px;color:#fff}
-.a13 .chart-t .b{color:var(--gold-light)}
-.a13 .chart-t .v{color:var(--gold)}
-.a13 .chart-grid{display:grid;grid-template-columns:1fr 1fr;row-gap:30px;column-gap:0}
-.a13 .chart-cell{padding:0 10px}
-.a13 .chart-cell+.chart-cell{border-left:1px solid #333}
-.a13 .chart-leg{display:flex;gap:18px;font-size:13px;color:#bbb;margin:-12px 0 20px}
-.a13 .chart-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.a13 .chart-leg .lb{background:var(--gold)}
-.a13 .chart-leg .lc{background:#e9e1d6}
-.a13 .chart-cell h5{font-size:17px;font-weight:500!important;text-align:center;margin-bottom:8px;color:var(--gold-light)}
-.a13 .chart-cell h5 .b{color:var(--gold-light)}
-.a13 .chart-cell h5 .v{color:var(--gold)}
-.a13 .bars{display:flex;justify-content:space-around}
-.a13 .bar{text-align:center;width:33%}
-.a13 .bar .x{color:var(--gold);font-size:19px;margin-bottom:6px}
-.a13 .bar .col{height:44px;display:flex;align-items:flex-end;justify-content:center;gap:4px}
-.a13 .bar .col i{display:block;width:12px;background:var(--gold);border-radius:2px}
-.a13 .bar .col i.s{background:#e9e1d6;height:6px!important}
-.a13 .bar .l{font-size:13px;margin-top:6px}
 .a13 .cta-stack{text-align:center;margin:40px 0 50px;position:relative;z-index:1}
 .a13 .cta-kicker{font-size:22px;margin-bottom:12px}
 .a13 .cta-kicker .red{font-weight:600}
@@ -118,8 +97,6 @@
 .a13 .bubble-card{background:#fff;color:#111;border-radius:20px;padding:18px 20px;font-size:17px;line-height:24px;max-width:296px}
 .a13 .bubble-card b{display:block;margin-bottom:4px}
 .a13 .bubble-img{margin:10px 0 0 62px;width:196px;height:220px;object-fit:cover;border-radius:6px}
-.a13 .mosaic{display:grid;grid-template-columns:repeat(10,1fr);gap:0;margin:40px 0 0;position:relative;z-index:1}
-.a13 .mosaic img{width:100%;aspect-ratio:1/2;object-fit:cover;height:200px}
 .a13 .prose{max-width:1260px;margin:0 auto}
 .a13 .prose p{font-size:20px;line-height:26px;margin-bottom:26px}
 .a13 .prose ol{margin:0 0 26px 24px}
@@ -159,22 +136,12 @@
 .a13 .offer-line s{color:#777;font-weight:400;margin-left:10px}
 .a13 .offer-note{display:inline-block;background:#f7efe5;color:#111;padding:12px 30px;font-size:17px;margin:20px 0 16px}
 .a13 .offer-g{font-style:italic;font-size:17px}
-.a13 .news{text-align:center;padding:150px 0 80px;position:relative;z-index:1}
-.a13 .news h2{font-size:45px;font-weight:600!important;margin-bottom:16px}
-.a13 .news p{font-size:18px;margin-bottom:18px}
-.a13 .news form{display:flex;justify-content:center;gap:12px}
-.a13 .news input{width:322px;height:76px;background:#444;border:1px solid #888;color:#fff;font-size:16px;padding:0 18px;font-family:var(--font)}
-.a13 .news button{width:280px;height:76px;background:var(--btn);color:var(--btn-ink);border:0;border-radius:3px;font-size:22px;font-weight:600;letter-spacing:3px;text-transform:uppercase;font-family:var(--font)}
-.a13 footer{background:var(--gold-dark);padding:45px 0 15px;position:relative;z-index:1}
-.a13 .foot{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:0 20px}
+.a13 footer{background:var(--gold-dark);padding:45px 0 15px;margin-top:60px;position:relative;z-index:1}
+.a13 .foot{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;padding:0 20px}
 .a13 .foot h5{font-size:27px;font-weight:700!important;line-height:32px;margin-bottom:22px}
 .a13 .foot h6{font-size:20px;font-weight:600!important;margin-bottom:10px}
-.a13 .foot p,.a13 .foot a{font-size:14px;line-height:1.3;display:block;text-decoration:none;margin-bottom:12px}
-.a13 .social{display:flex;gap:14px}
-.a13 .social span{width:24px;height:24px;border-radius:50%;background:#fff;display:inline-block}
+.a13 .foot p{font-size:14px;line-height:1.3;display:block;margin-bottom:12px}
 .a13 .foot-bar{border-top:1px solid rgba(255,255,255,.35);margin-top:40px;padding-top:30px;text-align:center}
-.a13 .pay{display:flex;gap:8px;justify-content:center;margin:22px 0}
-.a13 .pay span{width:38px;height:24px;background:#fff;border-radius:3px;display:inline-block}
 .a13 .disc{max-width:1140px;margin:30px auto 20px;border:1px solid rgba(255,255,255,.55);padding:30px;font-size:15px;line-height:1.55;text-align:left}
 .a13 .fda{max-width:1140px;margin:0 auto;font-size:11.5px;line-height:1.9;text-align:left}
 .a13 .mobile-bar{display:none}
@@ -182,7 +149,6 @@
 .a13 .slot small{font-size:10px;letter-spacing:1px;font-weight:400}
 .a13 .bubble-av.slot{font-size:9px;letter-spacing:.5px}
 .a13 .bubble-img.slot{width:196px;height:220px;border-radius:6px;margin:10px 0 0 62px}
-.a13 .mosaic .mos-slot{height:200px;font-size:11px;border-color:#3d3d3d}
 .a13 .ba{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1260px;margin:36px auto 70px;border-radius:6px;overflow:hidden;aspect-ratio:2/1}
 .a13 .ba-half{font-size:20px}
 .a13 .ba-half small{font-size:12px}
@@ -222,10 +188,7 @@
 .a13 .mech,.a13 .mech.rev{grid-template-columns:1fr;grid-template-areas:"title" "media" "body";
     background:linear-gradient(180deg,#0e0b06,#17110a);border:1px solid rgba(207,153,71,.28);border-radius:10px;padding:22px 20px;margin:26px 0}
 .a13 .mech>h3{font-size:24px;line-height:31px;margin-bottom:16px}
-.a13 .mech-media img{width:100%;height:auto;aspect-ratio:1/1;margin-bottom:18px}
-.a13 .chart{width:100%;padding:16px 12px;margin-bottom:18px}
-.a13 .chart-grid{grid-template-columns:1fr;row-gap:22px}
-.a13 .chart-cell+.chart-cell{border-left:0;border-top:1px solid #333;padding-top:18px}
+.a13 .mech-media img{width:100%;height:auto;margin-bottom:18px}
 .a13 .mech-body p,.a13 .chain li{font-size:20px;line-height:26px}
 .a13 .chain li{font-size:14px;line-height:22px}
 .a13 .cta-stack{margin:30px 0 38px}
@@ -246,9 +209,6 @@
 .a13 .bubble-card{font-size:14px;line-height:20px;padding:14px 16px}
 .a13 .bubble-av{width:38px;height:38px;font-size:12px}
 .a13 .bubble-img{margin:10px 0 0 48px;width:170px;height:190px}
-.a13 .mosaic{grid-template-columns:repeat(5,1fr)}
-.a13 .mosaic .mos-slot{height:118px;font-size:8px}
-.a13 .mosaic .mos-slot:nth-child(n+16){display:none}
 .a13 .bubble-img.slot{width:170px;height:190px;margin:10px 0 0 48px}
 .a13 .ba-half{font-size:13px}
 .a13 .seal b{font-size:26px}
@@ -276,10 +236,6 @@
 .a13 .offer-cta{font-size:20px;letter-spacing:3px;padding:18px 10px}
 .a13 .offer-line{font-size:20px;letter-spacing:2px}
 .a13 .offer-note{font-size:14px;padding:10px 18px}
-.a13 .news{padding:60px 16px 50px}
-.a13 .news h2{font-size:30px}
-.a13 .news form{flex-direction:column;align-items:stretch}
-.a13 .news input,.a13 .news button{width:100%;height:56px}
 .a13 .foot{grid-template-columns:1fr;gap:26px;padding:0 10px}
 .a13 .foot h5{font-size:27px;line-height:32px}
 .a13 .disc{margin:24px 10px 16px;padding:18px}
@@ -297,9 +253,11 @@
 .a13{min-height:100vh;position:relative}
 /* preflight do Tailwind tira os números da <ol> do eixo HPT */
 .a13 .prose ol{list-style:decimal}
-/* doc: mosaico com fotos do pouch, linha do tempo com mos1/mos4/mos5, imagem larga no "por que funciona" */
+/* mosaico com fotos de transformação de clientes, linha do tempo com mos1/mos4/mos5, imagem larga no "por que funciona" */
 .a13 .bubble-av{background:var(--btn);color:var(--btn-ink)}
-.a13 .rev-av{background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+/* depoimento da oferta: foto real do Marcus no avatar redondo (fica dentro do .offer-media, então
+   desfaz o width:100%/1:1 que o .offer-media img dá pra foto da oferta) */
+.a13 .offer-media .rev-av{width:40px;height:40px;aspect-ratio:auto;object-fit:cover}
 .a13 .why .wide-img{margin:36px auto 70px}
 /* botão do hero com o texto centralizado e o "DEAL ENDING IN" centralizado embaixo dele, como na referência */
 .a13 .hero-cta{margin:0;width:600px;max-width:100%}
@@ -329,22 +287,32 @@
 .a13 .tl[data-anim] .tl-row:not([data-on]) .tl-dot::after{opacity:0}
 .a13 .tl[data-anim] .tl-items,.a13 .tl[data-anim] .tl-bub{transition:opacity .7s ease,transform .7s ease}
 .a13 .tl[data-anim] .tl-row:not([data-seen]) .tl-items,.a13 .tl[data-anim] .tl-row:not([data-seen]) .tl-bub{opacity:0;transform:translateY(28px)}
-/* oferta: só o pouch sem fundo, centralizado num brilho âmbar (o preto do pacote destaca); faixa no
-   topo, selos à esquerda e depoimento embaixo ficam no fluxo, sem cobrir o pacote */
-.a13 .offer-media{display:flex;flex-direction:column;aspect-ratio:1/1;background:radial-gradient(70% 60% at 50% 48%,rgba(214,160,82,.9) 0%,rgba(150,98,38,.55) 45%,rgba(43,29,11,0) 100%),linear-gradient(180deg,#3a2810 0%,#1a1108 100%)}
-.a13 .offer-banner{position:static}
-.a13 .offer-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px 0}
-.a13 .offer-media .offer-pouch{width:auto;height:100%;max-width:52%;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+/* oferta: foto do pouch na montanha (hero phone, 4:5) cobrindo a caixa inteira; faixa no topo, selos
+   à esquerda e depoimento embaixo ficam no fluxo por cima da foto, sem cobrir o pacote */
+.a13 .offer-media{display:flex;flex-direction:column;aspect-ratio:4/5}
+.a13 .offer-media .offer-photo{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.a13 .offer-banner,.a13 .offer-stage{position:relative;z-index:1}
+.a13 .offer-stage{flex:1;min-height:0}
 .a13 .offer-badges{top:50%;transform:translateY(-50%)}
-/* relative + z-index: fica acima da sombra do pouch (filter pinta numa camada acima); inset:auto zera o left/bottom de quando era absoluto */
+/* inset:auto zera o left/bottom de quando era absoluto */
 .a13 .offer-review{position:relative;inset:auto;z-index:1;margin:0 20px 18px}
+/* "3pm Crash": duas faixas de fotos em loop (trilha = 2 metades iguais, anda meia largura), a de cima
+   pra esquerda e a de baixo pra direita; rodam sempre, sem parar no hover */
+.a13 .reels{margin:40px 0 0;position:relative;z-index:1;overflow:hidden}
+.a13 .reel-track{display:flex;width:max-content;animation:a13-mq 70s linear infinite}
+.a13 .reel-rev .reel-track{animation-direction:reverse}
+.a13 .reel img{height:200px;width:auto;max-width:none;flex:none}
+/* o index.css congela toda animação com "reduzir movimento"; o carrossel fica de fora */
+@media(prefers-reduced-motion:reduce){.a13 .reel-track{animation-duration:70s!important;animation-iteration-count:infinite!important}}
 /* hero: fundo novo com o pouch e o selo na própria imagem (mesma composição do fundo da referência) */
 .a13 .hero-bg{display:block}
 .a13 .hero-bg img{width:100%}
 @media(min-width:901px){
-/* cobre o hero inteiro, produto na coluna da direita; escurece só a esquerda pra leitura do texto */
+/* cobre o hero inteiro, produto na coluna da direita; escurece só a esquerda pra leitura do texto.
+   Ancorado em 15% no x: quando a tela é mais estreita que a foto (ex.: 1024px), o corte sai quase
+   todo da direita e o pouch (58–77% da foto) não entra embaixo do texto */
 .a13 .hero-bg{position:absolute;inset:0;z-index:0}
-.a13 .hero-bg img{height:100%;object-fit:cover;object-position:78% 40%}
+.a13 .hero-bg img{height:100%;object-fit:cover;object-position:15% 40%}
 .a13 .hero::before{z-index:1;background:linear-gradient(90deg,rgba(10,9,8,.85) 0%,rgba(10,9,8,.55) 40%,rgba(10,9,8,0) 66%)}
 .a13 .hero-in,.a13 .press{z-index:2}
 /* barra do topo (67px) + hero = 1 tela. A altura natural do conteúdo é 809px; em telas mais baixas
@@ -363,18 +331,52 @@
 @media(max-width:900px){
 /* no mobile o bloco do botão ocupa a coluna (os 600px do desktop alargariam a coluna do grid) */
 .a13 .hero-cta{width:auto}
-/* hero: recorte do pouch abaixo do botão, com os cartões de prova por cima da base (como na referência) */
-.a13 .hero-bg{position:relative;z-index:1;margin-top:6px}
-.a13 .hero-bg img{height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 72%,transparent 100%)}
+/* hero: foto 4:5 do pouch abaixo do botão, com os cartões de prova por cima da base (como na referência).
+   Fundo no tom do céu do topo da foto (#19171a), sem o dourado na diagonal, e a foto sobe um pouco pra
+   trás do "DEAL ENDING IN" entrando num degradê longo: emenda sem faixa entre o fundo e a foto */
+.a13 .hero{background:linear-gradient(180deg,#0f0d0c 0%,#19171a 100%)}
+.a13 .hero::before{content:none}
+.a13 .hero-in{z-index:2}
+.a13 .hero-bg{position:relative;z-index:1;margin-top:-40px}
+.a13 .hero-bg img{height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 72%,transparent 100%)}
 .a13 .press{margin-top:-90px;z-index:2}
 /* linha do tempo no mobile: linha à esquerda (15px) e 40px entre etapas */
 .a13 .tl{--row-gap:40px}
 .a13 .tl-row:not(:last-child)::before,.a13 .tl-row:not(:last-child)::after{left:15px}
-/* oferta no mobile: caixa mais alta pra caber pouch, selos e depoimento sem apertar */
-.a13 .offer-media{aspect-ratio:4/5}
-.a13 .offer-stage{padding:10px 0}
 .a13 .offer-review{margin:0 12px 10px}
-.a13 .mosaic img{height:118px}
-.a13 .mosaic img:nth-child(n+16){display:none}
+.a13 .reel img{height:140px}
 .a13 .why .wide-img{order:-1;margin:10px 0 26px}
+}
+
+/* ---- Black Friday (branch 13-v1-bf): faixa fixa no topo, selo no hero e pílula da oferta ---- */
+.a13 .bf-tag{display:inline-block;background:var(--btn);color:var(--btn-ink);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:3px;white-space:nowrap}
+.a13 .topbar{gap:16px;border-bottom:1px solid rgba(207,153,71,.35)}
+.a13 .topbar-txt{display:flex;align-items:center;gap:14px}
+.a13 .topbar-txt .bf-tag{font-size:12px;letter-spacing:2px;color:var(--btn-ink)}
+.a13 .topbar-txt .topbar-off{font-size:14px;font-weight:700;letter-spacing:2.6px}
+.a13 .topbar-ends{font-size:12px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:#a89272}
+.a13 .cd-wrap{background:none;padding:0;gap:4px}
+.a13 .cd-unit{background:#1b150c;border:1px solid rgba(207,153,71,.5);border-radius:4px;padding:4px 6px 3px;min-width:42px}
+.a13 .cd-unit b{color:#fed9a5;font-size:18px}
+.a13 .cd-unit small{color:#a89272;font-size:9px;letter-spacing:1px}
+.a13 .cd-sep{color:var(--gold);margin-top:-14px}
+.a13 .bf-hero{display:inline-flex;align-items:center;gap:12px;background:rgba(0,0,0,.5);border:1px solid rgba(207,153,71,.6);border-radius:4px;padding:5px 14px 5px 5px;margin-bottom:16px;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fed9a5}
+.a13 .pill{background:var(--btn);color:var(--btn-ink);border:0;font-weight:700}
+@media(min-width:901px){
+/* o selo soma ~49px ao hero: altura natural 809 → 858 na escala do --u */
+.a13 .hero{--u:clamp(0.7px,calc((100vh - 67px) / 858),1px)}
+.a13 .bf-hero{font-size:calc(var(--u) * 14);margin-bottom:calc(var(--u) * 16)}
+}
+@media(max-width:900px){
+.a13 .topbar{flex-direction:row;flex-wrap:wrap;gap:6px 10px;padding:9px 8px 10px}
+.a13 .topbar-txt{width:100%;justify-content:center;gap:10px}
+.a13 .topbar-txt .bf-tag{font-size:10px;letter-spacing:1.5px;padding:5px 8px}
+.a13 .topbar-txt .topbar-off{font-size:11px;letter-spacing:1.4px}
+.a13 .topbar-ends{font-size:10px;letter-spacing:1.6px}
+.a13 .cd-unit{min-width:36px;padding:3px 4px 2px}
+.a13 .cd-unit b{font-size:15px}
+.a13 .cd-unit small{font-size:8px}
+.a13 .bf-hero{font-size:11px;letter-spacing:1.3px;gap:8px;margin-bottom:12px;padding-right:10px}
+.a13 .bf-hero .bf-tag{font-size:10px;letter-spacing:1.5px;padding:5px 8px}
+.a13 .last{font-size:34px;line-height:38px}
 }

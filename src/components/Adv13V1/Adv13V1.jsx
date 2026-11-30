@@ -1,14 +1,13 @@
 // ADV13 V1 — clone de layout de primalviking.com/pages/natural-t-booster-40 com a copy da B&B.
 // Port do HTML do pacote DEV (ref/ADV13/ADV13 l HTML l DEV l 28.09.26/ADV13-V1.html): mesmo markup e CSS
 // (adv13.css, escopado em .a13). Onde o HTML tinha marcador de foto de cliente, entra o que o doc pede:
-// fotos do pouch no mosaico e na linha do tempo (mos1/mos4/mos5) e a imagem larga ao nascer do sol.
+// fotos de transformação de clientes no carrossel, fotos do pouch na linha do tempo (mos1/mos4/mos5) e a imagem larga ao nascer do sol.
 import { useEffect, useRef } from 'react';
 import { pad, useCountdown } from '../Pv/countdown';
 import { useCheckoutHref } from '../Pv/ui';
 import './adv13.css';
 import { stripIcons } from './stripIcons';
 import {
-  chart,
   cta,
   fail,
   footer,
@@ -19,11 +18,10 @@ import {
   mech1,
   mech2,
   mech3,
-  mosaic,
-  news,
   offer,
   press,
   quoteTitle,
+  reels,
   strip,
   table,
   timeline,
@@ -55,19 +53,21 @@ const Deal = ({ className = 'cta-timer' }) => {
   const { text } = useClock();
   return (
     <p className={className}>
-      DEAL ENDING IN: <span className="red">{text}</span>
+      BLACK FRIDAY ENDS IN: <span className="red">{text}</span>
     </p>
   );
 };
 
+// Faixa Black Friday fixa no topo (sticky): tag dourada, oferta e contador, como na referência.
 const TopBar = () => {
   const { hrs, min, sec } = useClock();
   return (
     <div className="topbar">
       <span className="topbar-txt">
-        <span>{topbar.line1}</span>
-        <span>{topbar.line2}</span>
+        <span className="bf-tag">{topbar.tag}</span>
+        <span className="topbar-off">{topbar.line}</span>
       </span>
+      <span className="topbar-ends">{topbar.ends}</span>
       <span className="cd-wrap">
         <span className="cd-unit">
           <b>{hrs}</b>
@@ -109,6 +109,10 @@ const Hero = () => {
     <section className="hero">
       <div className="hero-in">
         <div>
+          <div className="bf-hero">
+            <span className="bf-tag">{topbar.tag}</span>
+            {hero.bf}
+          </div>
           <div className="hero-stars">
             <b>★★★★★</b> {hero.stars}
           </div>
@@ -148,42 +152,23 @@ const Hero = () => {
   );
 };
 
-const Chart = () => (
-  <div className="chart">
-    <div className="chart-t">
-      <span className="b">{chart.ours}</span> <span className="v">vs</span> {chart.theirs}
+// Carrossel do "3pm Crash": cada faixa repete as fotos até cada metade da trilha passar de ~18
+// fotos (mais larga que telas de 2560px) e a trilha anda meia largura em loop (adv13.css). Só a
+// primeira cópia de cada foto tem alt; o resto é repetição visual.
+const REEL_MIN = 18;
+
+const Reel = ({ items, reverse }) => {
+  const half = Array.from({ length: Math.ceil(REEL_MIN / items.length) }, () => items).flat();
+  return (
+    <div className={reverse ? 'reel reel-rev' : 'reel'}>
+      <div className="reel-track">
+        {[...half, ...half].map((m, i) => (
+          <Img key={i} img={i < items.length ? m : { ...m, alt: '' }} sizes={`${Math.round((200 * m.w) / m.h)}px`} />
+        ))}
+      </div>
     </div>
-    <div className="chart-leg">
-      <span>
-        <i className="lb" />
-        {chart.ours}
-      </span>
-      <span>
-        <i className="lc" />
-        {chart.theirs}
-      </span>
-    </div>
-    <div className="chart-grid">
-      {chart.cells.map(([title, bars]) => (
-        <div className="chart-cell" key={title}>
-          <h5>{title}</h5>
-          <div className="bars">
-            {bars.map(([x, ours, theirs, label]) => (
-              <div className="bar" key={label}>
-                <div className="x">{x}</div>
-                <div className="col">
-                  <i style={{ height: ours }} />
-                  <i className="s" style={{ height: theirs }} />
-                </div>
-                <div className="l">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-);
+  );
+};
 
 const Bubble = ({ q }) => (
   <div className="tl-bub">
@@ -318,17 +303,9 @@ const Offer = () => {
           <u>{offer.banner.reviews}</u> men · <u>{offer.banner.rating}</u> average rating
           <small>{offer.banner.small}</small>
         </div>
-        {/* só o pouch, centralizado; os selos ficam à esquerda sem encostar nele */}
+        {/* foto do pouch na montanha (a "hero phone") cobrindo a caixa; selos à esquerda, fora do pacote */}
+        <Img img={images.heroMobile} className="offer-photo" sizes="(max-width: 900px) 92vw, 540px" />
         <div className="offer-stage">
-          <img
-            className="offer-pouch"
-            src={images.offerPouch.src}
-            width={images.offerPouch.w}
-            height={images.offerPouch.h}
-            alt={images.offerPouch.alt}
-            loading="lazy"
-            decoding="async"
-          />
           <div className="offer-badges">
             {offer.badges.map((b) => (
               <span key={b}>{b}</span>
@@ -336,7 +313,7 @@ const Offer = () => {
           </div>
         </div>
         <div className="offer-review">
-          <span className="rev-av">{offer.review.initials}</span>
+          <img className="rev-av" src={offer.review.img} alt="" width={40} height={40} loading="lazy" decoding="async" />
           <div>
             <b>{offer.review.name}</b>
             {offer.review.text}
@@ -375,14 +352,6 @@ const Footer = () => (
         ))}
       </div>
       <div>
-        <h6>Menu</h6>
-        {footer.menu.map((m) => (
-          <a href="#" key={m}>
-            {m}
-          </a>
-        ))}
-      </div>
-      <div>
         <h6>Contact</h6>
         <p>
           Customer Support
@@ -395,21 +364,8 @@ const Footer = () => (
           {footer.copyright[1]}
         </p>
       </div>
-      <div>
-        <h6>Follow Us</h6>
-        <div className="social">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
     </div>
     <div className="foot-bar">
-      <div className="pay">
-        {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} />
-        ))}
-      </div>
       <div className="disc">{footer.disclaimer}</div>
       <p className="fda">{footer.fda}</p>
     </div>
@@ -452,7 +408,7 @@ export default function Adv13V1() {
           <div className="mech rev">
             <h3>{mech2.h}</h3>
             <div className="mech-media">
-              <Chart />
+              <Img img={images.mech2} sizes="(max-width: 900px) 92vw, 496px" />
             </div>
             <div className="mech-body">
               {mech2.p.map((p, i) => (
@@ -500,10 +456,9 @@ export default function Adv13V1() {
             {quoteTitle.caps}
           </p>
         </div>
-        <div className="mosaic">
-          {mosaic.map((m, i) => (
-            <Img key={i} img={m} sizes="(max-width: 900px) 20vw, 7.2vw" />
-          ))}
+        <div className="reels">
+          <Reel items={reels[0]} />
+          <Reel items={reels[1]} reverse />
         </div>
         <div className="wrap">
           <CtaStack />
@@ -542,15 +497,6 @@ export default function Adv13V1() {
           </p>
           <Offer />
         </div>
-      </section>
-
-      <section className="news">
-        <h2>{news.h}</h2>
-        <p>{news.p}</p>
-        <form onSubmit={(e) => e.preventDefault()}>
-          <input type="email" placeholder="Enter your email here" aria-label="Email" />
-          <button type="submit">Subscribe</button>
-        </form>
       </section>
 
       <Footer />

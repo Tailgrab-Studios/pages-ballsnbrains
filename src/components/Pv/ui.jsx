@@ -10,8 +10,8 @@ import { useInView } from '../Adv11/ui';
 import { pad, useCountdown } from './countdown';
 import { NegIcon } from './negIcons';
 
-export const CHECKOUT_URL = 'https://lp.vitavaulthealth.com/preclick';
-export const PRICE = { was: '$105', now: '$59' };
+export const CHECKOUT_URL = 'https://lp.ballsnbrains.com/preclick';
+export const PRICE = { was: '$88', now: '$49' };
 export const RATING = '4.9';
 
 // HTML pré-renderizado sai com a URL crua; utm/fbclid entram depois do mount (sem divergir no hydrate).

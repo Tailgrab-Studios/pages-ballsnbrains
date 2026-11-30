@@ -153,7 +153,7 @@ export const reasons = [
     items: [
       "Bottom line? Ryze costs $45, wasn't made for your body, and doesn't do half of what it should.",
       "Balls N'Brains is the only mushroom coffee designed exclusively for the male body — and it saves you over $250/month you'd otherwise spend on separate supplements like ashwagandha, tongkat ali, lion's mane, cordyceps, shilajit, zinc, and vitamin D.",
-      'In a single scoop that tastes just like real coffee, BNB delivers stable energy with no crash or jitters, less cortisol, and more testosterone — for just $59 a month.',
+      'In a single scoop that tastes just like real coffee, BNB delivers stable energy with no crash or jitters, less cortisol, and more testosterone — for just $49 a month.',
       "You can try it risk-free. If you don't like it, just ask for your money back — thanks to their incredible 365-day guarantee. You can also cancel anytime. No stress. No hoops to jump through.",
     ],
     after: ['cta'],
@@ -187,7 +187,7 @@ export const compare = {
     { label: 'Vitamin D3', ours: '2,000 IU', theirs: '—' },
     { label: 'Shiitake, King Trumpet & Turkey Tail', pill: '0×', ours: 'None', theirs: 'Yes' },
     { label: 'Mushrooms', ours: 'Fruiting body, dual extraction', theirs: 'Likely mycelium on grain' },
-    { label: 'Price', ours: '$59/month', theirs: '$45' },
+    { label: 'Price', ours: '$49/month', theirs: '$45' },
   ],
 };
 

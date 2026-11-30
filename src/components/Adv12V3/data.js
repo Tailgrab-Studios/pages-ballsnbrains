@@ -197,7 +197,7 @@ export const compare = {
     { label: 'Mushroom source', ours: 'Fruiting body, dual-extracted', theirs: 'Likely mycelium grown on rice' },
     { label: 'Cancel', ours: 'One click', theirs: 'See Reddit' },
     { label: 'Guarantee', ours: '**365 days**', theirs: '30 days' },
-    { label: 'Price', ours: '$59/month', theirs: '$45/month, plus the second coffee you still buy' },
+    { label: 'Price', ours: '$49/month', theirs: '$45/month, plus the second coffee you still buy' },
   ],
 };
 

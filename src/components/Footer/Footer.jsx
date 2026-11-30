@@ -5,60 +5,25 @@ export default function Footer() {
     <footer className="bg-gray-800 text-white py-12 px-6 mt-20">
       <div className="max-w-4xl mx-auto flex flex-col items-center">
         {/* Logo Institucional */}
-        <div className="text-3xl font-bold mb-10 tracking-tight">
-          Mushroom Coffee Labs
-          <span className="text-xs align-top font-normal">®</span>
+        <div className="flex items-center gap-3 mb-6 font-mono text-2xl md:text-3xl font-bold uppercase tracking-[0.2em]">
+          Balls N'Brains
+          <span className="w-3 h-3 md:w-4 md:h-4 rounded-full bg-orange-500" />
         </div>
 
-        {/* Links de Navegação Centralizados */}
-        <nav className="flex justify-center gap-8 mb-14 text-[15px] font-medium border-b border-gray-900 pb-10 w-full">
-          <a href="#" className="underline underline-offset-4 decoration-1">
-            Privacy
-          </a>
-          <a href="#" className="underline underline-offset-4 decoration-1">
-            Refund
-          </a>
-          <a href="#" className="underline underline-offset-4 decoration-1">
-            Shipping
-          </a>
-          <a href="#" className="underline underline-offset-4 decoration-1">
-            T&C
+        {/* Links + empresa */}
+        <nav className="text-[15px] text-gray-400 mb-2">
+          <a href="#" className="hover:underline">
+            Terms of Service
+          </a>{' '}
+          |{' '}
+          <a href="#" className="hover:underline">
+            Privacy Policy
           </a>
         </nav>
-
-        {/* Informações de Contato e Endereço */}
-        <div className="w-full text-left space-y-8 mb-12">
-          <div className="space-y-4">
-            <h4 className="font-black text-base uppercase">Contact</h4>
-            <div>
-              <p className="font-bold text-[14px]">Send us an email at:</p>
-              <p className="text-[14px] opacity-90">
-                support@tryMushroom Coffee Labs.com
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <h4 className="font-bold text-[14px]">Office hours:</h4>
-            <p className="text-[14px] opacity-90">9am - 5pm EDT (Mon - Sat)</p>
-          </div>
-
-          <div className="space-y-1">
-            <h4 className="font-bold text-[14px]">Business Address:</h4>
-            <address className="not-italic text-[14px] leading-relaxed opacity-90">
-              Mushroom Coffee Labs LLC
-              <br />
-              447 Broadway, 2nd floor, suite 2530, NY 10030, USA
-              <br />
-              <span className="text-xs opacity-80">
-                (for mail only, not for returning items)
-              </span>
-            </address>
-          </div>
-        </div>
+        <p className="text-[14px] text-gray-500 mb-12">BNB Health Inc. 2026</p>
 
         {/* Disclosure Médico e Avisos Legais */}
-        <div className="w-full text-[12px] leading-[1.6] space-y-6 opacity-80 text-left border-t border-gray-900 pt-10">
+        <div className="w-full text-[12px] leading-[1.6] space-y-6 opacity-80 text-left border-t border-gray-900 pt-10 pb-20">
           <p>
             <span className="font-bold">MEDICAL & HEALTH DISCLOSURE:</span> The
             information and other content provided in this page, or in any
@@ -82,12 +47,6 @@ export default function Footer() {
             sent via email and social media comments by real customers, all
             individuals are unique, results may vary.
           </p>
-        </div>
-
-        <div className="w-full text-center text-[11px] font-medium opacity-70 pt-16 pb-20">
-          © 2026, Copyright Mushroom Coffee Labs™ | All Rights Reserved. |
-          Mushroom Coffee Labs™ is a registered trademark and a patented
-          technology.
         </div>
       </div>
     </footer>

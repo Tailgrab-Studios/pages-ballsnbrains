@@ -2,8 +2,10 @@
 // Fonte: ref/ADV13/drive-download-.../ADV13 l V1 l clone PV T-BOOSTER x produto BNB l 28.09.26.docx
 // (+ mapa de preenchimento). Ênfases (marca-texto, laranja, negrito) vêm do HTML do pacote DEV.
 
-// Pouch sem fundo (o mesmo recorte das ofertas do ADV11/ADV12), usado na oferta.
-import offerPouch from '../../assets/adv11/pouch.webp';
+// Artes PV do ADV11 (PV-02 no mecanismo 2, PV-03 no 3).
+import { pv } from '../Pv/images';
+// Foto real do Marcus T., 65 no depoimento da oferta (mesmo banco de avatares das ADVs 11/12).
+import avMarcus from '../../assets/testimonials/person-17-comment.webp';
 
 // Imagens do pacote (Higgsfield, pouch como referência) em webp.
 const files = import.meta.glob('../../assets/adv13/*.webp', { eager: true, import: 'default' });
@@ -14,27 +16,33 @@ const img = (name, sizes, w, h, alt) => {
 };
 
 export const images = {
-  // Fundo do hero (mesma composição do fundo da referência: produto e selo "#1 Rated" na própria imagem).
-  // heroMobile = recorte 4:5 no pouch, usado até 900px.
-  hero: img('hero-bg', [800, 1280, 1672], 1672, 941, 'Balls N’Brains Testosterone Mushroom Coffee pouch on a mountaintop'),
-  heroMobile: img('hero-bg-m', [480, 753], 753, 941, ''),
+  // Fundo do hero (pouch no topo da montanha, mesma composição do fundo da referência).
+  // heroMobile = versão 4:5 ("hero phone"), usada até 900px e também na oferta.
+  hero: img('hero-bg', [800, 1280, 1920, 2688], 2688, 1520, 'Balls N’Brains Testosterone Mushroom Coffee pouch on a mountaintop'),
+  heroMobile: img('hero-bg-m', [480, 893], 893, 1116, 'Balls N’Brains Testosterone Mushroom Coffee pouch on a mountaintop'),
   mech1: img('mech1', [560, 1000], 1400, 1400, 'Ingredients'),
-  mech3: img('mech3', [560, 1000], 1400, 1400, 'Mushrooms'),
-  offerPouch: { src: offerPouch, w: 546, h: 681, alt: 'Balls N’Brains Testosterone Mushroom Coffee' },
+  mech2: pv('PV-02', 'A cup of Ryze next to a cup of Balls N’Brains coffee'),
+  mech3: pv('PV-03', 'Shiitake and King Trumpet next to prolactin, testosterone and HDL vials'),
   wide: img('wide', [800, 1280], 1600, 893, 'Balls N’Brains pouch and mug at sunrise'),
   pouch: img('pouch', [160, 400], 400, 400, 'Balls N’Brains'),
 };
 
-// Fotos de lifestyle do pouch: mos1–mos6 vieram do pacote; mos7–mos13 são recortes 3:4 das fotos
-// reais do PDF de correções.
+// Fotos de lifestyle do pouch (do pacote), usadas nas falas da linha do tempo.
 const mos = (n) => img(`mos${n}`, [240, 480], 1045, 1400, 'Balls N’Brains lifestyle');
-// Mosaico: 10 fotos, nenhuma repetida (eram 28 com 6 cenas se repetindo) e nenhuma igual às da
-// linha do tempo (mos1/mos4/mos5).
-export const mosaic = [8, 2, 10, 3, 12, 6, 9, 11, 7, 13].map(mos);
+// Fotos de transformação de clientes (ref/ADV13/primal-ba, da página da Primal), quadradas.
+const ba = (n) => img(`ba${n}`, [200, 400], 400, 400, 'Customer transformation');
+// Carrossel do "3pm Crash" (os "2,847+ men"): duas faixas rolando em sentidos opostos, na mesma
+// ordem e divisão da Primal (ba1–ba7 em cima, ba8–ba14 embaixo).
+export const reels = [
+  [1, 2, 3, 4, 5, 6, 7].map(ba),
+  [8, 9, 10, 11, 12, 13, 14].map(ba),
+];
 
-export const topbar = { line1: 'End Of Fall Sale 🍂', line2: 'Save up to 44% today only' };
+// Versão Black Friday: faixa fixa no topo com a tag, a oferta e o contador (o mesmo das CTAs).
+export const topbar = { tag: 'Black Friday', line: 'Up to 44% off · today only', ends: 'Ends in' };
 
 export const hero = {
+  bf: 'Biggest sale of the year — 44% off',
   stars: 'Join 2,847+ Men',
   h1: (
     <>
@@ -48,7 +56,7 @@ export const hero = {
       mushrooms in the scoop. The clinic can wait. ☕
     </>
   ),
-  cta: 'Try it risk free - save 44%',
+  cta: 'Black Friday - save 44%',
 };
 
 export const press = [
@@ -60,7 +68,7 @@ export const press = [
 
 export const strip = ['Testosterone skyrocketing', 'Man boobs melting', 'Beer belly gone'];
 
-export const cta = { product: "Balls N'Brains Mushroom Coffee", tag: 'END OF FALL SALE', label: 'End Of Fall Sale' };
+export const cta = { product: "Balls N'Brains Mushroom Coffee", tag: 'BLACK FRIDAY SALE', label: 'Claim Black Friday Deal' };
 
 export const intro = {
   h2: (
@@ -101,18 +109,6 @@ export const mech2 = {
   ],
 };
 
-// Gráfico do mecanismo 2: [rótulo do valor, altura B&B, altura concorrente, nome].
-export const chart = {
-  ours: 'Balls N’Brains',
-  theirs: 'Popular Mushroom Coffee',
-  cells: [
-    ['Hormonal Stack', [['300mg', 44, 3, 'Tongkat Ali'], ['300mg', 44, 3, 'Ashwagandha'], ['250mg', 44, 3, 'Shilajit']]],
-    ['Co-Factors', [['15mg', 44, 3, 'Zinc'], ['2,000 IU', 44, 3, 'Vitamin D3']]],
-    ['Caffeine', [['2×', 44, 22, '100mg vs 48mg']]],
-    ['Mushrooms Against T', [['0', 3, 44, 'Turkey Tail'], ['0', 3, 44, 'Shiitake'], ['0', 3, 44, 'King Trumpet']]],
-  ],
-};
-
 export const mech3 = {
   h: '3. It Leaves Out The Three Mushrooms That Work Against Men',
   p: 'The best-selling mushroom coffees were built for “wellness,” not for a man’s hormones. Three of the most common mushrooms in them pull the wrong way:',
@@ -125,7 +121,7 @@ export const mech3 = {
   close: 'That’s the difference between a mushroom coffee made for everybody and one made for men over 35.',
 };
 
-export const marquee = '365 days to decide. Every dollar back.';
+export const marquee = 'Black Friday · 44% off · 365 days to decide';
 
 export const timeline = {
   h2: (
@@ -250,29 +246,26 @@ export const table = {
 };
 
 export const offer = {
-  last: ['Last Chance', 'Secret Sale'],
-  banner: { reviews: '2,847', rating: '4.9★', small: '365-day risk-free trial' },
+  last: ['Black Friday', 'Last Chance'],
+  banner: { reviews: '2,847', rating: '4.9★', small: 'Black Friday · 365-day risk-free trial' },
   badges: ['1 Scoop A Day', 'Tastes Like Coffee', 'Made In The USA'],
   review: {
-    initials: 'MT',
+    img: avMarcus,
     name: 'Marcus T., 65',
     text: 'I’ve been drinking the same coffee for 35 years. My daughter sent me this in January and said, “Dad, just try it for a month.” My T doubled in 3 months.',
   },
-  pill: 'Last chance secret sale',
-  h: ['44% off for a', 'limited time only!'],
+  pill: 'Black Friday sale',
+  h: ['Black Friday:', '44% off today only!'],
   sub: 'The discount locks at today’s price for as long as you stay subscribed.',
-  cta: 'Get 44% off →',
-  price: { now: '$59/MO', was: '$105' },
+  cta: 'Claim 44% off →',
+  price: { now: '$39/POUCH', was: '$88' },
   note: 'Cancel in one click | FREE shipping',
   guarantee: 'Try it today with a 365-Day Money-Back Guarantee!',
 };
 
-export const news = { h: 'Tips & Exclusive Offers', p: 'Sign up for our emails & get a 10% discount!' };
-
 export const footer = {
   h: 'Built For The Man Who Refuses To Slow Down',
   p: ['One scoop. One coffee. The whole stack.', 'Made for men who still have somewhere to be.'],
-  menu: ['Reviews', 'Ingredients', 'How It Works', 'Guarantee', 'FAQ', 'Terms Of Service', 'Privacy Policy'],
   support: 'support@ballsnbrains.com',
   copyright: ['© 2026 BNB Health Inc.', 'All Rights Reserved.'],
   disclaimer:

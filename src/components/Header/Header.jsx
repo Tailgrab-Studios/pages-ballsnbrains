@@ -3,7 +3,7 @@ export default function Header() {
     <header className="bg-gray-800 text-white py-3 px-6 border-b border-gray-900 shadow-md">
       <div className="max-w-6xl mx-auto flex justify-between items-center m-4">
         <span className="text-lg md:text-2xl ">
-          Advertorial
+          Balls N'Brains
         </span>
 
         <div className="flex items-center gap-3">
