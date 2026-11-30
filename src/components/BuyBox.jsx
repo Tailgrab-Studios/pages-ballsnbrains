@@ -83,9 +83,11 @@ function TrustIcon({ id }) {
 
 export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
   const bf = useBlackFriday();
-  // Flatten to one card per bundle: BF pricing while active, otherwise the current tab's pricing.
+  // BF pricing applies only to Subscribe & Save; One-Time keeps regular prices.
+  const deal = bf.active && mode === 'sub';
+  // Flatten to one card per bundle: BF pricing on the Subscribe tab, otherwise the regular pricing.
   const cards = PLANS.map((p, i) =>
-    bf.active
+    deal
       ? { ...BLACK_FRIDAY.plans[i], image: p.image }
       : { name: p.name, image: p.image, ...p[mode] },
   );
@@ -127,10 +129,10 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
         )}
         <span
           className={`text-[0.6875rem] font-bold px-2.5 py-0.5 rounded uppercase tracking-wide ${
-            bf.active ? 'bg-black text-bb-gold border border-bb-gold-mid' : 'bg-[#008236] text-white'
+            deal ? 'bg-black text-bb-gold border border-bb-gold-mid' : 'bg-[#008236] text-white'
           }`}
         >
-          {bf.active ? `Black Friday · ${offer.save}` : offer.save}
+          {deal ? `Black Friday · ${offer.save}` : offer.save}
         </span>
       </div>
 
@@ -172,7 +174,7 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
       </p>
 
       {/* Bundle cards */}
-      <div className={`grid grid-cols-3 gap-2 mb-4 ${bf.active ? 'mt-6' : ''}`}>
+      <div className={`grid grid-cols-3 gap-2 mb-4 ${deal ? 'mt-2' : ''}`}>
         {cards.map((o, i) => {
           const active = qty === i;
           return (
@@ -182,21 +184,26 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
               onClick={() => setQty(i)}
               className={`relative text-center rounded-xl border-2 p-2.5 pt-5 transition-colors cursor-pointer ${
                 active
-                  ? `border-bb-gold-mid bg-[#261F16] ${bf.active ? 'bf-pulse' : ''}`
+                  ? `border-bb-gold-mid bg-[#261F16] ${deal ? 'bf-pulse' : ''}`
                   : 'border-bb-separator bg-[#181818] hover:border-white/30'
               }`}
             >
-              {o.ribbon && (
+              {o.ribbon && deal && (
+                <span className="bf-sticker absolute top-0 left-1/2 whitespace-nowrap">
+                  Black Friday
+                </span>
+              )}
+              {o.ribbon && !deal && (
                 <span className="absolute -top-6 inset-x-0 text-bb-gold text-[0.5625rem] font-extrabold uppercase tracking-[0.15em] whitespace-nowrap">
                   {o.ribbon === 'Best Value' ? '★ ' : ''}
                   {o.ribbon}
                 </span>
               )}
               <span
-                className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[0.625rem] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
-                  bf.active
-                    ? 'bg-black text-bb-gold border border-bb-gold-mid'
-                    : 'bg-bb-gold-mid text-bb-text-dark'
+                className={`text-[0.625rem] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+                  deal
+                    ? 'inline-block mb-2 bg-black text-bb-gold border border-bb-gold-mid'
+                    : 'absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-bb-gold-mid text-bb-text-dark'
                 }`}
               >
                 {o.save}
@@ -241,16 +248,16 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
         type="button"
         onClick={handleAddToCart}
         className={`flex items-center justify-center gap-2.5 w-full h-14 bg-[#008236] hover:brightness-110 text-white text-[0.875rem] font-extrabold tracking-widest uppercase rounded-lg transition-all cursor-pointer mb-4 ${
-          bf.active ? 'bf-shimmer' : ''
+          deal ? 'bf-shimmer' : ''
         }`}
       >
         <CartIcon className="relative z-[2] w-4 h-4" />
         <span className="relative z-[2]">
-          {bf.active ? 'Claim Black Friday Deal' : 'Add to Cart'} — {offer.cartTotal}
+          {deal ? 'Claim Black Friday Deal' : 'Add to Cart'} — {offer.cartTotal}
         </span>
       </button>
 
-      {bf.active && (
+      {deal && (
         <p className="text-center text-[0.8125rem] -mt-2 mb-4">
           <span className="text-bb-green-light font-bold">You save {offer.youSave} today</span>
           <span className="text-white/45"> · Price goes back up after Cyber Monday</span>

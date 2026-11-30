@@ -7,9 +7,9 @@ import useBlackFriday from '@/utils/useBlackFriday';
 
 const KIT_IMAGES = [kit1, kit2, kit3];
 
-export default function ProductGallery({ qty = 0 }) {
+export default function ProductGallery({ qty = 0, mode = 'sub' }) {
   const bf = useBlackFriday();
-  const bfPlan = bf.active ? BLACK_FRIDAY.plans[qty] : null;
+  const bfPlan = bf.active && mode === 'sub' ? BLACK_FRIDAY.plans[qty] : null;
 
   return (
     <div className="flex flex-col gap-4">

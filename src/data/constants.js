@@ -6,7 +6,7 @@ export const BLACK_FRIDAY = {
   endsAt: '2026-11-30T23:59:59-05:00', // end of Cyber Monday, US Eastern
   headline: 'Black Friday Sale',
   maxDiscount: '61%',
-  /* BF pricing replaces PLANS_DATA while the sale is active (shown in both Subscribe and One-Time tabs). */
+  /* BF pricing replaces PLANS_DATA on the Subscribe & Save tab while the sale is active (One-Time keeps regular prices). */
   plans: [
     {
       name: '1 Pouch',
