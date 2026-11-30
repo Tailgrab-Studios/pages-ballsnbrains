@@ -29,7 +29,7 @@ function AnnouncementBarContent() {
             className="text-bb-text-dark text-[0.6875rem] font-black uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-sm"
             style={{ background: 'linear-gradient(90deg, #FED9A5 0%, #D09439 100%)' }}
           >
-            Black Friday
+            Cyber Monday
           </span>
           <span className="text-white text-[0.75rem] font-bold uppercase tracking-[0.18em]">
             Up to <span className="bf-gold-text">{BLACK_FRIDAY.maxDiscount} Off</span> + Free

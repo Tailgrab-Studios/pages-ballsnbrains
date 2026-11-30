@@ -20,8 +20,8 @@ export default function BlackFridayBanner({ bf }) {
           className="text-[1.75rem] md:text-[2rem] font-black uppercase leading-none tracking-tight"
           style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}
         >
-          <span className="text-white">Black </span>
-          <span className="bf-gold-text">Friday</span>
+          <span className="text-white">Cyber </span>
+          <span className="bf-gold-text">Monday</span>
         </p>
         <p className="text-white/80 text-[0.8125rem] mt-1.5">
           Up to <strong className="text-bb-green-light">{BLACK_FRIDAY.maxDiscount} off</strong> +

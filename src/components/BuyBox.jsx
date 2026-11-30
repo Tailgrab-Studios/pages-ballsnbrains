@@ -132,7 +132,7 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
             deal ? 'bg-black text-bb-gold border border-bb-gold-mid' : 'bg-[#008236] text-white'
           }`}
         >
-          {deal ? `Black Friday · ${offer.save}` : offer.save}
+          {deal ? `Cyber Monday · ${offer.save}` : offer.save}
         </span>
       </div>
 
@@ -190,7 +190,7 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
             >
               {o.ribbon && deal && (
                 <span className="bf-sticker absolute top-0 left-1/2 whitespace-nowrap">
-                  Black Friday
+                  Cyber Monday
                 </span>
               )}
               {o.ribbon && !deal && (
@@ -253,7 +253,7 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
       >
         <CartIcon className="relative z-[2] w-4 h-4" />
         <span className="relative z-[2]">
-          {deal ? 'Claim Black Friday Deal' : 'Add to Cart'} — {offer.cartTotal}
+          {deal ? 'Claim Cyber Monday Deal' : 'Add to Cart'} — {offer.cartTotal}
         </span>
       </button>
 
@@ -312,7 +312,7 @@ export default function BuyBox({ mode, qty, setMode, setQty, onOpenPopup }) {
       {/* Bonuses */}
       <p className="text-white/75 text-[0.875rem] mb-3">
         <strong className="text-white">
-          {bf.active ? 'Black Friday Exclusive!' : 'Exclusive Offer!'}
+          {bf.active ? 'Cyber Monday Exclusive!' : 'Exclusive Offer!'}
         </strong>{' '}
         Order today for
         free bonuses:

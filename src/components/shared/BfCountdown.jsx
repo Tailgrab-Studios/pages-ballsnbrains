@@ -14,7 +14,7 @@ export default function BfCountdown({ bf, size = 'md' }) {
       : 'min-w-[2.75rem] px-1.5 py-1.5 text-[1.25rem]';
 
   return (
-    <div className="flex items-start gap-1" role="timer" aria-label="Black Friday sale ends in">
+    <div className="flex items-start gap-1" role="timer" aria-label="Cyber Monday sale ends in">
       {units.map(([v, label], i) => (
         <div key={label} className="flex items-start gap-1">
           <div className="flex flex-col items-center">

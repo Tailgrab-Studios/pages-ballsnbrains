@@ -20,7 +20,7 @@ export default function ProductGallery({ qty = 0, mode = 'sub' }) {
               className="text-bb-text-dark text-[0.6875rem] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-sm"
               style={{ background: 'linear-gradient(90deg, #FED9A5 0%, #D09439 100%)' }}
             >
-              Black Friday
+              Cyber Monday
             </span>
             <span className="bg-black/80 border border-bb-gold-mid text-white text-[0.8125rem] font-extrabold px-2.5 py-1 rounded-sm">
               {bfPlan.save}

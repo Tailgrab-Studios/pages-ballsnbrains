@@ -346,7 +346,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* "Black Friday" sticker that replaces the Most Popular / Best Value ribbons */
+/* "Cyber Monday" sticker that replaces the Most Popular / Best Value ribbons */
 .bf-sticker {
   transform: translate(-50%, -50%) rotate(-3deg);
   padding: 0.2rem 0.55rem;
